@@ -302,6 +302,30 @@ export const translations = {
 
 export const projectsData: ProjectData[] = [
   {
+    title: "Staffora Spatial — 3D Workforce Explorer",
+    category: "Internal Systems",
+    description: {
+      id: "Platform Enterprise HR Tech & Spatial Workforce Intelligence full-stack untuk alokasi sumber daya dan perencanaan kapasitas tim. Menyajikan Digital Twin 3D ruang kerja (cutaway gedung 3 lantai & konstelasi orbital) yang dirender dengan Three.js melalui React Three Fiber dan Drei, lengkap dengan interaksi rotasi, zoom, dan inspeksi tiap avatar/ruangan secara real-time. Frontend dibangun di React 19 + TypeScript dengan Tailwind CSS v4, animasi GSAP & Motion. Backend memakai Express + Prisma ORM di atas PostgreSQL 17, dengan update real-time via Socket.IO dan RBAC enam peran (Super Admin, HR Admin, Resource Manager, Project Manager, Department Manager, Employee). Dilengkapi AI Workforce Assistant yang menjalankan kueri langsung ke PostgreSQL (opsional Gemini/OpenAI), dokumentasi OpenAPI/Swagger, serta deployment produksi via Docker Compose dengan Nginx sebagai reverse proxy.",
+      en: "Full-stack Enterprise HR Tech & Spatial Workforce Intelligence platform for resource allocation and team capacity planning. Features a 3D workspace Digital Twin (3-floor HQ cutaway & orbital constellation) rendered with Three.js via React Three Fiber and Drei, with real-time 360° rotation, zoom, and per-avatar/room inspection. Frontend built on React 19 + TypeScript with Tailwind CSS v4 and GSAP & Motion animations. Backend runs Express + Prisma ORM over PostgreSQL 17, with real-time updates through Socket.IO and six-role RBAC (Super Admin, HR Admin, Resource Manager, Project Manager, Department Manager, Employee). Includes an AI Workforce Assistant that queries PostgreSQL live (optional Gemini/OpenAI), OpenAPI/Swagger docs, and production deployment via Docker Compose behind an Nginx reverse proxy.",
+    },
+    badges: [
+      { label: "React 19", color: "cyan", icon: "⚛️" },
+      { label: "TypeScript", color: "sky", icon: "TS" },
+      { label: "Three.js / R3F", color: "indigo", icon: "🧊" },
+      { label: "Tailwind CSS v4", color: "cyan", icon: "🎨" },
+      { label: "GSAP", color: "green", icon: "✨" },
+      { label: "Express", color: "amber", icon: "🚂" },
+      { label: "Prisma ORM", color: "purple", icon: "◮" },
+      { label: "PostgreSQL 17", color: "sky", icon: "🐘" },
+      { label: "Socket.IO", color: "rose", icon: "🔌" },
+      { label: "Docker", color: "sky", icon: "🐳" },
+    ],
+    accent: "from-sky-500 via-blue-600 to-indigo-600",
+    github: "https://github.com/nabilrobbani84-debug/staforra-spatial",
+    image: "/staffora-spatial.png",
+    featured: true,
+  },
+  {
     title: "FlowSphere Management Dashboard",
     category: "Internal Systems",
     description: {
