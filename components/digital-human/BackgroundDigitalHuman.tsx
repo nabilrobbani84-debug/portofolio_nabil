@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import { useSafeReducedMotion } from "../ScrollAnimation";
 
 const TOTAL_FRAMES = 48;

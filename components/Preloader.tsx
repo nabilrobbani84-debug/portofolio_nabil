@@ -1,8 +1,10 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useSyncExternalStore } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLanguage } from "./LanguageProvider";
+
+const emptySubscribe = () => () => {};
 
 const DEFAULT_STAGES = [
   { threshold: 0,  text: "INITIALIZING NEURAL INTERFACE..." },
@@ -16,11 +18,9 @@ export default function Preloader() {
   const { t } = useLanguage();
   const [progress, setProgress] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
 
   useEffect(() => {
-    setMounted(true);
-
     // Prevent body scroll during initial loading
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";

@@ -1,0 +1,1021 @@
+export type ProjectCategory =
+  | "Web Apps"
+  | "Internal Systems"
+  | "APIs"
+  | "Mobile Apps";
+
+export interface LocalizedText {
+  id: string;
+  en: string;
+}
+
+export interface LocalizedList {
+  id: string[];
+  en: string[];
+}
+
+export interface TechStackGroups {
+  frontend?: string[];
+  backend?: string[];
+  database?: string[];
+  infrastructure?: string[];
+  tools?: string[];
+}
+
+export interface Project {
+  id: string;
+  number: string;
+  title: string;
+  category: ProjectCategory;
+  status?: LocalizedText;
+  description: LocalizedText;
+  fullDescription: LocalizedText;
+  backgroundAndProblem: LocalizedText;
+  objectives: LocalizedList;
+  thumbnail: string;
+  thumbnailFit?: "cover" | "contain";
+  gallery?: string[];
+  technologies: string[];
+  techStack: TechStackGroups;
+  features: LocalizedList;
+  architecture: LocalizedText;
+  role?: LocalizedText;
+  challenges?: LocalizedList;
+  solutions?: LocalizedList;
+  accent: string;
+  githubUrl?: string;
+  liveUrl?: string;
+  documentationUrl?: string;
+  featured?: boolean;
+}
+
+export const projectsList: Project[] = [
+  {
+    id: "staffora-spatial",
+    number: "01",
+    title: "Staffora Spatial — 3D Workforce Explorer",
+    category: "Internal Systems",
+    status: {
+      id: "Full-Stack Monorepo",
+      en: "Full-Stack Monorepo",
+    },
+    description: {
+      id: "Platform enterprise HR tech & spatial workforce intelligence dengan Digital Twin 3D tiga lantai, sinkronisasi real-time Socket.IO, dan RBAC enam peran.",
+      en: "Enterprise HR tech & spatial workforce intelligence platform featuring a 3-floor 3D Digital Twin, live Socket.IO sync, and six-role RBAC.",
+    },
+    fullDescription: {
+      id: "Platform Enterprise HR Tech & Spatial Workforce Intelligence full-stack untuk alokasi sumber daya dan perencanaan kapasitas tim, dibangun sebagai monorepo pnpm (paket web, api, dan shared) dengan TypeScript end-to-end. Inti aplikasi adalah Digital Twin 3D ruang kerja (cutaway gedung 3 lantai, konstelasi orbital, tampilan tabel & 2D map) yang dirender dengan Three.js melalui React Three Fiber, Drei, dan efek postprocessing — lengkap dengan rotasi 360°, zoom, serta inspeksi tiap avatar dan ruangan secara real-time.",
+      en: "Full-stack Enterprise HR Tech & Spatial Workforce Intelligence platform for resource allocation and capacity planning, built as a pnpm monorepo (web, api, and shared packages) with end-to-end TypeScript. Its core is a 3D workspace Digital Twin (3-floor HQ cutaway, orbital constellation, table & 2D-map views) rendered with Three.js via React Three Fiber, Drei, and postprocessing effects — featuring 360° rotation, zoom, and real-time per-avatar and per-room inspection.",
+    },
+    backgroundAndProblem: {
+      id: "Perencanaan kapasitas dan pemetaan alokasi SDM pada organisasi multi-departemen umumnya terjebak pada tabel statis sehingga manajer sulit memantau okupansi ruang kerja, beban tiap individu, serta kebutuhan alokasi lintas tim secara visual dan real-time.",
+      en: "Workforce capacity planning and cross-department resource allocation typically rely on static spreadsheets, making it difficult for managers to inspect workspace occupancy, individual load, and team availability in real time.",
+    },
+    objectives: {
+      id: [
+        "Menghadirkan visualisasi spasial 3D ruang kerja multi-lantai yang interaktif dan dapat diinspeksi hingga level individu serta ruangan.",
+        "Menyatukan manajemen alokasi tim, kontrol akses berbasis enam peran (RBAC), dan kueri data workforce langsung ke PostgreSQL.",
+        "Menjamin keandalan produksi melalui arsitektur monorepo TypeScript end-to-end, pengujian otomatis, dan containerisasi Docker Compose + Nginx.",
+      ],
+      en: [
+        "Deliver an interactive multi-floor 3D spatial Digital Twin inspectable down to individual avatars and workspace rooms.",
+        "Unify team allocation workflows, six-tier Role-Based Access Control (RBAC), and live PostgreSQL workforce queries.",
+        "Ensure production reliability through an end-to-end TypeScript monorepo, automated tests, and Docker Compose behind Nginx.",
+      ],
+    },
+    thumbnail: "/staffora-spatial.png",
+    thumbnailFit: "cover",
+    gallery: ["/staffora-spatial.png"],
+    technologies: [
+      "React 19",
+      "TypeScript",
+      "Vite",
+      "Three.js / R3F",
+      "Drei",
+      "Tailwind CSS v4",
+      "Radix UI",
+      "GSAP",
+      "Motion",
+      "Zustand",
+      "TanStack Query",
+      "React Router",
+      "React Hook Form",
+      "Zod",
+      "Recharts",
+      "jsPDF",
+      "Express",
+      "Prisma ORM",
+      "PostgreSQL",
+      "Socket.IO",
+      "JWT + bcrypt",
+      "OpenAPI / Swagger",
+      "Vitest",
+      "Docker + Nginx",
+    ],
+    techStack: {
+      frontend: [
+        "React 19",
+        "TypeScript",
+        "Vite",
+        "Three.js / R3F",
+        "Drei",
+        "Tailwind CSS v4",
+        "Radix UI",
+        "GSAP / Motion",
+        "Zustand",
+        "TanStack Query",
+        "Recharts",
+        "jsPDF",
+      ],
+      backend: [
+        "Express",
+        "Prisma ORM",
+        "Socket.IO",
+        "JWT + bcrypt",
+        "Helmet / CORS",
+        "Pino Logger",
+        "OpenAPI / Swagger",
+      ],
+      database: ["PostgreSQL"],
+      infrastructure: ["pnpm Monorepo", "Docker Compose", "Nginx"],
+      tools: [
+        "Zod",
+        "React Hook Form",
+        "React Router",
+        "Vitest",
+        "Testing Library",
+        "Supertest",
+      ],
+    },
+    features: {
+      id: [
+        "Digital Twin 3D gedung 3 lantai (cutaway), konstelasi orbital, 2D map, dan tampilan tabel",
+        "Rotasi kamera 360°, zoom, isolasi lantai, dan inspeksi detail avatar serta ruangan real-time",
+        "Update data dan status ruang kerja secara langsung melalui Socket.IO",
+        "RBAC 6 peran: Super Admin, HR Admin, Resource Manager, Project Manager, Department Manager, dan Employee",
+        "AI Workforce Assistant yang menjalankan kueri langsung ke PostgreSQL (opsional Gemini/OpenAI)",
+        "Grafik analitik Recharts, validasi form Zod, serta ekspor laporan PDF via jsPDF",
+      ],
+      en: [
+        "3-floor HQ cutaway 3D Digital Twin alongside orbital constellation, 2D map, and table modes",
+        "360° orbit camera, zoom, floor isolation, and real-time per-avatar and per-room inspection",
+        "Live workspace state and allocation synchronization via Socket.IO",
+        "Six-role RBAC: Super Admin, HR Admin, Resource Manager, Project Manager, Department Manager, and Employee",
+        "AI Workforce Assistant running live queries against PostgreSQL (optional Gemini/OpenAI)",
+        "Recharts analytics dashboards, Zod form validation, and jsPDF report exports",
+      ],
+    },
+    architecture: {
+      id: "Dibangun sebagai monorepo pnpm dengan tiga paket utama (web, api, shared) yang berbagi tipe dan kontrak validasi Zod secara end-to-end. Sisi web memanfaatkan React 19 + Vite, Three.js melalui React Three Fiber/Drei/postprocessing, Zustand untuk state spasial, dan TanStack Query untuk caching API. Sisi backend menggunakan Express + Prisma ORM di atas PostgreSQL dengan pengamanan Helmet, CORS, rate limiting, logging Pino, dokumentasi OpenAPI/Swagger, dan real-time Socket.IO — dijalankan via Docker Compose di balik reverse proxy Nginx.",
+      en: "Engineered as a pnpm monorepo split into web, api, and shared packages sharing TypeScript types and Zod contracts end-to-end. The web package pairs React 19 + Vite with React Three Fiber/Drei/postprocessing, Zustand spatial state, and TanStack Query caching. The API runs Express + Prisma ORM over PostgreSQL hardened with Helmet, CORS, rate limiting, Pino structured logging, OpenAPI/Swagger docs, and Socket.IO — packaged with Docker Compose behind an Nginx reverse proxy.",
+    },
+    role: {
+      id: "Full-Stack Developer — merancang struktur monorepo TypeScript, membangun viewport Digital Twin 3D interaktif, mengimplementasikan API Express + Prisma dengan 6 peran RBAC dan Socket.IO, serta menyusun pengujian Vitest/Supertest dan containerisasi Docker.",
+      en: "Full-Stack Developer — designed the TypeScript monorepo architecture, engineered the interactive 3D Digital Twin views, built the Express + Prisma API with six-role RBAC and Socket.IO, and set up Vitest/Supertest suites and Docker packaging.",
+    },
+    challenges: {
+      id: [
+        "Menjaga framerate 3D tetap halus saat menampilkan 3 lantai gedung, ruangan, dan banyak avatar interaktif sekaligus.",
+        "Menyelaraskan otorisasi 6 tingkat peran secara konsisten di antarmuka web, REST endpoint, dan event Socket.IO.",
+      ],
+      en: [
+        "Maintaining responsive 3D frame pacing while rendering three building floors, rooms, and interactive avatars simultaneously.",
+        "Enforcing consistent six-role permissions across frontend controls, REST endpoints, and live Socket.IO events.",
+      ],
+    },
+    solutions: {
+      id: [
+        "Memisahkan state spasial di Zustand dari data server TanStack Query serta menyediakan mode tampilan alternatif (Orbital, 2D Map, Tabel).",
+        "Menggunakan kontrak tipe dan skema Zod pada paket shared beserta middleware JWT + RBAC terpusat dan pengujian Supertest.",
+      ],
+      en: [
+        "Decoupled spatial scene state in Zustand from server cache in TanStack Query while offering Floor Isolation, 2D Map, and Table modes.",
+        "Centralized shared Zod/TypeScript contracts with unified JWT + RBAC middleware validated by Supertest integration tests.",
+      ],
+    },
+    accent: "from-sky-500 via-blue-600 to-indigo-600",
+    githubUrl: "https://github.com/nabilrobbani84-debug/staforra-spatial",
+    documentationUrl: "https://github.com/nabilrobbani84-debug/staforra-spatial#readme",
+    featured: true,
+  },
+  {
+    id: "flowsphere-management-dashboard",
+    number: "02",
+    title: "FlowSphere Management Dashboard",
+    category: "Internal Systems",
+    status: {
+      id: "Web Application",
+      en: "Web Application",
+    },
+    description: {
+      id: "Dashboard manajemen tim & proyek berbasis Angular 19 dengan papan Kanban, visualisasi Chart.js, aksen 3D Three.js, dan notifikasi EmailJS.",
+      en: "Modern team & project management dashboard built with Angular 19, Chart.js analytics, Kanban task boards, Three.js accents, and EmailJS.",
+    },
+    fullDescription: {
+      id: "Dashboard manajemen tim & proyek modern berbasis Angular 19. Menyajikan visualisasi data interaktif dengan Chart.js, papan tugas (kanban), analitik produktivitas, serta manajemen tim dan anggota. Dilengkapi elemen 3D dengan Three.js, animasi confetti, dan integrasi EmailJS untuk notifikasi instan (penugasan tugas, mention, dan persetujuan workflow). Ditata dengan Tailwind CSS, aksesibilitas yang diperhatikan, dan cakupan unit test yang komprehensif.",
+      en: "Modern team & project management dashboard built with Angular 19. Delivers interactive data visualizations with Chart.js, Kanban task boards, productivity analytics, and member management. Features 3D elements powered by Three.js, confetti animations, and EmailJS integration for instant notifications (task assignments, mentions, workflow approvals). Styled with Tailwind CSS, strong accessibility, and comprehensive unit tests.",
+    },
+    backgroundAndProblem: {
+      id: "Tim proyek membutuhkan satu pusat kendali untuk memantau progres papan tugas, melihat metrik produktivitas anggota, dan mengirim notifikasi persetujuan tanpa harus berpindah beberapa aplikasi terpisah.",
+      en: "Project teams needed a unified dashboard to track Kanban deliverables, monitor productivity trends, and trigger approval notifications without jumping between separate tools.",
+    },
+    objectives: {
+      id: [
+        "Menyediakan papan Kanban interaktif yang terhubung langsung dengan analitik produktivitas tim.",
+        "Mengotomatiskan notifikasi penugasan tugas, mention, dan persetujuan workflow melalui EmailJS.",
+        "Mempertahankan kualitas antarmuka yang aksesibel dan terverifikasi lewat unit test Angular.",
+      ],
+      en: [
+        "Provide an interactive Kanban workflow paired directly with live team productivity visualizations.",
+        "Automate task assignment, mention, and workflow approval notifications through EmailJS.",
+        "Deliver an accessible, responsive interface backed by structured Angular unit tests.",
+      ],
+    },
+    thumbnail: "/flowsphere.svg",
+    thumbnailFit: "cover",
+    gallery: ["/flowsphere.svg"],
+    technologies: [
+      "Angular 19",
+      "TypeScript",
+      "Tailwind CSS",
+      "Chart.js",
+      "Three.js",
+      "EmailJS",
+    ],
+    techStack: {
+      frontend: ["Angular 19", "TypeScript", "Tailwind CSS", "Chart.js", "Three.js"],
+      tools: ["EmailJS", "Unit Testing"],
+    },
+    features: {
+      id: [
+        "Papan tugas Kanban interaktif dengan pembaruan status cepat dan selebrasi confetti saat selesai",
+        "Grafik analitik produktivitas dan KPI tim menggunakan Chart.js",
+        "Manajemen anggota dan kolaborasi tim dalam satu dashboard terpusat",
+        "Notifikasi email instan via EmailJS untuk penugasan tugas, mention, dan persetujuan workflow",
+        "Elemen aksen 3D berbasis Three.js dan dukungan aksesibilitas antarmuka",
+      ],
+      en: [
+        "Interactive Kanban task board with quick status updates and completion confetti feedback",
+        "Team productivity analytics and KPI charts rendered with Chart.js",
+        "Centralized team and member management modules",
+        "Instant EmailJS notifications for task assignments, mentions, and workflow approvals",
+        "Three.js 3D visual accents with accessible Tailwind CSS interface styling",
+      ],
+    },
+    architecture: {
+      id: "Dibangun dengan komponen terstruktur Angular 19 dan TypeScript, mengintegrasikan Chart.js untuk visualisasi metrik, Three.js untuk aksen grafis 3D, serta layanan EmailJS di sisi klien untuk pengiriman notifikasi event workflow secara real-time.",
+      en: "Structured around modular Angular 19 components in TypeScript, integrating Chart.js for metrics rendering, Three.js for 3D visual accents, and EmailJS client triggers for instant workflow email notifications.",
+    },
+    role: {
+      id: "Frontend Engineer — membangun modul Kanban, integrasi visualisasi Chart.js, pemicu notifikasi EmailJS, tata letak Tailwind CSS, serta unit test komponen.",
+      en: "Frontend Engineer — implemented the Kanban workspace, Chart.js analytics, EmailJS workflow triggers, Tailwind CSS layout, and component unit tests.",
+    },
+    challenges: {
+      id: [
+        "Menjaga sinkronisasi angka KPI dan grafik produktivitas setiap kali status tugas berubah di papan Kanban.",
+      ],
+      en: [
+        "Keeping KPI summaries and productivity charts synchronized whenever tasks move across Kanban columns.",
+      ],
+    },
+    solutions: {
+      id: [
+        "Memusatkan state tugas dalam layanan Angular reaktif sehingga perubahan papan Kanban langsung memperbarui grafik Chart.js dan memicu event EmailJS secara konsisten.",
+      ],
+      en: [
+        "Centralized task state in reactive Angular services so Kanban updates immediately recalculate Chart.js datasets and trigger EmailJS events reliably.",
+      ],
+    },
+    accent: "from-sky-500 via-indigo-500 to-purple-500",
+    githubUrl: "https://github.com/nabilrobbani84-debug/Management_Dashboard",
+    featured: true,
+  },
+  {
+    id: "dukun-duplikat-kunci",
+    number: "03",
+    title: "Dukun Duplikat Kunci",
+    category: "Web Apps",
+    status: {
+      id: "Business Web Platform",
+      en: "Business Web Platform",
+    },
+    description: {
+      id: "Platform bisnis jasa duplikat kunci 24 jam berbasis Next.js & TypeScript dengan pemesanan WhatsApp, backend Java Spring Boot, dan Docker.",
+      en: "24/7 professional key duplication business platform built with Next.js, TypeScript, WhatsApp ordering, and Dockerized Java Spring Boot.",
+    },
+    fullDescription: {
+      id: "Platform bisnis digital modern untuk jasa duplikat kunci profesional. Website dibangun menggunakan Next.js & TypeScript untuk performa optimal, menampilkan landing page atraktif dengan desain dark navy & gold yang elegan, sistem pemesanan terintegrasi WhatsApp, halaman detail layanan (motor, mobil, rumah, brankas), serta fitur layanan panggil 24 jam. Backend menggunakan Java Spring Boot yang dicontainerisasi dengan Docker untuk kemudahan deployment. Frontend di-deploy ke Firebase Hosting untuk distribusi CDN global yang stabil dan cepat.",
+      en: "Modern digital business platform for professional key duplication services. Built using Next.js & TypeScript for fast load speeds, featuring a dark navy & gold landing page, integrated WhatsApp ordering, detailed service pages (motorcycles, cars, homes, safes), and 24/7 emergency dispatch. Backend uses Java Spring Boot containerized with Docker for straightforward deployment, with frontend deployed on Firebase Hosting for reliable global CDN distribution.",
+    },
+    backgroundAndProblem: {
+      id: "Pelanggan yang menghadapi keadaan darurat kunci mobil, motor, rumah, atau brankas memerlukan informasi layanan yang jelas dan jalur pemesanan teknisi 24 jam yang dapat diakses cepat langsung dari smartphone.",
+      en: "Customers dealing with urgent car, motorcycle, home, or safe lockouts needed clear service information and rapid 24/7 technician dispatch straight from their phones.",
+    },
+    objectives: {
+      id: [
+        "Menghadirkan profil bisnis profesional dengan pemisahan halaman detail untuk setiap kategori layanan kunci.",
+        "Mempercepat konversi pemesanan darurat 24 jam melalui integrasi langsung ke WhatsApp.",
+        "Menyiapkan arsitektur frontend CDN Firebase Hosting dan backend Java Spring Boot berbasis Docker.",
+      ],
+      en: [
+        "Establish a credible digital storefront with dedicated detail pages per locksmith service category.",
+        "Streamline 24/7 emergency dispatch through one-tap WhatsApp ordering flows.",
+        "Separate static CDN frontend delivery on Firebase Hosting from a Dockerized Java Spring Boot backend.",
+      ],
+    },
+    thumbnail: "/duplikat-kunci.svg",
+    thumbnailFit: "cover",
+    gallery: ["/duplikat-kunci.svg"],
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Java Spring Boot",
+      "Docker",
+      "Firebase Hosting",
+    ],
+    techStack: {
+      frontend: ["Next.js", "TypeScript", "Tailwind CSS"],
+      backend: ["Java Spring Boot"],
+      infrastructure: ["Docker", "Firebase Hosting"],
+    },
+    features: {
+      id: [
+        "Landing page responsif dengan tema dark navy & gold untuk identitas bisnis jasa profesional",
+        "Halaman detail layanan terpisah untuk kunci motor, mobil, rumah, dan brankas",
+        "Alur pemesanan dan layanan panggil darurat 24 jam terintegrasi WhatsApp",
+        "Backend Java Spring Boot siap deploy menggunakan container Docker",
+        "Distribusi frontend cepat melalui Firebase Hosting CDN",
+      ],
+      en: [
+        "Responsive dark navy & gold landing page tailored to a professional locksmith brand",
+        "Dedicated service detail pages covering motorcycle, car, home, and safe keys",
+        "24/7 emergency callout and booking workflow integrated directly with WhatsApp",
+        "Containerized Java Spring Boot backend packaged with Docker",
+        "Fast global frontend delivery powered by Firebase Hosting",
+      ],
+    },
+    architecture: {
+      id: "Memisahkan layer presentasi Next.js + TypeScript + Tailwind CSS (di-deploy ke Firebase Hosting) dari layanan backend Java Spring Boot yang dikemas dalam container Docker agar mudah direplikasi dan di-deploy di berbagai environment.",
+      en: "Decouples a Next.js, TypeScript, and Tailwind CSS storefront deployed to Firebase Hosting from a Docker-containerized Java Spring Boot backend for portable deployment.",
+    },
+    role: {
+      id: "Full-Stack Developer — membangun landing page serta halaman layanan di Next.js, mengintegrasikan pemesanan WhatsApp, dan mengemas backend Java Spring Boot dengan Docker.",
+      en: "Full-Stack Developer — built the Next.js storefront and service pages, wired WhatsApp dispatch flows, and containerized the Java Spring Boot backend.",
+    },
+    accent: "from-yellow-500 via-amber-400 to-orange-500",
+    githubUrl: "https://github.com/nabilrobbani84-debug/duplikat_kunci",
+    featured: true,
+  },
+  {
+    id: "ruqyah-syariyyah",
+    number: "04",
+    title: "Ruqyah Syar'iyyah",
+    category: "Web Apps",
+    status: {
+      id: "Live Production",
+      en: "Live Production",
+    },
+    description: {
+      id: "Platform web digitalisasi klinik pengobatan Islami dengan reservasi WhatsApp Gateway, CMS admin Django, dan optimasi SEO lokal.",
+      en: "Clinic web platform built with Django and PostgreSQL featuring WhatsApp Gateway reservations, admin CMS, and local SEO Structured Data.",
+    },
+    fullDescription: {
+      id: "Platform web komprehensif untuk digitalisasi klinik pengobatan Islami. Fitur utama mencakup sistem reservasi terintegrasi WhatsApp Gateway, manajemen konten admin, dan optimasi SEO lokal menggunakan Structured Data untuk meningkatkan visibilitas bisnis di mesin pencari.",
+      en: "Comprehensive web platform digitizing an Islamic therapy clinic. Core features include reservation bookings integrated with WhatsApp Gateway, admin content management, and local SEO optimization using Structured Data to boost search engine visibility.",
+    },
+    backgroundAndProblem: {
+      id: "Klinik pengobatan membutuhkan kehadiran digital yang informatif, mudah ditemukan pasien di pencarian lokal, serta memiliki alur reservasi janji temu yang praktis.",
+      en: "The clinic needed a trustworthy web presence discoverable in local search alongside an accessible appointment booking experience for patients.",
+    },
+    objectives: {
+      id: [
+        "Mempermudah proses reservasi pasien melalui integrasi WhatsApp Gateway.",
+        "Memberikan panel admin bagi pengelola klinik untuk memperbarui informasi layanan secara mandiri.",
+        "Meningkatkan keterbacaan di mesin pencari lokal menggunakan Structured Data.",
+      ],
+      en: [
+        "Simplify patient appointment reservations via WhatsApp Gateway integration.",
+        "Provide clinic staff with an admin CMS to manage service pages and content independently.",
+        "Strengthen local search visibility with semantic Structured Data markup.",
+      ],
+    },
+    thumbnail: "/ruqyah.png",
+    thumbnailFit: "cover",
+    gallery: ["/ruqyah.png"],
+    technologies: ["Django", "Python", "Tailwind CSS", "PostgreSQL"],
+    techStack: {
+      frontend: ["Tailwind CSS", "HTML / Django Templates"],
+      backend: ["Django", "Python", "WhatsApp Gateway"],
+      database: ["PostgreSQL"],
+    },
+    features: {
+      id: [
+        "Sistem reservasi jadwal pasien terhubung langsung dengan WhatsApp Gateway",
+        "Manajemen konten layanan dan informasi klinik via Django Admin",
+        "Optimasi SEO lokal menggunakan Structured Data",
+        "Desain antarmuka yang tenang, responsif, dan mudah dibaca di desktop maupun mobile",
+      ],
+      en: [
+        "Patient appointment reservation flow connected to WhatsApp Gateway",
+        "Clinic content and service management powered by Django Admin",
+        "Local SEO optimization implementing Structured Data",
+        "Clean, responsive layout accessible across mobile and desktop devices",
+      ],
+    },
+    architecture: {
+      id: "Aplikasi web monolith terstruktur berbasis Python & Django dengan penyimpanan relasional PostgreSQL, antarmuka Tailwind CSS, serta integrasi WhatsApp Gateway untuk konfirmasi reservasi.",
+      en: "Structured Python & Django web architecture backed by PostgreSQL, styled with Tailwind CSS, and connected to WhatsApp Gateway for booking handoff.",
+    },
+    role: {
+      id: "Full-Stack Web Developer — membangun tampilan halaman, alur reservasi WhatsApp Gateway, konfigurasi Django Admin, dan markup SEO Structured Data.",
+      en: "Full-Stack Web Developer — engineered the clinic UI, WhatsApp Gateway reservation workflow, Django Admin setup, and local SEO Structured Data.",
+    },
+    accent: "from-green-500 via-emerald-400 to-teal-500",
+    githubUrl: "https://github.com/nabilrobbani84-debug/ruqyah-syariyyah",
+    liveUrl: "https://ruqyah-syariyyah.vercel.app",
+  },
+  {
+    id: "warkop-qr-payment",
+    number: "05",
+    title: "Warkop QR Payment System",
+    category: "Internal Systems",
+    status: {
+      id: "Live Production",
+      en: "Live Production",
+    },
+    description: {
+      id: "Sistem pemesanan warkop berbasis QR meja yang menyatukan portal pembeli, kasir, dan admin dengan sinkronisasi Firestore & Google Sheets.",
+      en: "QR-based café ordering system uniting customer, cashier, and admin portals with QRIS/cash checkout, Firestore sync, and Google Sheets.",
+    },
+    fullDescription: {
+      id: "Sistem pemesanan warkop berbasis QR yang menghubungkan mode pembeli, kasir, dan admin dalam satu aplikasi. Pembeli dapat scan QR meja, memilih menu beserta varian, lalu membayar via tunai atau QRIS; kasir dapat memantau pesanan masuk, konfirmasi pembayaran, dan melihat riwayat transaksi; sementara admin mengelola menu, meja, QR code, laporan, pajak, keamanan akses, sinkronisasi Firestore, dan integrasi Google Sheets.",
+      en: "QR-based café ordering system uniting customer, cashier, and admin portals in one app. Customers scan table QR codes, choose items with custom variants, and pay via cash or QRIS; cashiers monitor orders and confirm payments; while admins manage menus, tables, QR codes, sales reports, tax settings, Firestore sync, and Google Sheets integration.",
+    },
+    backgroundAndProblem: {
+      id: "Pemesanan manual saat jam sibuk di kedai kopi/warkop sering menimbulkan antrean kasir, kesalahan catatan varian pesanan, serta menyulitkan rekap laporan penjualan harian.",
+      en: "Manual order taking during peak café hours creates cashier bottlenecks, variant mix-ups, and tedious end-of-day sales reconciliation.",
+    },
+    objectives: {
+      id: [
+        "Menghubungkan alur pembeli (scan QR meja), kasir (antrean & konfirmasi bayar), dan admin dalam satu aplikasi terpadu.",
+        "Mendukung pembayaran tunai maupun QRIS beserta sinkronisasi status pesanan secara real-time.",
+        "Menyediakan pengelolaan menu, QR meja, pajak, serta pencatatan laporan terintegrasi Google Sheets.",
+      ],
+      en: [
+        "Unify customer table QR ordering, live cashier confirmation, and admin operations in one web app.",
+        "Support both cash and QRIS payments with instant Firestore order updates.",
+        "Equip admins with menu/table QR management, tax settings, and Google Sheets reporting.",
+      ],
+    },
+    thumbnail: "/warkop-payment.svg",
+    thumbnailFit: "cover",
+    gallery: ["/warkop-payment.svg"],
+    technologies: [
+      "React.js",
+      "TypeScript",
+      "Vite",
+      "Firebase",
+      "Firestore",
+      "QR Code",
+    ],
+    techStack: {
+      frontend: ["React.js", "TypeScript", "Vite"],
+      database: ["Firebase", "Cloud Firestore"],
+      infrastructure: ["Firebase Hosting"],
+      tools: ["QR Code Generator", "Google Sheets Integration"],
+    },
+    features: {
+      id: [
+        "Mode Pembeli: scan QR meja, pilih menu & varian kustom, bayar via tunai atau QRIS",
+        "Mode Kasir: pantau pesanan masuk real-time, konfirmasi pembayaran, dan riwayat transaksi",
+        "Mode Admin: kelola menu, daftar meja, generator QR code, pajak, dan kontrol akses",
+        "Sinkronisasi data instan menggunakan Cloud Firestore dan integrasi laporan Google Sheets",
+      ],
+      en: [
+        "Customer Mode: scan table QR codes, pick items with custom variants, and pay via cash or QRIS",
+        "Cashier Mode: monitor incoming orders live, verify payments, and inspect transaction history",
+        "Admin Mode: manage menus, tables, QR code generation, taxes, and access controls",
+        "Real-time Cloud Firestore synchronization paired with Google Sheets reporting",
+      ],
+    },
+    architecture: {
+      id: "Single-page application React + TypeScript + Vite yang terhubung langsung ke listener real-time Cloud Firestore sehingga pesanan dari meja pembeli langsung tampil pada antrean kasir dan tersinkronisasi dengan dashboard laporan admin serta Google Sheets.",
+      en: "React, TypeScript, and Vite single-page application wired to Cloud Firestore real-time listeners so table orders flow instantaneously from customer devices to the cashier queue, admin analytics, and Google Sheets.",
+    },
+    role: {
+      id: "Full-Stack Developer — merancang ketiga portal peran (Pembeli, Kasir, Admin), alur QR meja, sinkronisasi Firestore, dan integrasi Google Sheets.",
+      en: "Full-Stack Developer — designed and implemented Customer, Cashier, and Admin portals, table QR tooling, Firestore real-time sync, and Google Sheets integration.",
+    },
+    challenges: {
+      id: [
+        "Menjaga konsistensi status pesanan antara perangkat pembeli dan kasir secara bersamaan tanpa perlu reload manual.",
+      ],
+      en: [
+        "Keeping order states synchronized simultaneously between customer devices and the cashier counter without manual refreshes.",
+      ],
+    },
+    solutions: {
+      id: [
+        "Menggunakan subscription real-time Cloud Firestore untuk memperbarui daftar pesanan, status pembayaran, dan riwayat transaksi seketika.",
+      ],
+      en: [
+        "Implemented Cloud Firestore real-time subscriptions so new orders, payment confirmations, and status transitions update live across clients.",
+      ],
+    },
+    accent: "from-cyan-500 via-blue-500 to-rose-500",
+    githubUrl: "https://github.com/nabilrobbani84-debug/system_payment-warkop",
+    liveUrl: "https://warkop-d23a1.web.app",
+  },
+  {
+    id: "fintech-core-api",
+    number: "06",
+    title: "FinTech Core API",
+    category: "APIs",
+    status: {
+      id: "Live Sandbox",
+      en: "Live Sandbox",
+    },
+    description: {
+      id: "Monorepo microservices transaksi keuangan berbasis Go & Clean Architecture dengan enkripsi AES-GCM, gRPC, dan PostgreSQL row locking.",
+      en: "Go financial transaction microservices monorepo with Clean Architecture, AES-GCM encryption, gRPC, and PostgreSQL row-locked ledgers.",
+    },
+    fullDescription: {
+      id: "Monorepo platform transaksi keuangan berbasis microservices dengan backend Go dan pendekatan Clean Architecture. Sistem mencakup Auth Service untuk JWT, RBAC, bcrypt, enkripsi data user AES-GCM, dan HMAC email lookup; Transaction Service untuk deposit, withdraw, transfer, monthly report, Server-Sent Events, serta ledger PostgreSQL dengan row locking untuk menjaga konsistensi transaksi. Dilengkapi dashboard Next.js dan demo Streamlit aman untuk showcase arsitektur, endpoint explorer, snapshot ledger, dan simulasi transaksi tanpa koneksi ke sistem finansial produksi.",
+      en: "High-concurrency financial transaction monorepo engineered in Go following Clean Architecture principles. Features an Auth Service (JWT, RBAC, bcrypt, AES-GCM user data encryption, HMAC email lookups) and Transaction Service (deposits, withdrawals, transfers, monthly reports, Server-Sent Events, and PostgreSQL row-locked ledgers). Includes a Next.js dashboard and secure Streamlit sandbox for architectural demonstration without touching production networks.",
+    },
+    backgroundAndProblem: {
+      id: "Sistem finansial dengan banyak transaksi bersamaan menghadapi risiko race condition pada saldo ledger serta ancaman kebocoran data sensitif pengguna apabila autentikasi dan pencatatan transaksi tidak diisolasi dengan pengamanan ketat.",
+      en: "Concurrent financial operations risk ledger balance race conditions and sensitive PII exposure if authentication, encryption, and transactional isolation are not strictly architected.",
+    },
+    objectives: {
+      id: [
+        "Memisahkan tanggung jawab Auth Service dan Transaction Service melalui Clean Architecture berbasis Go dan gRPC.",
+        "Menjaga konsistensi saldo transaksi dengan PostgreSQL row locking dan enkripsi profil pengguna menggunakan AES-GCM + HMAC lookup.",
+        "Menyediakan sandbox demonstrasi aman (Next.js & Streamlit) untuk eksplorasi endpoint dan simulasi ledger.",
+      ],
+      en: [
+        "Separate Auth Service and Transaction Service responsibilities via Go Clean Architecture and gRPC.",
+        "Guarantee ledger accuracy with PostgreSQL row locking and protect user data with AES-GCM encryption and HMAC email lookups.",
+        "Offer safe interactive sandboxes (Next.js & Streamlit) for endpoint exploration and ledger simulation.",
+      ],
+    },
+    thumbnail: "/fintech-core-api.svg",
+    thumbnailFit: "cover",
+    gallery: ["/fintech-core-api.svg"],
+    technologies: [
+      "Go",
+      "Microservices",
+      "PostgreSQL",
+      "MySQL",
+      "gRPC",
+      "Docker",
+      "Next.js",
+      "Streamlit",
+    ],
+    techStack: {
+      frontend: ["Next.js", "Streamlit"],
+      backend: ["Go", "Microservices", "gRPC", "JWT + RBAC + bcrypt", "AES-GCM / HMAC", "Server-Sent Events"],
+      database: ["PostgreSQL", "MySQL"],
+      infrastructure: ["Docker"],
+    },
+    features: {
+      id: [
+        "Auth Service (Go + MySQL): JWT, RBAC, bcrypt, enkripsi data user AES-GCM, dan HMAC email lookup",
+        "Transaction Service (Go + PostgreSQL): deposit, withdraw, transfer, dan laporan bulanan",
+        "PostgreSQL row locking (SELECT FOR UPDATE) untuk menjaga konsistensi saldo ledger",
+        "Komunikasi antar-service melalui gRPC dan streaming event transaksi via Server-Sent Events (SSE)",
+        "Dashboard Next.js & demo Streamlit aman untuk endpoint explorer dan simulasi snapshot ledger",
+      ],
+      en: [
+        "Auth Service (Go + MySQL): JWT, RBAC, bcrypt, AES-GCM profile encryption, and HMAC email lookup",
+        "Transaction Service (Go + PostgreSQL): deposits, withdrawals, transfers, and monthly reports",
+        "PostgreSQL row locking (SELECT FOR UPDATE) guaranteeing atomic ledger consistency",
+        "Inter-service gRPC validation and live Server-Sent Events (SSE) transaction feeds",
+        "Next.js dashboard & safe Streamlit sandbox for endpoint exploration and ledger snapshots",
+      ],
+    },
+    architecture: {
+      id: "Monorepo microservices Go berpola Clean Architecture memisahkan Auth Service (penyimpanan pengguna MySQL dengan AES-GCM & HMAC) dan Transaction Service (ledger PostgreSQL dengan row locking). Layanan berkomunikasi melalui gRPC, mengalirkan status ke klien lewat Server-Sent Events, dicontainerisasi dengan Docker, serta dilengkapi antarmuka Next.js dan Streamlit.",
+      en: "Clean Architecture Go microservices monorepo separating Auth Service (MySQL user store with AES-GCM & HMAC) from Transaction Service (PostgreSQL row-locked ledger). Services communicate via gRPC, stream status via Server-Sent Events, ship in Docker containers, and pair with Next.js and Streamlit showcase interfaces.",
+    },
+    role: {
+      id: "Backend & Systems Engineer — merancang batas microservices Go, menerapkan enkripsi AES-GCM/HMAC dan row locking ledger PostgreSQL, serta membangun sandbox demo Streamlit dan dashboard Next.js.",
+      en: "Backend & Systems Engineer — designed the Go microservice boundaries, implemented AES-GCM/HMAC encryption and PostgreSQL row-locked ledgers, and built the Streamlit sandbox and Next.js dashboard.",
+    },
+    challenges: {
+      id: [
+        "Mencegah double-spending dan ketidaksesuaian saldo ketika beberapa transfer berjalan bersamaan pada akun yang sama.",
+        "Memungkinkan pencarian akun berdasarkan email tanpa menyimpan email dalam bentuk plaintext di basis data.",
+      ],
+      en: [
+        "Preventing double-spending and balance drift under concurrent transfers targeting the same account.",
+        "Supporting indexed email lookups without storing raw plaintext user emails in the database.",
+      ],
+    },
+    solutions: {
+      id: [
+        "Menerapkan penguncian baris PostgreSQL (row locking) di dalam transaksi ACID dengan representasi nominal integer yang presisi.",
+        "Menggunakan enkripsi AES-GCM untuk payload profil dan hash deterministik HMAC untuk kolom pencarian email.",
+      ],
+      en: [
+        "Enforced PostgreSQL row-level locks inside ACID transactions alongside exact integer currency amounts.",
+        "Paired AES-GCM encrypted user profiles with deterministic HMAC email hashes for secure indexed lookups.",
+      ],
+    },
+    accent: "from-emerald-500 via-cyan-500 to-blue-500",
+    githubUrl: "https://github.com/nabilrobbani84-debug/fintech_api",
+    liveUrl:
+      "https://share.streamlit.io/nabilrobbani84-debug/fintech_api/main/streamlit_app.py",
+    documentationUrl: "https://github.com/nabilrobbani84-debug/fintech_api#readme",
+    featured: true,
+  },
+  {
+    id: "bookwise-library",
+    number: "07",
+    title: "BookWise Library",
+    category: "Web Apps",
+    status: {
+      id: "Full-Stack Web App",
+      en: "Full-Stack Web App",
+    },
+    description: {
+      id: "Sistem perpustakaan universitas dengan peminjaman digital, pelacakan stok buku real-time PostgreSQL, dan autentikasi multi-role NextAuth.",
+      en: "University library platform featuring digital borrowing, live PostgreSQL book inventory tracking, and multi-role NextAuth authentication.",
+    },
+    fullDescription: {
+      id: "Sistem perpustakaan universitas modern dengan fitur peminjaman digital dan manajemen stok buku real-time. Menggunakan PostgreSQL untuk manajemen relasi data yang kompleks dengan performa tinggi, keamanan data terjamin, dan autentikasi multi-role via NextAuth.",
+      en: "Modern university library system featuring digital borrowing and real-time book inventory management. Uses PostgreSQL for complex relational data handling with high performance, structured data security, and multi-role authentication via NextAuth.",
+    },
+    backgroundAndProblem: {
+      id: "Pengelolaan koleksi buku kampus memerlukan pencatatan peminjam, ketersediaan eksemplar, dan pemisahan hak akses mahasiswa serta pustakawan secara terpusat.",
+      en: "University libraries require accurate tracking of borrowed copies, member circulation history, and clear permission boundaries between students and staff.",
+    },
+    objectives: {
+      id: [
+        "Membangun katalog buku universitas dengan pelacakan stok ketersediaan secara real-time.",
+        "Mengelola relasi data peminjaman dan pengguna secara konsisten di PostgreSQL.",
+        "Mengamankan alur login multi-role menggunakan NextAuth.",
+      ],
+      en: [
+        "Build a university book catalog with real-time copy availability tracking.",
+        "Model relational circulation and inventory data cleanly in PostgreSQL.",
+        "Secure multi-role member and admin access using NextAuth.",
+      ],
+    },
+    thumbnail: "/bookwise.png",
+    thumbnailFit: "cover",
+    gallery: ["/bookwise.png"],
+    technologies: ["Next.js", "PostgreSQL", "Tailwind CSS", "NextAuth", "Figma"],
+    techStack: {
+      frontend: ["Next.js", "Tailwind CSS"],
+      backend: ["Next.js Route Handlers", "NextAuth"],
+      database: ["PostgreSQL"],
+      tools: ["Figma"],
+    },
+    features: {
+      id: [
+        "Katalog digital perpustakaan universitas dengan pembaruan stok buku real-time",
+        "Sistem peminjaman buku digital dan manajemen relasi data peminjam",
+        "Autentikasi multi-role menggunakan NextAuth",
+        "Rancangan antarmuka modern hasil implementasi dari prototipe Figma",
+      ],
+      en: [
+        "Digital university book catalog with live stock availability updates",
+        "Digital borrowing workflows backed by relational circulation records",
+        "Multi-role authentication powered by NextAuth",
+        "Clean user interface translated from Figma prototypes",
+      ],
+    },
+    architecture: {
+      id: "Aplikasi full-stack Next.js yang terintegrasi dengan PostgreSQL untuk pengelolaan relasi tabel buku, peminjaman, dan pengguna, dilengkapi sesi autentikasi NextAuth serta styling Tailwind CSS.",
+      en: "Full-stack Next.js application wired to PostgreSQL relational tables for books, loans, and users, secured with NextAuth sessions and styled with Tailwind CSS.",
+    },
+    role: {
+      id: "Full-Stack Developer — merancang skema relasional PostgreSQL, mengonfigurasi autentikasi NextAuth, dan membangun antarmuka Next.js + Tailwind CSS.",
+      en: "Full-Stack Developer — modeled the PostgreSQL relational schema, configured NextAuth roles, and built the Next.js + Tailwind CSS interface.",
+    },
+    accent: "from-blue-500 via-indigo-500 to-violet-600",
+    githubUrl: "https://github.com/nabilrobbani84-debug/university-_library",
+  },
+  {
+    id: "recruitment-platform",
+    number: "08",
+    title: "Recruitment Platform",
+    category: "Web Apps",
+    status: {
+      id: "Frontend Web App",
+      en: "Frontend Web App",
+    },
+    description: {
+      id: "Platform pencarian kerja dengan pencarian cerdas, filter multi-kriteria, dan dashboard pelamar responsif berbasis React & TypeScript.",
+      en: "Modern recruitment & job-hunting web platform featuring smart search, multi-criteria filtering, and responsive applicant dashboards.",
+    },
+    fullDescription: {
+      id: "Platform pencarian kerja modern yang menghubungkan talenta dengan perusahaan impian. Menampilkan antarmuka yang bersih dengan fitur pencarian kerja canggih, sistem filter multi-kriteria, dan dashboard pelamar yang intuitif dan responsif di semua perangkat.",
+      en: "Modern recruitment and job-hunting platform connecting talented professionals with forward-thinking companies. Offers a clean interface with smart job search, multi-criteria filters, and responsive applicant tracking dashboards across all devices.",
+    },
+    backgroundAndProblem: {
+      id: "Kandidat pencari kerja sering kesulitan menyaring daftar lowongan yang banyak tanpa kontrol pencarian multi-kriteria dan tampilan status lamaran yang rapi di perangkat desktop maupun mobile.",
+      en: "Job seekers struggle to sift through broad listings when portals lack crisp multi-criteria filters and a readable applicant dashboard across devices.",
+    },
+    objectives: {
+      id: [
+        "Menyediakan pencarian lowongan cepat dengan penyaringan multi-kriteria yang jelas.",
+        "Merancang dashboard pelamar yang responsif dan konsisten di desktop, tablet, dan mobile.",
+      ],
+      en: [
+        "Deliver responsive job discovery with clear multi-criteria filter controls.",
+        "Provide a clean applicant tracking interface that adapts cleanly across screen sizes.",
+      ],
+    },
+    thumbnail: "/recruitment.png",
+    thumbnailFit: "cover",
+    gallery: ["/recruitment.png"],
+    technologies: ["TypeScript", "React.js", "Tailwind CSS", "Figma"],
+    techStack: {
+      frontend: ["React.js", "TypeScript", "Tailwind CSS"],
+      tools: ["Figma"],
+    },
+    features: {
+      id: [
+        "Pencarian lowongan kerja cepat dengan dukungan filter multi-kriteria",
+        "Dashboard pelamar untuk meninjau daftar lamaran secara terorganisir",
+        "Antarmuka bersih dan responsif hasil translasi desain Figma ke React + TypeScript",
+      ],
+      en: [
+        "Fast job search paired with multi-criteria filtering",
+        "Structured applicant dashboard for reviewing submitted applications",
+        "Clean, responsive UI translated from Figma into React and TypeScript",
+      ],
+    },
+    architecture: {
+      id: "Aplikasi frontend modular berbasis React.js dan TypeScript dengan sistem komponen Tailwind CSS yang responsif untuk pencarian, pemfilteran daftar lowongan, dan tampilan dashboard kandidat.",
+      en: "Modular React.js and TypeScript frontend built with reusable Tailwind CSS components for search bars, filter panels, job cards, and applicant dashboards.",
+    },
+    role: {
+      id: "Frontend Developer — mengimplementasikan halaman pencarian, logika filter multi-kriteria, dan komponen responsif dari Figma.",
+      en: "Frontend Developer — implemented the search views, multi-criteria filtering state, and responsive React components from Figma.",
+    },
+    accent: "from-blue-400 via-cyan-400 to-sky-500",
+    githubUrl: "https://github.com/nabilrobbani84-debug/Recruitment",
+  },
+  {
+    id: "modiva-app",
+    number: "09",
+    title: "Modiva App",
+    category: "Mobile Apps",
+    status: {
+      id: "Mobile App (Scrum & UAT)",
+      en: "Mobile App (Scrum & UAT)",
+    },
+    description: {
+      id: "Aplikasi mobile React Native untuk pemantauan konsumsi Tablet Tambah Darah (TTD) remaja putri, laporan digital, dan edukasi kesehatan.",
+      en: "React Native mobile app monitoring iron supplementation among young women, with compliance dashboards, education modules, and UAT verification.",
+    },
+    fullDescription: {
+      id: "Aplikasi mobile monitoring TTD (Tablet Tambah Darah) remaja putri dengan sistem pelaporan digital yang terintegrasi, dashboard kepatuhan untuk tenaga kesehatan, dan fitur edukasi kesehatan terpadu. Dikembangkan menggunakan metodologi Scrum dan diuji dengan Blackbox Testing & UAT.",
+      en: "Mobile tracking application for iron supplementation among young women, featuring integrated digital reporting, health worker compliance dashboards, and health education modules. Developed using Scrum and thoroughly verified with Blackbox Testing and UAT.",
+    },
+    backgroundAndProblem: {
+      id: "Pemantauan kepatuhan konsumsi Tablet Tambah Darah (TTD) secara manual menyulitkan remaja putri mencatat progres rutin sekaligus menghambat tenaga kesehatan memantau tingkat kepatuhan secara menyeluruh.",
+      en: "Manual logging of iron tablet supplementation makes routine adherence harder to sustain for young women and limits health workers' visibility into compliance trends.",
+    },
+    objectives: {
+      id: [
+        "Memudahkan pelaporan konsumsi TTD dan pemantauan tren hemoglobin langsung dari aplikasi mobile.",
+        "Menyediakan dashboard kepatuhan terintegrasi bagi tenaga kesehatan dan materi edukasi kesehatan.",
+        "Memastikan keandalan alur pengguna melalui siklus Scrum, Blackbox Testing, dan User Acceptance Testing (UAT).",
+      ],
+      en: [
+        "Make daily iron tablet logging and hemoglobin trend visibility effortless on mobile devices.",
+        "Equip health workers with structured compliance tracking alongside integrated health education.",
+        "Validate functional reliability through Scrum sprints, Blackbox Testing, and UAT.",
+      ],
+    },
+    thumbnail: "/modiva_v2.png",
+    thumbnailFit: "contain",
+    gallery: ["/modiva_v2.png"],
+    technologies: ["React Native", "Expo", "NativeWind", "Figma", "Scrum", "UAT"],
+    techStack: {
+      frontend: ["React Native", "Expo", "NativeWind"],
+      tools: ["Figma", "Scrum", "Blackbox Testing", "UAT"],
+    },
+    features: {
+      id: [
+        "Pencatatan konsumsi vitamin / TTD harian dengan indikator progres visual",
+        "Visualisasi tren hemoglobin dan riwayat pelaporan digital terintegrasi",
+        "Dashboard kepatuhan bagi tenaga kesehatan untuk pemantauan peserta",
+        "Modul edukasi kesehatan terpadu ('Tahukah Kamu?') bagi remaja putri",
+        "Diverifikasi menyeluruh menggunakan Blackbox Testing & User Acceptance Testing (UAT)",
+      ],
+      en: [
+        "Daily iron tablet intake reporting with visual completion progress",
+        "Hemoglobin trend visualization and integrated digital intake logs",
+        "Compliance overview dashboards designed for health workers",
+        "Built-in adolescent health education tips and modules",
+        "Verified end-to-end through Blackbox Testing and User Acceptance Testing (UAT)",
+      ],
+    },
+    architecture: {
+      id: "Aplikasi mobile lintas platform dibangun menggunakan React Native + Expo dan styling NativeWind mengikuti rancangan prototipe Figma, dikelola dalam iterasi Scrum serta divalidasi dengan skenario pengujian Blackbox & UAT.",
+      en: "Cross-platform mobile architecture engineered with React Native, Expo, and NativeWind from Figma wireframes, delivered in Scrum iterations and verified with Blackbox Testing & UAT.",
+    },
+    role: {
+      id: "Mobile Developer & QA Contributor — mengimplementasikan layar aplikasi React Native, menyusun alur pelaporan konsumsi, serta menjalankan Blackbox Testing & UAT.",
+      en: "Mobile Developer & QA Contributor — built React Native screens, wired reporting workflows, and executed Blackbox Testing & UAT.",
+    },
+    accent: "from-rose-500 via-pink-500 to-red-500",
+    githubUrl: "https://github.com/nabilrobbani84-debug/mobile_app_Tester",
+  },
+  {
+    id: "helpdesk-hub",
+    number: "10",
+    title: "Helpdesk Hub",
+    category: "Internal Systems",
+    status: {
+      id: "Full-Stack Ticketing",
+      en: "Full-Stack Ticketing",
+    },
+    description: {
+      id: "Ticketing system berbasis React.js, Laravel & MySQL dengan pelaporan detail, auto-assignment agen, dan RBAC tiga peran.",
+      en: "Web ticketing system built with React.js, Laravel & MySQL featuring detailed reporting, agent auto-assignment, and three-tier RBAC.",
+    },
+    fullDescription: {
+      id: "Ticketing system berbasis web yang komprehensif dengan fitur reporting detail, sistem auto-assignment tiket ke agen yang tersedia, dan Role-Based Access Control (RBAC) menggunakan tiga level pengguna: Admin, Agent, dan User untuk manajemen permintaan dukungan yang efisien.",
+      en: "Comprehensive web ticketing system with detailed reporting, auto-assignment to available support agents, and Role-Based Access Control (RBAC) across Admin, Agent, and User tiers for structured support request management.",
+    },
+    backgroundAndProblem: {
+      id: "Permintaan dukungan internal yang tidak terpusat membuat distribusi beban kerja agen tidak merata dan memperlambat pelacakan status penyelesaian tiket.",
+      en: "Unstructured support inquiries create uneven agent workloads and reduce visibility into open, in-progress, and resolved support tickets.",
+    },
+    objectives: {
+      id: [
+        "Mengotomatiskan pembagian tiket baru ke agen dukungan yang tersedia (auto-assignment).",
+        "Memisahkan wewenang Admin, Agent, dan User secara tegas melalui RBAC.",
+        "Menyediakan filter tanggal, pencarian tiket, dan pelaporan status yang terstruktur.",
+      ],
+      en: [
+        "Automate incoming ticket distribution to available support agents.",
+        "Enforce clear Admin, Agent, and User permission scopes via RBAC.",
+        "Offer date-range filtering, search, and detailed ticket resolution reports.",
+      ],
+    },
+    thumbnail: "/helpdesk.png",
+    thumbnailFit: "cover",
+    gallery: ["/helpdesk.png"],
+    technologies: ["React.js", "Laravel", "MySQL"],
+    techStack: {
+      frontend: ["React.js"],
+      backend: ["Laravel", "REST API", "RBAC"],
+      database: ["MySQL"],
+    },
+    features: {
+      id: [
+        "Auto-assignment tiket masuk ke agen dukungan yang tersedia",
+        "Role-Based Access Control (RBAC) tiga level: Admin, Agent, dan User",
+        "Pelacakan tab status tiket (New, In Progress, Completed) beserta filter tanggal dan pencarian",
+        "Laporan detail riwayat penanganan permintaan dukungan",
+      ],
+      en: [
+        "Automatic assignment of new tickets to available support agents",
+        "Three-tier Role-Based Access Control covering Admin, Agent, and User",
+        "Status tabs (New, In Progress, Completed) with search and date-range filters",
+        "Detailed reporting across support ticket resolution histories",
+      ],
+    },
+    architecture: {
+      id: "Frontend React.js terhubung ke backend Laravel dan basis data MySQL untuk menangani manajemen tiket, aturan pembagian agen otomatis, serta otorisasi peran Admin, Agent, dan User.",
+      en: "React.js client backed by Laravel APIs and MySQL handling ticket lifecycles, agent auto-assignment rules, and three-role RBAC enforcement.",
+    },
+    role: {
+      id: "Full-Stack Developer — membangun dashboard pengelolaan tiket, logika auto-assignment Laravel, serta pemisahan hak akses 3 peran.",
+      en: "Full-Stack Developer — built the ticketing dashboard UI, Laravel auto-assignment logic, and three-tier role permissions.",
+    },
+    accent: "from-blue-500 via-cyan-400 to-teal-500",
+    githubUrl: "https://github.com/nabilrobbani84-debug/helpdesk",
+  },
+  {
+    id: "web-movieapp",
+    number: "11",
+    title: "Web MovieApp",
+    category: "Web Apps",
+    status: {
+      id: "Web Application",
+      en: "Web Application",
+    },
+    description: {
+      id: "Aplikasi katalog film berbasis React.js yang terintegrasi TMDB API dengan pencarian real-time, halaman detail film, dan sistem rating.",
+      en: "Cinema discovery web app built with React.js and TMDB API featuring real-time search, detailed movie overviews, and rating displays.",
+    },
+    fullDescription: {
+      id: "Web application informatif film yang menampilkan koleksi film dengan data lengkap dari TMDB API. Dilengkapi fitur pencarian real-time, halaman detail film, sistem rating, dan state management yang efisien untuk pengalaman browsing film yang menyenangkan.",
+      en: "Informative cinema web application showcasing movie discovery powered by the TMDB API. Features real-time search, movie detail overviews, rating systems, and clean state management for smooth film browsing.",
+    },
+    backgroundAndProblem: {
+      id: "Pengguna membutuhkan antarmuka katalog film yang ringan untuk mencari rilisan terbaru, membaca detail film, dan memeriksa rating langsung dari data TMDB API.",
+      en: "Movie fans needed a lightweight discovery interface to search films, inspect synopses, and view ratings straight from the live TMDB API.",
+    },
+    objectives: {
+      id: [
+        "Mengintegrasikan endpoint TMDB API untuk daftar rilisan, pencarian langsung, dan detail film.",
+        "Mengelola state pencarian dan navigasi katalog secara responsif di React.js.",
+      ],
+      en: [
+        "Integrate TMDB API endpoints for movie releases, live search, and film detail pages.",
+        "Manage catalog filtering and navigation smoothly in React.js.",
+      ],
+    },
+    thumbnail: "/movieapp.png",
+    thumbnailFit: "cover",
+    gallery: ["/movieapp.png"],
+    technologies: ["React.js", "CSS", "TMDB API"],
+    techStack: {
+      frontend: ["React.js", "CSS"],
+      tools: ["TMDB API"],
+    },
+    features: {
+      id: [
+        "Koleksi katalog film dinamis yang diambil langsung dari TMDB API",
+        "Pencarian film secara real-time tanpa reload halaman",
+        "Halaman detail film lengkap beserta informasi rating",
+      ],
+      en: [
+        "Dynamic cinema catalog fetched live from the TMDB API",
+        "Real-time search filtering without page reloads",
+        "Dedicated movie detail views displaying synopses and ratings",
+      ],
+    },
+    architecture: {
+      id: "Single-page web application menggunakan React.js dan CSS kustom dengan konsumsi data asinkron dari REST endpoint TMDB API.",
+      en: "React.js single-page application styled with custom CSS and asynchronous REST requests against TMDB API endpoints.",
+    },
+    accent: "from-purple-500 via-violet-500 to-pink-500",
+    githubUrl: "https://github.com/nabilrobbani84/MF-Project2-Kelompok4",
+  },
+  {
+    id: "kidstation",
+    number: "12",
+    title: "Kidstation",
+    category: "Internal Systems",
+    status: {
+      id: "Retail POS System",
+      en: "Retail POS System",
+    },
+    description: {
+      id: "Sistem manajemen stok dan kasir (POS) toko perlengkapan bayi berbasis Laravel & MySQL dengan dashboard analitik penjualan real-time.",
+      en: "Inventory management and Point-of-Sale (POS) system for baby retail built with Laravel, MySQL & Bootstrap with live sales analytics.",
+    },
+    fullDescription: {
+      id: "Sistem manajemen stok dan kasir (POS) untuk toko bayi premium dengan dashboard analitik penjualan real-time. Fitur utama meliputi manajemen produk, transaksi kasir, laporan harian/bulanan, dan manajemen stok otomatis untuk membantu operasional toko berjalan lebih efisien.",
+      en: "Inventory management and Point-of-Sale (POS) system for premium baby apparel retail with real-time sales analytics. Core features include product cataloging, checkout transactions, daily/monthly reports, and automated stock updates.",
+    },
+    backgroundAndProblem: {
+      id: "Operasional ritel toko perlengkapan bayi memerlukan sinkronisasi langsung antara transaksi penjualan kasir, pencatatan pengeluaran, dan pembaruan stok barang agar laporan harian selalu akurat.",
+      en: "Retail baby store operations need tight synchronization between point-of-sale checkouts, expense logs, and remaining stock counts for accurate daily reporting.",
+    },
+    objectives: {
+      id: [
+        "Menyatukan transaksi kasir (POS), pencatatan pengeluaran, dan manajemen produk dalam satu dashboard admin.",
+        "Memperbarui stok secara otomatis setiap transaksi terjadi serta menyajikan grafik penjualan dan laporan harian/bulanan.",
+      ],
+      en: [
+        "Unify POS checkouts, expense tracking, and product inventory inside one admin dashboard.",
+        "Automate stock deductions per transaction and generate daily/monthly sales charts and reports.",
+      ],
+    },
+    thumbnail: "/kidstation.png",
+    thumbnailFit: "cover",
+    gallery: ["/kidstation.png"],
+    technologies: ["Laravel", "MySQL", "Bootstrap"],
+    techStack: {
+      frontend: ["Bootstrap", "Blade Templates"],
+      backend: ["Laravel", "PHP"],
+      database: ["MySQL"],
+    },
+    features: {
+      id: [
+        "Dashboard analitik penjualan, pengeluaran, jumlah transaksi, dan grafik tren",
+        "Modul kasir (POS) dengan pengurangan dan pembaruan stok produk otomatis",
+        "Manajemen katalog data produk dan histori transaksi terbaru",
+        "Pembuatan laporan operasional harian dan bulanan",
+      ],
+      en: [
+        "Sales analytics dashboard tracking revenue, expenses, transaction volume, and trend charts",
+        "Point-of-Sale checkout module wired directly to automated inventory updates",
+        "Product catalog management and live recent-transactions ledger",
+        "Automated daily and monthly operational reporting",
+      ],
+    },
+    architecture: {
+      id: "Arsitektur MVC Laravel dengan penyimpanan relasional MySQL untuk produk, transaksi penjualan, pengeluaran, dan stok, serta antarmuka dashboard operasional berbasis Bootstrap.",
+      en: "Laravel MVC architecture backed by a relational MySQL schema for products, sales, expenses, and inventory, paired with a Bootstrap operational dashboard.",
+    },
+    role: {
+      id: "Full-Stack Developer — membangun sistem POS Laravel, skema tabel MySQL, pembaruan stok otomatis, serta dashboard grafik penjualan & pengeluaran.",
+      en: "Full-Stack Developer — developed the Laravel POS modules, MySQL schema, automated stock workflows, and sales/expense analytics views.",
+    },
+    accent: "from-indigo-500 via-blue-500 to-cyan-500",
+    githubUrl: "https://github.com/nabilrobbani84-debug/kidstation",
+  },
+];

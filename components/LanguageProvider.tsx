@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useSyncExternalStore } from "react";
 import { Language, translations } from "@/lib/translations";
 
 interface LanguageContextType {
@@ -11,45 +11,61 @@ interface LanguageContextType {
   mounted: boolean;
 }
 
+const STORAGE_KEY = "portfolio_lang";
+const listeners = new Set<() => void>();
+const emptySubscribe = () => () => {};
+
+function emitChange() {
+  for (const listener of listeners) listener();
+}
+
+function readClientLang(): Language {
+  if (typeof window === "undefined") return "id";
+  try {
+    const stored = window.localStorage.getItem(STORAGE_KEY);
+    if (stored === "id" || stored === "en") return stored;
+    const browserLang = window.navigator.language.toLowerCase();
+    return browserLang.startsWith("id") ? "id" : "en";
+  } catch {
+    return "id";
+  }
+}
+
+function subscribeLang(callback: () => void) {
+  listeners.add(callback);
+  const handleStorage = (e: StorageEvent) => {
+    if (e.key === STORAGE_KEY) emitChange();
+  };
+  window.addEventListener("storage", handleStorage);
+  return () => {
+    listeners.delete(callback);
+    window.removeEventListener("storage", handleStorage);
+  };
+}
+
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLangState] = useState<Language>("id");
-  const [mounted, setMounted] = useState(false);
+  const lang = useSyncExternalStore<Language>(subscribeLang, readClientLang, () => "id");
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
 
   useEffect(() => {
-    try {
-      const stored = localStorage.getItem("portfolio_lang") as Language | null;
-      if (stored === "id" || stored === "en") {
-        setLangState(stored);
-        document.documentElement.lang = stored;
-      } else {
-        // Detect system preference or default to ID
-        const browserLang = navigator.language.toLowerCase();
-        const detected: Language = browserLang.startsWith("id") ? "id" : "en";
-        setLangState(detected);
-        document.documentElement.lang = detected;
-      }
-    } catch {
-      setLangState("id");
-    }
-    setMounted(true);
-  }, []);
+    document.documentElement.lang = lang;
+  }, [lang]);
 
-  const setLang = (newLang: Language) => {
-    setLangState(newLang);
+  const setLang = useCallback((newLang: Language) => {
     try {
-      localStorage.setItem("portfolio_lang", newLang);
+      window.localStorage.setItem(STORAGE_KEY, newLang);
       document.documentElement.lang = newLang;
     } catch {
       // Ignore localStorage issues
     }
-  };
+    emitChange();
+  }, []);
 
-  const toggleLang = () => {
-    const nextLang: Language = lang === "id" ? "en" : "id";
-    setLang(nextLang);
-  };
+  const toggleLang = useCallback(() => {
+    setLang(readClientLang() === "id" ? "en" : "id");
+  }, [setLang]);
 
   const currentTranslations = translations[lang] || translations.id;
 

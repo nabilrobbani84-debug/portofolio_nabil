@@ -163,16 +163,16 @@ export default function FloatingNav() {
   }, []);
 
   useEffect(() => {
-    measure();
-
     const container = containerRef.current;
     if (!container) return;
 
+    const rafId = window.requestAnimationFrame(measure);
     const resizeObserver = new ResizeObserver(measure);
     resizeObserver.observe(container);
     window.addEventListener("resize", measure);
 
     return () => {
+      window.cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
       window.removeEventListener("resize", measure);
     };
@@ -306,7 +306,9 @@ export default function FloatingNav() {
     };
 
     const initial = readHash();
-    if (initial) setActiveSafe(initial);
+    const initialRaf = initial
+      ? window.requestAnimationFrame(() => setActiveSafe(initial))
+      : 0;
 
     const onHashChange = () => {
       const id = readHash();
@@ -317,7 +319,10 @@ export default function FloatingNav() {
     };
 
     window.addEventListener("hashchange", onHashChange);
-    return () => window.removeEventListener("hashchange", onHashChange);
+    return () => {
+      if (initialRaf) window.cancelAnimationFrame(initialRaf);
+      window.removeEventListener("hashchange", onHashChange);
+    };
   }, [setActiveSafe, scrollToSection]);
 
   /* ── Keyboard navigation ── */

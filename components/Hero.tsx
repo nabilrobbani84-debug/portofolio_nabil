@@ -23,13 +23,10 @@ const Typewriter = ({ roles }: { roles: string[] }) => {
   const [subIndex, setSubIndex] = useState(0);
   const [deleting, setDeleting] = useState(false);
 
-  useEffect(() => {
-    // Reset index if roles change
-    if (index >= roles.length) setIndex(0);
-  }, [roles, index]);
+  const safeIndex = roles.length > 0 ? index % roles.length : 0;
 
   useEffect(() => {
-    const currentWord = roles[index] || "";
+    const currentWord = roles[safeIndex] || "";
     if (subIndex === currentWord.length + 1 && !deleting) {
       const t = setTimeout(() => setDeleting(true), 1400);
       return () => clearTimeout(t);
@@ -37,7 +34,7 @@ const Typewriter = ({ roles }: { roles: string[] }) => {
     if (subIndex === 0 && deleting) {
       const t = setTimeout(() => {
         setDeleting(false);
-        setIndex((prev) => (prev + 1) % roles.length);
+        setIndex((prev) => (prev + 1) % Math.max(roles.length, 1));
       }, 200);
       return () => clearTimeout(t);
     }
@@ -45,9 +42,9 @@ const Typewriter = ({ roles }: { roles: string[] }) => {
       setSubIndex((prev) => prev + (deleting ? -1 : 1));
     }, deleting ? 55 : 95);
     return () => clearTimeout(timeout);
-  }, [subIndex, index, deleting, roles]);
+  }, [subIndex, safeIndex, deleting, roles]);
 
-  const currentRole = roles[index] || "";
+  const currentRole = roles[safeIndex] || "";
 
   return (
     <span className="text-gradient font-semibold">
@@ -65,22 +62,12 @@ const socials = [
 
 export default function Hero() {
   const { t } = useLanguage();
-  const [scrolled, setScrolled] = useState(false);
 
   const stats = [
     { value: "10+", label: t.hero.stats.projects },
     { value: "3.63", label: t.hero.stats.gpa },
     { value: "4+", label: t.hero.stats.experience },
   ];
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled((window.scrollY || 0) > 60);
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   return (
     <section
