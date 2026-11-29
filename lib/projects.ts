@@ -191,6 +191,114 @@ export const projectsList: Project[] = [
     featured: true,
   },
   {
+    id: "nur-islamic-digital-experience",
+    number: "14",
+    title: "NUR — Islamic Digital Experience",
+    category: "Web Apps",
+    status: {
+      id: "Architecture & Database Foundation",
+      en: "Architecture & Database Foundation",
+    },
+    description: {
+      id: "Platform ibadah digital offline-first dengan pengalaman 3D immersive dan mesin perhitungan Islam lokal untuk waktu sholat, kiblat, kalender Hijriah, serta zakat.",
+      en: "Offline-first digital worship platform with immersive 3D experiences and local Islamic calculations for prayer times, qibla, Hijri calendar, and zakat.",
+    },
+    fullDescription: {
+      id: "NUR adalah rancangan platform ibadah digital yang memadukan pengalaman 3D immersive dengan akses PWA offline-first. Proyek ini ditujukan agar kebutuhan inti seperti waktu sholat, arah kiblat, kalender Hijriah, dan perhitungan zakat dapat dijalankan secara lokal tanpa ketergantungan API pihak ketiga. Fondasi yang terdokumentasi saat ini mencakup arsitektur Modular Monolith dan baseline database PostgreSQL 17 dengan Prisma ORM 7; pengembangan produk direncanakan dalam tujuh fase, dari fondasi dan pengalaman 3D hingga konten ibadah, offline, admin, dan kesiapan produksi.",
+      en: "NUR is a planned digital worship platform combining immersive 3D experiences with an offline-first PWA. Its core calculations for prayer times, qibla, Hijri calendar, and zakat are designed to run locally without third-party APIs. The currently documented foundation covers a Modular Monolith architecture and a PostgreSQL 17 database baseline with Prisma ORM 7; product delivery is planned across seven phases, from foundations and 3D experiences through worship content, offline support, administration, and production readiness.",
+    },
+    backgroundAndProblem: {
+      id: "Aplikasi ibadah sering bergantung pada koneksi internet dan API eksternal untuk informasi dasar, sehingga pengalaman pengguna dapat terganggu saat jaringan tidak stabil. NUR dirancang untuk memberi pengalaman ibadah digital yang lebih imersif, privat, dan tetap dapat digunakan secara offline.",
+      en: "Worship applications often depend on internet connections and external APIs for basic information, which can interrupt use on unreliable networks. NUR is designed to provide a more immersive, private digital worship experience that remains usable offline.",
+    },
+    objectives: {
+      id: [
+        "Merancang perhitungan waktu sholat, kiblat, kalender Hijriah, dan zakat yang berjalan lokal tanpa API pihak ketiga.",
+        "Menyatukan pengalaman 3D, konten Al-Qur'an dan audio, serta alur ibadah dalam PWA yang tetap dapat diakses offline.",
+        "Menyiapkan fondasi Modular Monolith dengan NestJS, PostgreSQL 17, Prisma ORM 7, dan deployment Docker + Nginx yang dapat dikelola mandiri.",
+      ],
+      en: [
+        "Design local prayer-time, qibla, Hijri calendar, and zakat calculations without third-party APIs.",
+        "Unify 3D experiences, Quran and audio content, and worship flows in a PWA that remains accessible offline.",
+        "Establish a self-hosted Modular Monolith foundation using NestJS, PostgreSQL 17, Prisma ORM 7, and Docker + Nginx deployment.",
+      ],
+    },
+    thumbnail: "/masjid_luar.png",
+    thumbnailFit: "cover",
+    gallery: ["/masjid_luar.png", "/masjid_dalam.png"],
+    technologies: [
+      "React 19",
+      "TypeScript",
+      "Three.js / R3F",
+      "Vite",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Zustand",
+      "TanStack Query",
+      "NestJS",
+      "PostgreSQL 17",
+      "Prisma ORM 7",
+      "IndexedDB + Dexie",
+      "Vite PWA",
+      "Docker + Nginx",
+    ],
+    techStack: {
+      frontend: ["React 19", "TypeScript", "Vite", "Tailwind CSS", "Framer Motion", "Zustand", "TanStack Query"],
+      backend: ["NestJS"],
+      database: ["PostgreSQL 17", "Prisma ORM 7"],
+      infrastructure: ["Vite PWA", "IndexedDB", "Dexie", "Docker", "Nginx (self-hosted)"],
+      tools: ["Three.js", "React Three Fiber", "Drei"],
+    },
+    features: {
+      id: [
+        "Rancangan pengalaman 3D immersive menggunakan Three.js, React Three Fiber, dan Drei.",
+        "Rancangan mesin perhitungan lokal untuk waktu sholat, arah kiblat, kalender Hijriah, dan zakat tanpa API pihak ketiga.",
+        "Strategi offline-first melalui Vite PWA serta penyimpanan lokal IndexedDB dan Dexie.",
+        "Baseline database PostgreSQL 17 dan Prisma ORM 7 sebagai dasar pengembangan data platform.",
+        "Roadmap tujuh fase: fondasi, 3D, Al-Qur'an, audio, calculation engine, konten ibadah, lalu offline/admin/produksi.",
+      ],
+      en: [
+        "Planned immersive 3D experience built with Three.js, React Three Fiber, and Drei.",
+        "Planned local calculation engine for prayer times, qibla direction, Hijri calendar, and zakat without third-party APIs.",
+        "Offline-first strategy through Vite PWA with IndexedDB and Dexie local storage.",
+        "PostgreSQL 17 and Prisma ORM 7 database baseline supporting the platform's data model.",
+        "Seven-phase roadmap: foundations, 3D, Quran, audio, calculation engine, worship content, then offline/admin/production.",
+      ],
+    },
+    architecture: {
+      id: "NUR dirancang sebagai Modular Monolith. Client React 19 + TypeScript dibangun menggunakan Vite dan Tailwind CSS, dengan Three.js / React Three Fiber untuk visual 3D, Framer Motion untuk animasi, serta Zustand dan TanStack Query untuk state. Backend NestJS direncanakan menggunakan PostgreSQL 17 melalui Prisma ORM 7. Lapisan PWA menyimpan data offline pada IndexedDB melalui Dexie, sementara Docker dan Nginx disiapkan untuk deployment self-hosted.",
+      en: "NUR is designed as a Modular Monolith. Its React 19 + TypeScript client uses Vite and Tailwind CSS, Three.js / React Three Fiber for 3D visuals, Framer Motion for animation, and Zustand plus TanStack Query for state. A NestJS backend is planned with PostgreSQL 17 through Prisma ORM 7. The PWA layer stores offline data in IndexedDB through Dexie, while Docker and Nginx are prepared for self-hosted deployment.",
+    },
+    role: {
+      id: "System Architect & Full-Stack Developer — menyusun arsitektur offline-first, pemilihan stack 3D dan PWA, serta fondasi data PostgreSQL + Prisma untuk roadmap produk.",
+      en: "System Architect & Full-Stack Developer — defined the offline-first architecture, 3D and PWA stack, and PostgreSQL + Prisma data foundation for the product roadmap.",
+    },
+    challenges: {
+      id: [
+        "Menjaga perhitungan ibadah yang penting tetap tersedia dan konsisten ketika perangkat tidak memiliki koneksi internet.",
+        "Menyeimbangkan pengalaman 3D yang imersif dengan ukuran aplikasi, performa perangkat, dan kebutuhan cache offline PWA.",
+      ],
+      en: [
+        "Keeping essential worship calculations available and consistent when a device has no internet connection.",
+        "Balancing an immersive 3D experience with application size, device performance, and PWA offline cache requirements.",
+      ],
+    },
+    solutions: {
+      id: [
+        "Mengarahkan calculation engine agar berjalan lokal dan menempatkan data offline pada IndexedDB melalui Dexie, sehingga fungsi inti tidak mengandalkan API pihak ketiga.",
+        "Membagi pengembangan dalam fase terukur dan menyiapkan Modular Monolith agar pengalaman 3D, konten, data, dan administrasi dapat berkembang secara terarah.",
+      ],
+      en: [
+        "Direct the calculation engine to run locally and persist offline data in IndexedDB through Dexie, so core functionality does not rely on third-party APIs.",
+        "Stage delivery through measurable phases and use a Modular Monolith so 3D experiences, content, data, and administration can evolve coherently.",
+      ],
+    },
+    accent: "from-emerald-500 via-teal-400 to-amber-400",
+    githubUrl: "https://github.com/nabilrobbani84-debug/Islamic-Digital-Experience",
+    documentationUrl: "https://github.com/nabilrobbani84-debug/Islamic-Digital-Experience#readme",
+    featured: true,
+  },
+  {
     id: "staffora-spatial",
     number: "02",
     title: "Staffora Spatial — 3D Workforce Explorer",
@@ -440,12 +548,12 @@ export const projectsList: Project[] = [
       en: "Business Web Platform",
     },
     description: {
-      id: "Platform bisnis jasa duplikat kunci 24 jam berbasis Next.js & TypeScript dengan pemesanan WhatsApp, backend Java Spring Boot, dan Docker.",
-      en: "24/7 professional key duplication business platform built with Next.js, TypeScript, WhatsApp ordering, and Dockerized Java Spring Boot.",
+      id: "Platform bisnis jasa duplikat kunci 24 jam berbasis Next.js & TypeScript yang telah digunakan oleh UMKM Dukun Duplikat Kunci.",
+      en: "24/7 professional key duplication platform built with Next.js and TypeScript, now used by the Dukun Duplikat Kunci small business.",
     },
     fullDescription: {
-      id: "Platform bisnis digital modern untuk jasa duplikat kunci profesional. Website dibangun menggunakan Next.js & TypeScript untuk performa optimal, menampilkan landing page atraktif dengan desain dark navy & gold yang elegan, sistem pemesanan terintegrasi WhatsApp, halaman detail layanan (motor, mobil, rumah, brankas), serta fitur layanan panggil 24 jam. Backend menggunakan Java Spring Boot yang dicontainerisasi dengan Docker untuk kemudahan deployment. Frontend di-deploy ke Firebase Hosting untuk distribusi CDN global yang stabil dan cepat.",
-      en: "Modern digital business platform for professional key duplication services. Built using Next.js & TypeScript for fast load speeds, featuring a dark navy & gold landing page, integrated WhatsApp ordering, detailed service pages (motorcycles, cars, homes, safes), and 24/7 emergency dispatch. Backend uses Java Spring Boot containerized with Docker for straightforward deployment, with frontend deployed on Firebase Hosting for reliable global CDN distribution.",
+      id: "Platform bisnis digital modern untuk jasa duplikat kunci profesional yang telah diimplementasikan dan digunakan oleh UMKM Dukun Duplikat Kunci. Website dibangun menggunakan Next.js & TypeScript untuk performa optimal, menampilkan landing page dark navy & gold, sistem pemesanan terintegrasi WhatsApp, halaman detail layanan motor, mobil, rumah, dan brankas, serta layanan panggil 24 jam. Implementasinya mendukung kehadiran digital UMKM melalui website publik dan profil bisnis Google yang mengarahkan pelanggan ke layanan mereka.",
+      en: "Modern digital business platform for professional key duplication services, implemented and used by the Dukun Duplikat Kunci small business. Built with Next.js and TypeScript, it features a dark navy and gold landing page, WhatsApp ordering, detailed motorcycle, car, home, and safe service pages, and 24/7 emergency dispatch. The implementation supports the business's public website and Google Business Profile presence, directing customers to its services.",
     },
     backgroundAndProblem: {
       id: "Pelanggan yang menghadapi keadaan darurat kunci mobil, motor, rumah, atau brankas memerlukan informasi layanan yang jelas dan jalur pemesanan teknisi 24 jam yang dapat diakses cepat langsung dari smartphone.",
@@ -465,7 +573,7 @@ export const projectsList: Project[] = [
     },
     thumbnail: "/duplikat-kunci.svg",
     thumbnailFit: "cover",
-    gallery: ["/duplikat-kunci.svg"],
+    gallery: ["/duplikat-kunci.svg", "/duplikat-kunci-umkm.svg"],
     technologies: [
       "Next.js",
       "TypeScript",
@@ -505,6 +613,7 @@ export const projectsList: Project[] = [
     },
     accent: "from-yellow-500 via-amber-400 to-orange-500",
     githubUrl: "https://github.com/nabilrobbani84-debug/duplikat_kunci",
+    liveUrl: "https://duplikatkunci.my.id/",
     featured: true,
   },
   {

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">Hasil implementasi website untuk UMKM Dukun Duplikat Kunci</title>
+  <desc id="description">Profil bisnis Google Dukun Duplikat Kunci yang menampilkan website, rating, alamat, dan layanan 24 jam.</desc>
+  <defs>
+    <linearGradient id="map" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e6f4fb"/><stop offset="1" stop-color="#c6e4ef"/></linearGradient>
+    <filter id="cardShadow" x="-10%" y="-15%" width="120%" height="135%"><feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#172033" flood-opacity=".18"/></filter>
+  </defs>
+  <rect width="1200" height="675" fill="#f5f7fb"/>
+  <rect width="1200" height="54" fill="#fff"/>
+  <circle cx="42" cy="27" r="16" fill="#4285f4"/><text x="42" y="33" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="18" font-weight="700">G</text>
+  <text x="72" y="33" fill="#202124" font-family="Arial, sans-serif" font-size="17">Hasil Implementasi untuk UMKM</text>
+  <rect x="902" y="14" width="252" height="28" rx="14" fill="#e8f0fe"/><text x="1028" y="33" text-anchor="middle" fill="#1967d2" font-family="Arial, sans-serif" font-size="12" font-weight="700">Profil Bisnis Google aktif</text>
+
+  <!-- Google business profile card -->
+  <g filter="url(#cardShadow)">
+    <rect x="75" y="87" width="1050" height="518" rx="15" fill="#fff"/>
+  </g>
+  <g transform="translate(105 115)">
+    <!-- gallery -->
+    <rect x="0" y="0" width="235" height="152" rx="9" fill="#d6d9d4"/>
+    <path d="M0 120l52-49 39 32 47-61 97 78v32H0z" fill="#93a7a1"/>
+    <rect x="13" y="16" width="76" height="116" rx="6" fill="#705b46"/>
+    <rect x="23" y="27" width="56" height="74" rx="4" fill="#a38b70"/>
+    <path d="M50 48c-17 0-17 31 0 31s17-31 0-31m0 7a8 8 0 1 1 0 16 8 8 0 0 1 0-16" fill="#f3dd86"/>
+    <text x="20" y="144" fill="#fff" font-family="Arial, sans-serif" font-size="15" font-weight="700">Lihat foto</text>
+    <rect x="245" y="0" width="328" height="152" rx="9" fill="url(#map)"/>
+    <path d="M255 35h302M260 88h294M278 5l90 145M492 4l-85 148M348 0v152M448 0v152" stroke="#b9d5dc" stroke-width="5"/>
+    <path d="M250 65c88-32 181 30 319-16M264 124c105-30 177 25 303-15" stroke="#fff" stroke-width="7" fill="none"/>
+    <circle cx="420" cy="65" r="17" fill="#e94135"/><path d="M420 52c-7 0-12 5-12 12 0 9 12 22 12 22s12-13 12-22c0-7-5-12-12-12z" fill="#e94135"/><circle cx="420" cy="64" r="4" fill="#fff"/>
+    <rect x="582" y="0" width="338" height="152" rx="9" fill="#6d665c"/>
+    <rect x="582" y="0" width="338" height="69" rx="9" fill="#a0a890"/>
+    <path d="M582 58h338" stroke="#727b65" stroke-width="5"/><path d="M600 89h285M616 108h275M597 128h310" stroke="#dbd1ba" stroke-width="11"/>
+    <rect x="816" y="91" width="86" height="44" fill="#495847"/>
+    <text x="590" y="143" fill="#fff" font-family="Arial, sans-serif" font-size="15" font-weight="700">Lihat bagian luar</text>
+
+    <!-- profile details -->
+    <text x="0" y="206" fill="#202124" font-family="Arial, sans-serif" font-size="29" font-weight="500">DUKUN DUPLIKAT KUNCI</text>
+    <text x="0" y="241" fill="#f6a609" font-family="Arial, sans-serif" font-size="20">5,0 ★★★★★</text>
+    <text x="145" y="241" fill="#1a73e8" font-family="Arial, sans-serif" font-size="17">148 Google reviews</text>
+    <text x="0" y="274" fill="#5f6368" font-family="Arial, sans-serif" font-size="17">Key duplication service in Bekasi, West Java</text>
+
+    <!-- action buttons -->
+    <g font-family="Arial, sans-serif" font-size="15" fill="#3c4043" font-weight="600">
+      <rect x="0" y="315" width="123" height="48" rx="24" fill="#fff" stroke="#dadce0"/><text x="62" y="345" text-anchor="middle">◉  Website</text>
+      <rect x="135" y="315" width="154" height="48" rx="24" fill="#fff" stroke="#dadce0"/><text x="212" y="345" text-anchor="middle">◆  Directions</text>
+      <rect x="301" y="315" width="105" height="48" rx="24" fill="#fff" stroke="#dadce0"/><text x="354" y="345" text-anchor="middle">▯  Save</text>
+      <rect x="0" y="376" width="103" height="48" rx="24" fill="#fff" stroke="#dadce0"/><text x="51" y="406" text-anchor="middle">⌯  Share</text>
+      <rect x="115" y="376" width="101" height="48" rx="24" fill="#fff" stroke="#dadce0"/><text x="166" y="406" text-anchor="middle">⌕  Call</text>
+    </g>
+    <path d="M0 458h920" stroke="#dadce0"/>
+    <g font-family="Arial, sans-serif" font-size="16">
+      <text x="0" y="493" fill="#202124" font-weight="700">Address:</text><text x="82" y="493" fill="#3c4043">Jl. Wibawa Mukti II, Jatiluhur, Kec. Jatiasih, Kota Bekasi</text>
+      <text x="0" y="522" fill="#202124" font-weight="700">Phone:</text><text x="67" y="522" fill="#1a73e8">0858-9428-3295</text>
+      <text x="0" y="551" fill="#202124" font-weight="700">Hours:</text><text x="67" y="551" fill="#188038">Open 24 hours</text>
+    </g>
+  </g>
+  <rect x="75" y="623" width="1050" height="1" fill="#d9dee8"/>
+  <text x="600" y="653" text-anchor="middle" fill="#5f6368" font-family="Arial, sans-serif" font-size="14">Implementasi website telah digunakan oleh UMKM Dukun Duplikat Kunci</text>
+</svg>

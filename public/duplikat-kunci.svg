@@ -1,82 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
-  <!-- Background -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">Dukun Duplikat Kunci website</title>
+  <desc id="description">Halaman utama layanan Dukun Duplikat Kunci, ahli kunci panggilan 24 jam di Jabodetabek.</desc>
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#0a1628;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#0d2040;stop-opacity:1" />
+    <linearGradient id="page" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#11132a"/>
+      <stop offset="0.48" stop-color="#102e5c"/>
+      <stop offset="1" stop-color="#102d58"/>
     </linearGradient>
-    <linearGradient id="glow" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#1a3a6b;stop-opacity:0.6" />
-      <stop offset="100%" style="stop-color:#0a1628;stop-opacity:0" />
-    </linearGradient>
+    <radialGradient id="heroGlow" cx="74%" cy="51%" r="46%">
+      <stop offset="0" stop-color="#234d85" stop-opacity=".78"/>
+      <stop offset="1" stop-color="#17376a" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M14 5.7v16.6M5.7 14h16.6" stroke="#e5b800" stroke-opacity=".12" stroke-width="1"/>
+    </pattern>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#000" flood-opacity=".26"/></filter>
   </defs>
-  
-  <rect width="800" height="450" fill="url(#bg)"/>
-  
-  <!-- Glow effect top left -->
-  <ellipse cx="120" cy="200" rx="200" ry="180" fill="url(#glow)" opacity="0.5"/>
-  
-  <!-- Navbar -->
-  <rect width="800" height="56" fill="#0d1b35" opacity="0.95"/>
-  
-  <!-- Logo area -->
-  <!-- Key icon -->
-  <circle cx="28" cy="28" r="10" fill="none" stroke="#f5c518" stroke-width="2.5"/>
-  <circle cx="28" cy="28" r="5" fill="none" stroke="#f5c518" stroke-width="2"/>
-  <line x1="35" y1="28" x2="55" y2="28" stroke="#f5c518" stroke-width="2.5" stroke-linecap="round"/>
-  <line x1="51" y1="28" x2="51" y2="34" stroke="#f5c518" stroke-width="2" stroke-linecap="round"/>
-  <line x1="55" y1="28" x2="55" y2="34" stroke="#f5c518" stroke-width="2" stroke-linecap="round"/>
-  
-  <!-- Logo text -->
-  <text x="65" y="33" font-family="Arial, sans-serif" font-weight="700" font-size="12" fill="#f5c518" letter-spacing="1">DUKUN DUPLIKAT KUNCI</text>
-  
-  <!-- Nav links -->
-  <text x="560" y="33" font-family="Arial, sans-serif" font-size="13" fill="#ffffff" opacity="0.8">Beranda</text>
-  <text x="630" y="33" font-family="Arial, sans-serif" font-size="13" fill="#ffffff" opacity="0.8">Layanan</text>
-  <text x="700" y="33" font-family="Arial, sans-serif" font-size="13" fill="#ffffff" opacity="0.8">Tentang</text>
-  
-  <!-- CTA Button in nav -->
-  <rect x="690" y="16" width="100" height="30" rx="15" fill="#f5c518"/>
-  <text x="740" y="36" font-family="Arial, sans-serif" font-weight="700" font-size="12" fill="#0a1628" text-anchor="middle">Hubungi Kami</text>
-  
-  <!-- Hero section text -->
-  <text x="60" y="130" font-family="Arial, sans-serif" font-weight="900" font-size="38" fill="#ffffff">Solusi Kunci</text>
-  <text x="60" y="180" font-family="Arial, sans-serif" font-weight="900" font-size="38" fill="#f5c518">Profesional &amp; Cepat</text>
-  
-  <text x="60" y="215" font-family="Arial, sans-serif" font-size="13" fill="#8899bb">Ahli duplikat kunci segala jenis kendaraan, rumah,</text>
-  <text x="60" y="234" font-family="Arial, sans-serif" font-size="13" fill="#8899bb">dan brankas. Layanan panggil 24 jam.</text>
-  
-  <!-- WhatsApp Button -->
-  <rect x="60" y="260" width="175" height="44" rx="22" fill="#f5c518"/>
-  <text x="113" y="287" font-family="Arial, sans-serif" font-weight="700" font-size="14" fill="#0a1628">Hubungi Sekarang</text>
-  
-  <!-- Outlined Button -->
-  <rect x="248" y="260" width="140" height="44" rx="22" fill="none" stroke="#f5c518" stroke-width="2"/>
-  <text x="318" y="287" font-family="Arial, sans-serif" font-size="14" fill="#f5c518" text-anchor="middle">Lihat Layanan</text>
-  
-  <!-- Key illustration (right side) -->
-  <g transform="translate(520, 180) rotate(-15)">
-    <!-- Key ring -->
-    <circle cx="60" cy="60" r="55" fill="none" stroke="#8f6e2b" stroke-width="14" opacity="0.85"/>
-    <circle cx="60" cy="60" r="30" fill="none" stroke="#8f6e2b" stroke-width="8" opacity="0.5"/>
-    <!-- Key shaft -->
-    <rect x="108" y="50" width="160" height="20" rx="10" fill="#8f6e2b" opacity="0.85"/>
-    <!-- Key teeth -->
-    <rect x="220" y="70" width="14" height="28" rx="4" fill="#8f6e2b" opacity="0.85"/>
-    <rect x="248" y="70" width="14" height="20" rx="4" fill="#8f6e2b" opacity="0.85"/>
+  <rect width="1200" height="675" fill="url(#page)"/>
+  <rect y="58" width="1200" height="617" fill="url(#grid)"/>
+  <rect y="58" width="1200" height="617" fill="url(#heroGlow)"/>
+
+  <!-- Navigation -->
+  <rect width="1200" height="58" fill="#0a0920"/>
+  <g transform="translate(48 29)">
+    <circle cx="0" cy="-2" r="7" fill="#f6c800"/>
+    <circle cx="0" cy="-2" r="2.6" fill="#0a0920"/>
+    <path d="M5 -2h17l5 5h-5v5h-5v-5h-6z" fill="#f6c800"/>
+    <text x="39" y="4" fill="#f6c800" font-family="Arial, sans-serif" font-weight="700" font-size="14">DUKUN DUPLIKAT KUNCI</text>
   </g>
-  
-  <!-- Service badges -->
-  <rect x="60" y="340" width="110" height="28" rx="14" fill="#1a3a6b" opacity="0.7"/>
-  <text x="115" y="359" font-family="Arial, sans-serif" font-size="11" fill="#f5c518" text-anchor="middle">🔑 Motor &amp; Mobil</text>
-  
-  <rect x="184" y="340" width="90" height="28" rx="14" fill="#1a3a6b" opacity="0.7"/>
-  <text x="229" y="359" font-family="Arial, sans-serif" font-size="11" fill="#f5c518" text-anchor="middle">🏠 Rumah</text>
-  
-  <rect x="288" y="340" width="100" height="28" rx="14" fill="#1a3a6b" opacity="0.7"/>
-  <text x="338" y="359" font-family="Arial, sans-serif" font-size="11" fill="#f5c518" text-anchor="middle">⌚ 24 Jam</text>
-  
-  <!-- Bottom bar -->
-  <rect y="420" width="800" height="30" fill="#060e1e" opacity="0.8"/>
-  <text x="400" y="440" font-family="Arial, sans-serif" font-size="11" fill="#445577" text-anchor="middle">© 2025 Dukun Duplikat Kunci · Next.js · Tailwind CSS · Firebase Hosting</text>
+  <g fill="#e5e7eb" font-family="Arial, sans-serif" font-size="12" font-weight="600">
+    <text x="668" y="34">Beranda</text><text x="751" y="34">Layanan</text><text x="830" y="34">Tentang</text><text x="907" y="34">Area Layanan</text><text x="1017" y="34">FAQ</text>
+  </g>
+  <rect x="1060" y="13" width="112" height="33" rx="17" fill="#f6c800"/>
+  <text x="1116" y="34" text-anchor="middle" fill="#101226" font-family="Arial, sans-serif" font-size="11" font-weight="700">Hubungi Kami</text>
+
+  <!-- Hero copy -->
+  <g font-family="Arial, sans-serif">
+    <text x="40" y="150" fill="#fff" font-size="42" font-weight="800">Ahli Duplikat Kunci</text>
+    <text x="40" y="200" fill="#f6c800" font-size="42" font-weight="800">Panggilan 24 Jam di</text>
+    <text x="40" y="250" fill="#f6c800" font-size="42" font-weight="800">Jabodetabek</text>
+    <text x="40" y="296" fill="#c6cad5" font-size="15">Ahli kunci Bekasi terpercaya melayani duplikat</text>
+    <text x="40" y="321" fill="#c6cad5" font-size="15">kunci mobil, motor, immobilizer, smart key, kunci</text>
+    <text x="40" y="346" fill="#c6cad5" font-size="15">rumah, dan brankas. Siap datang ke lokasi Anda 24</text>
+    <text x="40" y="371" fill="#c6cad5" font-size="15">jam di seluruh Jakarta, Bogor, Depok, Tangerang,</text>
+    <text x="40" y="396" fill="#c6cad5" font-size="15">dan Bekasi.</text>
+  </g>
+  <rect x="40" y="430" width="180" height="45" rx="23" fill="#f6c800" filter="url(#shadow)"/>
+  <text x="130" y="458" text-anchor="middle" fill="#111426" font-family="Arial, sans-serif" font-size="13" font-weight="700">◉  Hubungi Sekarang</text>
+  <rect x="232" y="430" width="137" height="45" rx="23" fill="none" stroke="#f6c800" stroke-width="2"/>
+  <text x="300" y="458" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="13" font-weight="700">Lihat Layanan</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#d5d9e2">
+    <text x="40" y="511" fill="#f6c800">◈</text><text x="58" y="511">Bergaransi</text>
+    <text x="140" y="511" fill="#f6c800">●</text><text x="157" y="511">24 Jam</text>
+    <text x="222" y="511" fill="#f6c800">★</text><text x="240" y="511">4.9/5 Rating</text>
+  </g>
+
+  <!-- Key illustration -->
+  <g transform="translate(884 271) rotate(23)" opacity=".73">
+    <circle cx="88" cy="101" r="50" fill="none" stroke="#8a6d21" stroke-width="18"/>
+    <circle cx="88" cy="101" r="19" fill="none" stroke="#8a6d21" stroke-width="10"/>
+    <path d="M43 80L-110 38l-4 24 22 6-2 18 26 7 2-18 26 7 4-24 78 22z" fill="#8a6d21"/>
+  </g>
+  <rect x="0" y="625" width="1200" height="50" fill="#091a34" fill-opacity=".38"/>
+  <text x="40" y="656" fill="#9aafca" font-family="Arial, sans-serif" font-size="12">Website UMKM Dukun Duplikat Kunci • Implementasi Next.js &amp; TypeScript</text>
 </svg>
