@@ -83,9 +83,9 @@ export const projectsList: Project[] = [
         "Deliver a standalone bilingual (EN/ID) Luna Atlas Assistant and an in-memory RAM workspace photo luminance/glare inspector with optional server-side LLM forwarding.",
       ],
     },
-    thumbnail: "/bioverse-ai.svg",
+    thumbnail: "/bioverse-ai.jpg",
     thumbnailFit: "cover",
-    gallery: ["/bioverse-ai.svg"],
+    gallery: ["/bioverse-ai.jpg"],
     technologies: [
       "React 19",
       "TypeScript",

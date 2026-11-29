@@ -372,7 +372,7 @@ export const projectsData: ProjectData[] = [
     ],
     accent: "from-teal-400 via-cyan-500 to-sky-600",
     github: "https://github.com/nabilrobbani84-debug/BIOVERSE-AI",
-    image: "/bioverse-ai.svg",
+    image: "/bioverse-ai.jpg",
     featured: true,
   },
   {
