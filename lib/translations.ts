@@ -352,6 +352,30 @@ export const translations = {
 
 export const projectsData: ProjectData[] = [
   {
+    title: "BIOVERSE AI — 3D Human Anatomy & Ergonomics Lab",
+    category: "Web Apps",
+    description: {
+      id: "Platform laboratorium edukasi interaktif 3D untuk eksplorasi anatomi manusia, ergonomi ruang kerja, dan simulasi aktivitas harian berbasis dataset BodyParts3D 4.0 (2.234 source mesh, 3.432 konsep FMA, 15 sistem anatomi dalam 15 chunk biner .bin.gz). Mengintegrasikan 9 modul laboratorium (Overview, Bio-digital Twin, Anatomy Explorer, Ergonomic Lab, Lifestyle Simulator, Stretch Studio, AI Luna bilingual ID/EN, Health Insights, dan Settings) menggunakan React 19, TypeScript, Vite, Three.js / React Three Fiber, Zustand, dan Recharts, didukung backend mandiri Express 5 + Prisma ORM (PostgreSQL) serta inspektor pencahayaan foto meja kerja in-memory (RAM).",
+      en: "Educational interactive 3D human anatomy, workstation ergonomics, and everyday movement laboratory built around the BodyParts3D 4.0 reference dataset (2,234 source meshes, 3,432 FMA concepts, 15 anatomical systems streamed via 15 compressed .bin.gz chunks). Unites 9 modules (Overview, Bio-digital Twin, Anatomy Explorer, Ergonomic Lab, Lifestyle Simulator, Stretch Studio, bilingual EN/ID AI Luna, Health Insights, and Settings) with React 19, TypeScript, Vite, Three.js / React Three Fiber, Zustand, and Recharts, backed by standalone Express 5 + Prisma ORM (PostgreSQL) and an in-memory RAM workspace photo luminance/glare inspector.",
+    },
+    badges: [
+      { label: "React 19", color: "cyan", icon: "⚛️" },
+      { label: "TypeScript", color: "sky", icon: "TS" },
+      { label: "Three.js / R3F", color: "indigo", icon: "🧊" },
+      { label: "Vite", color: "purple", icon: "⚡" },
+      { label: "Zustand", color: "orange", icon: "🐻" },
+      { label: "Recharts", color: "green", icon: "📊" },
+      { label: "Express 5", color: "amber", icon: "🚂" },
+      { label: "Prisma ORM", color: "purple", icon: "◮" },
+      { label: "PostgreSQL", color: "sky", icon: "🐘" },
+      { label: "Zod", color: "cyan", icon: "✓" },
+    ],
+    accent: "from-teal-400 via-cyan-500 to-sky-600",
+    github: "https://github.com/nabilrobbani84-debug/BIOVERSE-AI",
+    image: "/bioverse-ai.svg",
+    featured: true,
+  },
+  {
     title: "Staffora Spatial — 3D Workforce Explorer",
     category: "Internal Systems",
     description: {

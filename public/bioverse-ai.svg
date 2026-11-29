@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-labelledby="title desc">
+  <title id="title">BIOVERSE AI 3D Human Anatomy and Ergonomics Laboratory preview</title>
+  <desc id="desc">Scientific Graphite Laboratory UI showing the 9-module navigation rail, central 3D BodyParts3D 4.0 anatomical specimen chamber with axial scan and FMA telemetry, and Luna Atlas Assistant inspector.</desc>
+  <defs>
+    <linearGradient id="shellBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#080D13"/>
+      <stop offset="0.55" stop-color="#0B1118"/>
+      <stop offset="1" stop-color="#101A24"/>
+    </linearGradient>
+    <linearGradient id="chamberGlow" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#55C4BD" stop-opacity="0.18"/>
+      <stop offset="0.5" stop-color="#55C4BD" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#080D13" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="tealAccent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#55C4BD"/>
+      <stop offset="1" stop-color="#B7D6D1"/>
+    </linearGradient>
+    <linearGradient id="specimenFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B7D6D1" stop-opacity="0.88"/>
+      <stop offset="0.5" stop-color="#55C4BD" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#2D7F7A" stop-opacity="0.38"/>
+    </linearGradient>
+    <pattern id="labGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#253440" stroke-opacity="0.45" stroke-width="0.8"/>
+    </pattern>
+  </defs>
+
+  <!-- Outer Canvas -->
+  <rect width="800" height="450" fill="url(#shellBg)"/>
+
+  <!-- Application Frame -->
+  <g transform="translate(22, 20)">
+    <rect width="756" height="410" rx="16" fill="#0B1118" stroke="#253440" stroke-width="1.2"/>
+
+    <!-- Top Telemetry Bar -->
+    <rect x="1" y="1" width="754" height="44" rx="15" fill="#111B24"/>
+    <line x1="1" y1="45" x2="755" y2="45" stroke="#253440" stroke-width="1"/>
+
+    <!-- Brand Mark -->
+    <rect x="16" y="11" width="24" height="24" rx="6" fill="#18242D" stroke="#55C4BD" stroke-width="1.2"/>
+    <circle cx="28" cy="23" r="6" fill="none" stroke="#55C4BD" stroke-width="1.6"/>
+    <circle cx="28" cy="23" r="2" fill="#B7D6D1"/>
+    <text x="48" y="27" font-family="ui-sans-serif, system-ui, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="0.8" fill="#E8EEF0">BIOVERSE AI</text>
+    <text x="142" y="27" font-family="ui-monospace, Consolas, monospace" font-size="10" fill="#71818B">BodyParts3D 4.0 // 15 SYSTEMS</text>
+
+    <!-- Search FMA Pill -->
+    <rect x="336" y="10" width="212" height="25" rx="6" fill="#080D13" stroke="#253440"/>
+    <text x="348" y="26" font-family="ui-monospace, Consolas, monospace" font-size="10" fill="#A3B1B8">/ Search 3,432 FMA structures...</text>
+
+    <!-- Verified Dataset Badge -->
+    <rect x="562" y="10" width="176" height="25" rx="6" fill="#18242D" stroke="#55C4BD" stroke-opacity="0.45"/>
+    <circle cx="575" cy="22.5" r="3.5" fill="#55C4BD"/>
+    <text x="585" y="26" font-family="ui-monospace, Consolas, monospace" font-size="10" font-weight="600" fill="#E8EEF0">2,234 MESHES READY</text>
+
+    <!-- Left Navigation Rail (9 Real Modules) -->
+    <g transform="translate(1, 46)">
+      <rect width="152" height="363" fill="#111B24"/>
+      <line x1="152" y1="0" x2="152" y2="363" stroke="#253440" stroke-width="1"/>
+
+      <text x="16" y="24" font-family="ui-monospace, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="1.2" fill="#71818B">LABORATORY</text>
+
+      <text x="24" y="48" font-family="Arial, sans-serif" font-size="11" fill="#A3B1B8">Overview</text>
+      <text x="24" y="74" font-family="Arial, sans-serif" font-size="11" fill="#A3B1B8">Bio-digital Twin</text>
+
+      <!-- Active Module: Anatomy Explorer -->
+      <rect x="10" y="86" width="132" height="28" rx="6" fill="#18242D" stroke="#55C4BD" stroke-width="1"/>
+      <rect x="10" y="92" width="3" height="16" rx="1.5" fill="#55C4BD"/>
+      <text x="24" y="104" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#55C4BD">Anatomy Explorer</text>
+
+      <text x="24" y="134" font-family="Arial, sans-serif" font-size="11" fill="#A3B1B8">Ergonomic Lab</text>
+      <text x="24" y="160" font-family="Arial, sans-serif" font-size="11" fill="#A3B1B8">Lifestyle Simulator</text>
+      <text x="24" y="186" font-family="Arial, sans-serif" font-size="11" fill="#A3B1B8">Stretch Studio</text>
+      <text x="24" y="212" font-family="Arial, sans-serif" font-size="11" fill="#B7D6D1">AI Luna Assistant</text>
+      <text x="24" y="238" font-family="Arial, sans-serif" font-size="11" fill="#A3B1B8">Health Insights</text>
+      <text x="24" y="264" font-family="Arial, sans-serif" font-size="11" fill="#71818B">Settings</text>
+
+      <!-- Bottom Binary Stream Status -->
+      <rect x="12" y="308" width="128" height="42" rx="8" fill="#080D13" stroke="#253440"/>
+      <text x="22" y="325" font-family="ui-monospace, Consolas, monospace" font-size="9" fill="#55C4BD">STREAM: 15 CHUNKS</text>
+      <text x="22" y="340" font-family="ui-monospace, Consolas, monospace" font-size="8.5" fill="#71818B">body-0..14.bin.gz</text>
+    </g>
+
+    <!-- Center 3D Specimen Chamber (#080D13) -->
+    <g transform="translate(165, 58)">
+      <rect width="368" height="338" rx="12" fill="#080D13" stroke="#253440" stroke-width="1"/>
+      <rect width="368" height="338" rx="12" fill="url(#labGrid)"/>
+      <ellipse cx="184" cy="175" rx="135" ry="145" fill="url(#chamberGlow)"/>
+
+      <!-- Corner Instrument Crosshairs -->
+      <path d="M14 24 V14 H24 M344 14 H354 V24 M14 314 V324 H24 M344 324 H354 V314" fill="none" stroke="#55C4BD" stroke-width="1.2" stroke-opacity="0.7"/>
+
+      <!-- Chamber HUD Top -->
+      <text x="22" y="28" font-family="ui-monospace, Consolas, monospace" font-size="9.5" fill="#55C4BD">CHAMBER // MUSCULOSKELETAL + THORACIC</text>
+      <text x="292" y="28" font-family="ui-monospace, Consolas, monospace" font-size="9.5" fill="#A3B1B8">FOV 38°</text>
+
+      <!-- Sagittal / Axial Plumb Reference Line -->
+      <line x1="184" y1="38" x2="184" y2="302" stroke="#55C4BD" stroke-opacity="0.28" stroke-dasharray="3 4"/>
+      <ellipse cx="184" cy="296" rx="76" ry="14" fill="none" stroke="#55C4BD" stroke-opacity="0.45" stroke-width="1.2"/>
+      <ellipse cx="184" cy="296" rx="46" ry="8" fill="none" stroke="#B7D6D1" stroke-opacity="0.3" stroke-width="1"/>
+
+      <!-- Stylized 3D Anatomical Human Upper/Full Specimen Wireframe + Highlight -->
+      <g transform="translate(184, 166)">
+        <!-- Cranium & Cervical Spine -->
+        <ellipse cx="0" cy="-94" rx="18" ry="23" fill="url(#specimenFill)" stroke="#B7D6D1" stroke-width="1.2"/>
+        <path d="M-8 -98 C-4 -105 4 -105 8 -98" fill="none" stroke="#080D13" stroke-width="1"/>
+        <rect x="-4" y="-70" width="8" height="14" rx="2" fill="#55C4BD" opacity="0.8"/>
+
+        <!-- Clavicles & Scapular / Shoulder Girdle -->
+        <path d="M-46 -52 Q0 -62 46 -52" fill="none" stroke="#B7D6D1" stroke-width="3" stroke-linecap="round"/>
+
+        <!-- Thoracic Ribcage Mesh -->
+        <ellipse cx="0" cy="-22" rx="34" ry="38" fill="url(#specimenFill)" opacity="0.45" stroke="#55C4BD" stroke-width="1.2"/>
+        <path d="M-26 -40 Q0 -32 26 -40 M-31 -28 Q0 -19 31 -28 M-30 -16 Q0 -7 30 -16 M-24 -4 Q0 4 24 -4" fill="none" stroke="#E8EEF0" stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round"/>
+
+        <!-- Highlighted Cardiac / Trapezius FMA Selection -->
+        <circle cx="8" cy="-24" r="9" fill="#55C4BD" opacity="0.9"/>
+        <circle cx="8" cy="-24" r="15" fill="none" stroke="#55C4BD" stroke-width="1.2" stroke-dasharray="2 2"/>
+
+        <!-- Spine Column & Pelvis -->
+        <line x1="0" y1="-56" x2="0" y2="42" stroke="#E8EEF0" stroke-width="3" stroke-dasharray="4 2"/>
+        <path d="M-26 34 Q0 50 26 34 L20 56 Q0 64 -20 56 Z" fill="url(#specimenFill)" stroke="#55C4BD" stroke-width="1.2"/>
+
+        <!-- Upper Limbs -->
+        <path d="M-46 -50 L-58 -4 L-64 40 M46 -50 L58 -4 L64 40" fill="none" stroke="#B7D6D1" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+
+        <!-- Lower Limbs -->
+        <path d="M-15 56 L-18 106 L-16 124 M15 56 L18 106 L16 124" fill="none" stroke="#B7D6D1" stroke-width="4.5" stroke-linecap="round" opacity="0.75"/>
+
+        <!-- Callout Line to Selected FMA Node -->
+        <path d="M18 -30 L56 -56 H132" fill="none" stroke="#55C4BD" stroke-width="1.2"/>
+        <rect x="60" y="-76" width="112" height="24" rx="5" fill="#18242D" stroke="#55C4BD"/>
+        <text x="68" y="-61" font-family="ui-monospace, Consolas, monospace" font-size="9.5" font-weight="700" fill="#E8EEF0">FMA_7088 // Heart</text>
+      </g>
+
+      <!-- Bottom Chamber Controls (Isolate / Exploded View / Shell) -->
+      <g transform="translate(18, 298)">
+        <rect width="74" height="24" rx="5" fill="#55C4BD"/>
+        <text x="37" y="16" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="700" fill="#0B1118">Isolate</text>
+
+        <rect x="82" width="96" height="24" rx="5" fill="#18242D" stroke="#253440"/>
+        <text x="130" y="16" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#E8EEF0">Explode: 35%</text>
+
+        <rect x="186" width="146" height="24" rx="5" fill="#18242D" stroke="#253440"/>
+        <text x="259" y="16" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="9" fill="#B7D6D1">Axial Sweep: Active</text>
+      </g>
+    </g>
+
+    <!-- Right Inspector & AI Luna Assistant Rail -->
+    <g transform="translate(545, 58)">
+      <!-- FMA Structure Dossier -->
+      <rect width="198" height="156" rx="12" fill="#18242D" stroke="#253440"/>
+      <text x="16" y="24" font-family="ui-monospace, Consolas, monospace" font-size="9" font-weight="700" fill="#55C4BD">FMA INSPECTOR</text>
+      <text x="16" y="46" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#E8EEF0">Thoracic &amp; Posture</text>
+      <text x="16" y="64" font-family="Arial, sans-serif" font-size="10" fill="#A3B1B8">System: Cardiovascular / Axial</text>
+
+      <rect x="16" y="78" width="166" height="30" rx="6" fill="#111B24" stroke="#253440"/>
+      <text x="26" y="97" font-family="ui-monospace, Consolas, monospace" font-size="9.5" fill="#B7D6D1">Ergonomic Plumb: +1.4°</text>
+
+      <rect x="16" y="116" width="166" height="26" rx="6" fill="url(#tealAccent)"/>
+      <text x="99" y="133" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#0B1118">Open in Stretch Studio</text>
+
+      <!-- Luna Bilingual Atlas Assistant + RAM Photo Inspector -->
+      <g transform="translate(0, 168)">
+        <rect width="198" height="170" rx="12" fill="#18242D" stroke="#253440"/>
+        <circle cx="22" cy="22" r="5" fill="#55C4BD"/>
+        <text x="34" y="26" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#E8EEF0">AI Luna Assistant</text>
+        <text x="156" y="25" font-family="ui-monospace, Consolas, monospace" font-size="9" fill="#B7D6D1">ID / EN</text>
+
+        <rect x="14" y="38" width="170" height="58" rx="8" fill="#111B24" stroke="#253440"/>
+        <text x="22" y="55" font-family="Arial, sans-serif" font-size="9.5" fill="#E8EEF0">Cervical &amp; upper trapezius</text>
+        <text x="22" y="70" font-family="Arial, sans-serif" font-size="9.5" fill="#A3B1B8">load reduced at 15° monitor</text>
+        <text x="22" y="85" font-family="ui-monospace, Consolas, monospace" font-size="9" fill="#55C4BD">→ Jump to FMA_32521</text>
+
+        <rect x="14" y="106" width="170" height="48" rx="8" fill="#080D13" stroke="#55C4BD" stroke-opacity="0.4"/>
+        <text x="22" y="124" font-family="ui-monospace, Consolas, monospace" font-size="9" font-weight="700" fill="#55C4BD">RAM PHOTO INSPECTOR</text>
+        <text x="22" y="140" font-family="Arial, sans-serif" font-size="9" fill="#A3B1B8">Glare &amp; luminance check ready</text>
+      </g>
+    </g>
+  </g>
+</svg>

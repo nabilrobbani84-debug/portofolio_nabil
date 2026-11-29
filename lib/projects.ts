@@ -51,8 +51,148 @@ export interface Project {
 
 export const projectsList: Project[] = [
   {
-    id: "staffora-spatial",
+    id: "bioverse-ai",
     number: "01",
+    title: "BIOVERSE AI — 3D Human Anatomy & Ergonomics Lab",
+    category: "Web Apps",
+    status: {
+      id: "9-Module 3D Scientific Lab",
+      en: "9-Module 3D Scientific Lab",
+    },
+    description: {
+      id: "Laboratorium eksplorasi anatomi manusia 3D, ergonomi kerja, dan pergerakan harian berbasis dataset BodyParts3D 4.0 (2.234 mesh, 3.432 konsep FMA, 15 sistem organ) dengan asisten bilingual AI Luna.",
+      en: "Interactive 3D human anatomy, workstation ergonomics, and movement laboratory built on BodyParts3D 4.0 (2,234 meshes, 3,432 FMA concepts, 15 systems) with the bilingual Luna Atlas Assistant.",
+    },
+    fullDescription: {
+      id: "Platform laboratorium edukasi interaktif 3D untuk eksplorasi anatomi manusia, ergonomi ruang kerja, dan simulasi aktivitas harian yang dibangun di atas dataset referensi BodyParts3D 4.0 (2.234 source mesh, 3.432 konsep Foundational Model of Anatomy / FMA, dan 15 sistem anatomi dalam 15 chunk biner terkompresi .bin.gz). Aplikasi mengintegrasikan 9 modul laboratorium (Overview, Bio-digital Twin, Anatomy Explorer, Ergonomic Lab, Lifestyle Simulator, Stretch Studio, AI Luna, Health Insights, dan Settings) menggunakan React 19, TypeScript, Vite, Three.js / React Three Fiber, Zustand, dan Recharts, didukung backend Express 5 + Prisma ORM (PostgreSQL) yang mampu berjalan sepenuhnya mandiri tanpa ketergantungan API key eksternal.",
+      en: "Educational interactive 3D human anatomy, workstation ergonomics, and everyday movement laboratory engineered around the BodyParts3D 4.0 reference dataset (2,234 source meshes, 3,432 Foundational Model of Anatomy / FMA concepts, and 15 anatomical systems streamed via 15 compressed .bin.gz binary chunks). Unites 9 specialized modules (Overview, Bio-digital Twin, Anatomy Explorer, Ergonomic Lab, Lifestyle Simulator, Stretch Studio, AI Luna, Health Insights, and Settings) built with React 19, TypeScript, Vite, Three.js / React Three Fiber, Zustand, and Recharts, paired with a standalone-capable Express 5 + Prisma ORM (PostgreSQL) backend.",
+    },
+    backgroundAndProblem: {
+      id: "Materi anatomi medis maupun panduan ergonomi meja kerja umumnya disajikan melalui gambar 2D statis yang terpisah dari konteks postur dan kebiasaan harian, sementara banyak aplikasi berbasis AI mewajibkan unggah foto ke pihak ketiga atau API berbayar agar dapat berjalan.",
+      en: "Human anatomy references and desk ergonomics guides are typically split across flat 2D diagrams disconnected from daily posture routines, while vision-assisted wellness tools often require paid external APIs or disk uploads to function.",
+    },
+    objectives: {
+      id: [
+        "Menyajikan 2.234 mesh dan 3.432 konsep FMA dari 15 sistem tubuh BodyParts3D 4.0 secara interaktif di browser dengan pencarian instan, isolasi organ, dan exploded view.",
+        "Menghubungkan eksplorasi anatomi 3D langsung dengan evaluasi postur (Ergonomic Lab), simulasi rutinitas 24 jam (Lifestyle Simulator), dan panduan peregangan terukur (Stretch Studio).",
+        "Menyediakan AI Luna Atlas Assistant bilingual (ID/EN) dan inspeksi pencahayaan foto meja kerja langsung di RAM (in-memory) tanpa wajib memakai API eksternal.",
+      ],
+      en: [
+        "Render 2,234 meshes and 3,432 FMA concepts across all 15 BodyParts3D 4.0 anatomical systems interactively in the browser with instant search, isolation, and exploded views.",
+        "Bridge 3D reference anatomy directly with sagittal posture analysis (Ergonomic Lab), 24-hour routine modeling (Lifestyle Simulator), and guided desk stretches (Stretch Studio).",
+        "Deliver a standalone bilingual (EN/ID) Luna Atlas Assistant and an in-memory RAM workspace photo luminance/glare inspector with optional server-side LLM forwarding.",
+      ],
+    },
+    thumbnail: "/bioverse-ai.svg",
+    thumbnailFit: "cover",
+    gallery: ["/bioverse-ai.svg"],
+    technologies: [
+      "React 19",
+      "TypeScript",
+      "Three.js / R3F",
+      "Vite",
+      "Drei",
+      "Framer Motion",
+      "Zustand",
+      "Recharts",
+      "Express 5",
+      "Prisma ORM",
+      "PostgreSQL",
+      "Zod",
+      "JWT + bcrypt",
+      "Multer (In-Memory)",
+    ],
+    techStack: {
+      frontend: [
+        "React 19",
+        "TypeScript",
+        "Vite",
+        "Three.js",
+        "React Three Fiber",
+        "Drei",
+        "Framer Motion",
+        "Zustand",
+        "Recharts",
+        "Scientific Graphite Design System CSS",
+      ],
+      backend: [
+        "Node.js",
+        "Express 5",
+        "Multer (RAM Buffer Inspector)",
+        "JWT + bcryptjs",
+        "Helmet / CORS / Rate Limit",
+        "Zod",
+      ],
+      database: [
+        "PostgreSQL",
+        "Prisma ORM",
+        "BodyParts3D 4.0 Manifest (atlas.json)",
+      ],
+      infrastructure: [
+        "15 Gzipped Binary Mesh Chunks (.bin.gz)",
+        "Standalone Local Engine + Optional OpenAI/Ollama Proxy",
+      ],
+      tools: [
+        "Atlas Integrity Validator (validate-atlas.mjs)",
+        "Headless E2E Smoke Suite (9 Modules × 8 Viewports)",
+      ],
+    },
+    features: {
+      id: [
+        "Anatomy Explorer 15 sistem organ (2.234 mesh, 3.432 FMA) dengan pencarian keyboard ('/'), double-click focus, isolate, hide/restore, dan exploded layout",
+        "Bio-digital Twin full-height dengan toggle siluet tubuh translusen, sapuan aksial (axial sweep), dan preset fokus sistem vital",
+        "Ergonomic Lab dengan garis panduan sagital (plumb guide), preset meja kerja, FMA inspector, dan panel komparasi postur berdampingan",
+        "Stretch Studio (timer 5 latihan peregangan meja kerja dengan sorotan otot & tendon 3D) dan Lifestyle Simulator 24 jam",
+        "AI Luna Bilingual Assistant (ID/EN) yang mengkueri atlas.json secara langsung dilengkapi tautan lompat ke konsep FMA 3D",
+        "Local Workspace Photo Inspector yang memproses foto meja kerja (≤5 MB) murni di RAM untuk mengukur luminansi & kontras silau tanpa menyimpan file ke disk",
+        "Tema ganda terverifikasi WCAG AA (Dark Graphite Lab & Light Clinical Workspace), mode Reduced Motion, dan suite E2E otomatis pada 8 ukuran layar",
+      ],
+      en: [
+        "15-system Anatomy Explorer (2,234 meshes, 3,432 FMA concepts) with keyboard search ('/'), double-click camera focus, isolate, hide/restore, and exploded view",
+        "Full-height Bio-digital Twin featuring a translucent body shell toggle, pauseable axial sweep, and vital-system focus presets",
+        "Ergonomic Lab with sagittal plumb line guides, workstation presets, FMA structure inspector, and side-by-side posture comparison",
+        "Guided Stretch Studio countdown timer highlighting targeted 3D muscles & tendons alongside a 24-hour Lifestyle Simulator",
+        "Bilingual (EN/ID) AI Luna Atlas Assistant querying atlas.json with one-click 3D FMA concept deep links",
+        "Consent-gated in-memory Workspace Photo Inspector analyzing desk luminance and glare contrast strictly in RAM (never written to disk)",
+        "WCAG AA verified Dark Graphite Lab & Light Clinical Workspace themes, Reduced Motion controls, and headless E2E tests across 8 viewports",
+      ],
+    },
+    architecture: {
+      id: "Frontend React 19 + TypeScript + Vite memuat manifest BodyParts3D 4.0 (atlas.json) dan melakukan streaming 15 berkas geometri biner terkompresi (body-0.bin.gz s/d body-14.bin.gz) ke scene Three.js / React Three Fiber dengan manajemen state Zustand. Backend Express 5 menangani autentikasi JWT + bcrypt, pengamanan Helmet/CORS/rate-limit, validasi Zod, serta menyediakan endpoint mandiri untuk Luna Atlas Assistant (/api/assistant/chat) dan pemrosesan piksel gambar di memori via Multer (/api/assistant/workspace), dengan skema Prisma ORM di atas PostgreSQL (User, LifestyleRecord, SimulationSession, WorkspaceAnalysis, StretchingHistory) serta opsi penerusan LLM sisi server.",
+      en: "The React 19 + TypeScript + Vite client loads the BodyParts3D 4.0 manifest (atlas.json) and streams 15 gzipped binary geometry chunks (body-0..14.bin.gz) into a custom Three.js / React Three Fiber engine managed via Zustand. The Express 5 backend enforces JWT + bcrypt auth, Helmet/CORS/rate-limiting, and Zod validation while serving standalone endpoints for the Luna Atlas Assistant (/api/assistant/chat) and RAM-only Multer pixel luminance analysis (/api/assistant/workspace), backed by a PostgreSQL Prisma schema and optional server-side OpenAI/Ollama forwarding.",
+    },
+    role: {
+      id: "Full-Stack & 3D Web Engineer — merancang pipeline biner BodyParts3D 4.0, membangun ke-9 modul interaktif React 19 + R3F beserta sistem desain Scientific Graphite WCAG AA, mengembangkan Express 5 API + AI Luna bilingual & inspektor foto RAM, skema Prisma PostgreSQL, serta skrip pengujian E2E otomatis.",
+      en: "Full-Stack & 3D Web Engineer — architected the compressed BodyParts3D 4.0 binary streaming pipeline, built all 9 interactive React 19 + R3F modules and WCAG AA Scientific Graphite design system, engineered the Express 5 API with bilingual Luna & RAM photo analysis, modeled the Prisma PostgreSQL schema, and wrote the 8-viewport E2E verification suite.",
+    },
+    challenges: {
+      id: [
+        "Memuat dan merender ribuan struktur anatomi (2.234 mesh, 3.432 konsep FMA) di browser tanpa membebani memori awal atau menurunkan responsivitas picking 3D.",
+        "Menyediakan asisten anatomi cerdas dan analisis ergonomi foto meja kerja yang tetap berfungsi penuh secara lokal tanpa bergantung pada API key eksternal serta menjaga privasi foto pengguna.",
+      ],
+      en: [
+        "Streaming and picking across 2,234 anatomical meshes and 3,432 FMA concepts in WebGL without stalling initial page load or frame pacing.",
+        "Delivering a responsive bilingual anatomy assistant and workspace photo analyzer that works 100% standalone without mandatory third-party AI keys while protecting user privacy.",
+      ],
+    },
+    solutions: {
+      id: [
+        "Memecah geometri BodyParts3D 4.0 menjadi 15 chunk biner terkompresi (.bin.gz) dengan manifest terindeks (atlas.json), skrip validasi integritas (validate-atlas.mjs), serta kontrol isolate/layer per sistem.",
+        "Membangun mesin pencocokan pengetahuan bilingual langsung di Express atas data FMA serta memproses buffer gambar unggahan murni di RAM (Multer memoryStorage) untuk menghitung luminansi dan kontras silau secara lokal.",
+      ],
+      en: [
+        "Partitioned BodyParts3D 4.0 geometry into 15 gzipped binary chunks (.bin.gz) indexed by atlas.json with automated manifest verification (validate-atlas.mjs) and per-system layer isolation.",
+        "Engineered a server-side bilingual FMA knowledge resolver on Express and processed uploaded desk photos strictly in RAM via Multer memoryStorage to compute real pixel luminance and glare metrics.",
+      ],
+    },
+    accent: "from-teal-400 via-cyan-500 to-sky-600",
+    githubUrl: "https://github.com/nabilrobbani84-debug/BIOVERSE-AI",
+    documentationUrl: "https://github.com/nabilrobbani84-debug/BIOVERSE-AI#readme",
+    featured: true,
+  },
+  {
+    id: "staffora-spatial",
+    number: "02",
     title: "Staffora Spatial — 3D Workforce Explorer",
     category: "Internal Systems",
     status: {
@@ -200,7 +340,7 @@ export const projectsList: Project[] = [
   },
   {
     id: "flowsphere-management-dashboard",
-    number: "02",
+    number: "03",
     title: "FlowSphere Management Dashboard",
     category: "Internal Systems",
     status: {
@@ -292,7 +432,7 @@ export const projectsList: Project[] = [
   },
   {
     id: "dukun-duplikat-kunci",
-    number: "03",
+    number: "04",
     title: "Dukun Duplikat Kunci",
     category: "Web Apps",
     status: {
@@ -369,7 +509,7 @@ export const projectsList: Project[] = [
   },
   {
     id: "ruqyah-syariyyah",
-    number: "04",
+    number: "05",
     title: "Ruqyah Syar'iyyah",
     category: "Web Apps",
     status: {
@@ -437,7 +577,7 @@ export const projectsList: Project[] = [
   },
   {
     id: "warkop-qr-payment",
-    number: "05",
+    number: "06",
     title: "Warkop QR Payment System",
     category: "Internal Systems",
     status: {
@@ -529,7 +669,7 @@ export const projectsList: Project[] = [
   },
   {
     id: "fintech-core-api",
-    number: "06",
+    number: "07",
     title: "FinTech Core API",
     category: "APIs",
     status: {
@@ -632,7 +772,7 @@ export const projectsList: Project[] = [
   },
   {
     id: "bookwise-library",
-    number: "07",
+    number: "08",
     title: "BookWise Library",
     category: "Web Apps",
     status: {
@@ -700,7 +840,7 @@ export const projectsList: Project[] = [
   },
   {
     id: "recruitment-platform",
-    number: "08",
+    number: "09",
     title: "Recruitment Platform",
     category: "Web Apps",
     status: {
@@ -762,7 +902,7 @@ export const projectsList: Project[] = [
   },
   {
     id: "modiva-app",
-    number: "09",
+    number: "10",
     title: "Modiva App",
     category: "Mobile Apps",
     status: {
@@ -830,7 +970,7 @@ export const projectsList: Project[] = [
   },
   {
     id: "helpdesk-hub",
-    number: "10",
+    number: "11",
     title: "Helpdesk Hub",
     category: "Internal Systems",
     status: {
@@ -897,7 +1037,7 @@ export const projectsList: Project[] = [
   },
   {
     id: "web-movieapp",
-    number: "11",
+    number: "12",
     title: "Web MovieApp",
     category: "Web Apps",
     status: {
@@ -955,7 +1095,7 @@ export const projectsList: Project[] = [
   },
   {
     id: "kidstation",
-    number: "12",
+    number: "13",
     title: "Kidstation",
     category: "Internal Systems",
     status: {
