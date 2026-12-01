@@ -376,6 +376,29 @@ export const projectsData: ProjectData[] = [
     featured: true,
   },
   {
+    title: "PHYSICA AI — Virtual 3D Science Laboratory",
+    category: "Web Apps",
+    description: {
+      id: "Platform laboratorium fisika virtual 3D full-stack berbasis React, TypeScript, Vite, Three.js / React Three Fiber, Drei, GSAP, Zustand, dan Tailwind CSS dengan backend asisten ilmiah Express + Google Gemini API (beserta fallback deterministik local-physics-engine). Mengimplementasikan solver numerik 240 Hz Runge-Kutta orde ke-4 (RK4) dan analitik pada 6 eksperimen sains (Nonlinear Pendulum, Ballistic Projectile, DC Electric Circuit, Geometric Optics & Dispersion, Newton's Cradle, dan Newtonian Gravitation), pipeline 5 model instrumen .glb modular + skrip Python Blender 4.x, serta pengujian akurasi Vitest.",
+      en: "Interactive full-stack 3D virtual physics laboratory built with React, TypeScript, Vite, Three.js / React Three Fiber, Drei, GSAP, Zustand, and Tailwind CSS paired with an Express + Google Gemini API scientific assistant backend (including a deterministic local-physics-engine fallback). Runs 240 Hz 4th-order Runge-Kutta (RK4) and analytical solvers across 6 experiments (Nonlinear Pendulum, Ballistic Projectile, DC Electric Circuit, Geometric Optics & Dispersion, Newton's Cradle, and Newtonian Gravitation), backed by 5 modular .glb lab models, a Blender 4.x Python pipeline, and Vitest accuracy suites.",
+    },
+    badges: [
+      { label: "React", color: "cyan", icon: "⚛️" },
+      { label: "TypeScript", color: "sky", icon: "TS" },
+      { label: "Three.js / R3F", color: "indigo", icon: "🧊" },
+      { label: "GSAP", color: "green", icon: "✨" },
+      { label: "Zustand", color: "orange", icon: "🐻" },
+      { label: "Express", color: "amber", icon: "🚂" },
+      { label: "Gemini API", color: "purple", icon: "✦" },
+      { label: "Blender / GLB", color: "sky", icon: "📦" },
+      { label: "Vitest", color: "rose", icon: "🧪" },
+    ],
+    accent: "from-sky-500 via-cyan-500 to-blue-600",
+    github: "https://github.com/nabilrobbani84-debug/physica",
+    image: "/laboratorium.png",
+    featured: true,
+  },
+  {
     title: "Staffora Spatial — 3D Workforce Explorer",
     category: "Internal Systems",
     description: {

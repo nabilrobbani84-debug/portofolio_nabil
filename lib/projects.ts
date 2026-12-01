@@ -191,8 +191,140 @@ export const projectsList: Project[] = [
     featured: true,
   },
   {
+    id: "physica-ai",
+    number: "02",
+    title: "PHYSICA AI — Virtual 3D Science Laboratory",
+    category: "Web Apps",
+    status: {
+      id: "240 Hz RK4 3D Physics Lab",
+      en: "240 Hz RK4 3D Physics Lab",
+    },
+    description: {
+      id: "Laboratorium fisika virtual 3D interaktif dengan solver numerik 240 Hz RK4 pada 6 eksperimen sains, aset instrumen .glb modular, dan asisten ilmiah Express + Google Gemini API.",
+      en: "Interactive 3D virtual physics laboratory powered by 240 Hz RK4 numerical solvers across 6 experiments, modular .glb lab equipment, and a contextual Express + Gemini AI tutor.",
+    },
+    fullDescription: {
+      id: "Platform laboratorium sains virtual 3D full-stack yang dibangun menggunakan React, TypeScript, Vite, Three.js, React Three Fiber, Drei, GSAP, Zustand, dan Tailwind CSS, dipadukan dengan backend asisten ilmiah berbasis Express dan Google Gemini API (dilengkapi fallback deterministik local-physics-engine). Menghadirkan 6 simulasi fisika presisi yang dihitung pada kernel numerik 240 Hz Runge-Kutta orde ke-4 (RK4) dan solver analitik langsung di dalam ruang laboratorium 3D lengkap dengan osiloskop, catu daya, meja eksperimen, layar telemetri real-time, serta mode kamera multi-sudut dan Walk mode.",
+      en: "Interactive full-stack 3D physics laboratory engineered with React, TypeScript, Vite, Three.js, React Three Fiber, Drei, GSAP, Zustand, and Tailwind CSS alongside an Express + Google Gemini API scientific assistant backend (with a built-in deterministic local-physics-engine fallback). Runs 6 real-time experiments driven by a 240 Hz 4th-order Runge-Kutta (RK4) numerical kernel and analytical solvers inside an interactive 3D laboratory furnished with custom .glb instruments, live telemetry monitors, multi-angle camera rigs, and first-person Walk mode.",
+    },
+    backgroundAndProblem: {
+      id: "Simulasi fisika edukatif di web sering terbatas pada kanvas 2D sederhana atau animasi pendekatan sudut kecil yang kurang akurat secara matematis, sementara integrasi asisten AI kerap mengekspos API key di sisi klien atau gagal total ketika kuota API tidak tersedia.",
+      en: "Browser physics simulations are often restricted to flat 2D canvases or simplified approximations that drift over time, while AI-assisted learning tools frequently expose client-side API keys or break completely without external credentials.",
+    },
+    objectives: {
+      id: [
+        "Membangun kernel simulasi numerik 240 Hz RK4 dan solver analitik yang akurat untuk 6 domain eksperimen fisika klasik maupun optik di ruang 3D.",
+        "Merancang pipeline aset instrumen laboratorium 3D berformat .glb (meja kerja, osiloskop, power supply, kabinet, panel dinding) menggunakan skrip Node & Blender 4.x Python.",
+        "Menyediakan tutor sains kontekstual berbasis Express + Google Gemini API yang aman di sisi server sekaligus memiliki mesin analisis fisika lokal mandiri dan pengujian unit Vitest.",
+      ],
+      en: [
+        "Implement a high-accuracy 240 Hz RK4 numerical kernel and analytical solvers covering 6 mechanics, electromagnetism, optics, and orbital experiments in 3D.",
+        "Build a reproducible modular 3D .glb asset pipeline (workbench, oscilloscope, power supply, lab cabinet, wall panel) via Node and Blender 4.x Python scripts.",
+        "Deliver a secure server-side Express + Google Gemini scientific tutor paired with a transparent deterministic local physics engine and Vitest conservation tests.",
+      ],
+    },
+    thumbnail: "/laboratorium.png",
+    thumbnailFit: "cover",
+    gallery: ["/laboratorium.png"],
+    technologies: [
+      "React",
+      "TypeScript",
+      "Three.js / R3F",
+      "Vite",
+      "Drei",
+      "GSAP",
+      "Zustand",
+      "Tailwind CSS",
+      "Express",
+      "Google Gemini API",
+      "Blender / GLB Pipeline",
+      "Zod",
+      "Vitest",
+    ],
+    techStack: {
+      frontend: [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Three.js",
+        "React Three Fiber",
+        "Drei",
+        "GSAP",
+        "Zustand",
+        "Tailwind CSS",
+      ],
+      backend: [
+        "Node.js",
+        "Express",
+        "Google Gemini API Service",
+        "Deterministic Local Physics Tutor",
+        "Zod",
+        "CORS",
+      ],
+      infrastructure: [
+        "Modular Binary GLB Pipeline (5 Lab Models)",
+        "Blender 4.x Python Generator (generate_lab_assets.py)",
+        "Vercel Config",
+      ],
+      tools: [
+        "240 Hz RK4 Numerical Kernel",
+        "Vitest Physics & Conservation Suite",
+      ],
+    },
+    features: {
+      id: [
+        "Nonlinear Pendulum: integrasi RK4 240 Hz θ″ = -(g/L) sin(θ) - c·θ′, komparasi periode eksak integral eliptik AGM vs T₀ = 2π√(L/g), serta grafik energi real-time",
+        "Ballistic Projectile & Newtonian Gravitation: perbandingan lintasan vakum vs hambatan kuadratik udara serta dinamika orbit 2-benda RK4 (melingkar, elips, lepas)",
+        "DC Electric Circuit Lab: rangkaian seri & paralel + LED (V = IR, P = VI), gelang warna resistor 4-pita EIA dinamis, sakelar 3D interaktif, dan peringatan arus lebih 35 mA",
+        "Geometric Optics & Newton's Cradle: ray tracing lensa tipis + dispersi Cauchy 7 panjang gelombang pada prisma 60° (Snell & TIR), serta tumbukan 3–7 bola RK4",
+        "Kamera multi-preset (Lab, Bench, Rig, Front, Top) beranimasi GSAP, mode eksplorasi jalan kaki (Walk mode), pencatatan eksperimen, dan grafik ilmiah langsung",
+        "Asisten AI kontekstual di server Express (Google Gemini API + fallback otomatis local-physics-engine) tanpa mengekspos API key ke browser",
+      ],
+      en: [
+        "Nonlinear Pendulum: 240 Hz RK4 integration of θ″ = -(g/L) sin(θ) - c·θ′, exact AGM elliptic-integral period vs small-angle T₀, and live energy telemetry",
+        "Ballistic Projectile & Newtonian Gravitation: vacuum vs quadratic aerodynamic drag trajectories plus 2-body RK4 circular, elliptical, and escape orbits",
+        "DC Electric Circuit Lab: series & parallel resistive + LED circuits, dynamic EIA 4-band resistor color rings, clickable 3D rocker switch, and 35 mA overcurrent alerts",
+        "Geometric Optics & Newton's Cradle: thin-lens ray tracing + 7-wavelength Cauchy prism dispersion & Total Internal Reflection, plus 3–7 sphere restitution impulses",
+        "GSAP-animated camera presets (Lab, Bench, Rig, Front, Top), first-person Walk mode, experiment session recording, and live scientific signal charts",
+        "Contextual Express scientific assistant pairing server-side Google Gemini API verification with a deterministic local-physics-engine fallback",
+      ],
+    },
+    architecture: {
+      id: "Sisi klien memisahkan kernel simulasi fisika murni berkecepatan 240 Hz (src/simulation/) dari layer rendering 3D React Three Fiber (src/scene/) melalui store Zustand sehingga perhitungan persamaan diferensial RK4 tetap deterministik dan tidak terikat fluktuasi frame rate layar. Instrumen ruang lab dimuat dari 5 model biner .glb hasil pipeline terotomasi (scripts/generate-assets.mjs & blender/generate_lab_assets.py). Sisi server Express memvalidasi payload via Zod, menjaga GEMINI_API_KEY tetap privat di server dengan verifikasi model dinamis, dan otomatis beralih ke localPhysicsTutor.ts bila kunci API tidak disetel.",
+      en: "Decouples a pure TypeScript 240 Hz physics simulation kernel (src/simulation/) from the React Three Fiber 3D scene graph (src/scene/) via Zustand state so RK4 differential equation stepping remains deterministic regardless of display refresh rates. Laboratory furniture and instruments load from 5 modular binary .glb models built by an automated Node and Blender 4.x Python pipeline. The Express backend validates payloads with Zod, keeps GEMINI_API_KEY strictly server-side with live model discovery, and falls back transparently to localPhysicsTutor.ts when offline or unconfigured.",
+    },
+    role: {
+      id: "Full-Stack & 3D Simulation Engineer — mengimplementasikan ke-6 solver fisika RK4/analitik beserta pengujian akurasi Vitest, membangun ruang laboratorium 3D React Three Fiber & pipeline aset .glb/Blender, sistem kamera GSAP, serta backend Express + Gemini AI / Local Physics Tutor.",
+      en: "Full-Stack & 3D Simulation Engineer — wrote all 6 RK4/analytical physics solvers and Vitest conservation tests, built the React Three Fiber 3D laboratory and Node/Blender .glb asset pipeline, engineered GSAP camera rigs, and implemented the Express + Gemini AI / Local Physics Tutor backend.",
+    },
+    challenges: {
+      id: [
+        "Menjaga akurasi kekekalan energi dan periode osilasi sudut besar tanpa drift numerik ketika frame rate browser berubah-ubah.",
+        "Menggabungkan objek instrumen 3D ruang lab, monitor telemetri langsung, dan kontrol parameter interaktif tanpa membebani ukuran aset maupun keamanan kredensial AI.",
+      ],
+      en: [
+        "Preserving energy conservation and large-angle oscillation period accuracy without numerical drift across variable browser frame rates.",
+        "Combining multi-instrument 3D lab scenes, live signal monitors, and contextual AI guidance while keeping .glb assets lightweight and API keys private.",
+      ],
+    },
+    solutions: {
+      id: [
+        "Menerapkan fixed-substep 240 Hz Runge-Kutta orde ke-4 (RK4) yang teruji unit test Vitest terhadap solusi analitik dan integral eliptik AGM.",
+        "Membangun generator aset .glb prosedural kompak beserta skrip Blender 4.x, serta mengisolasi pemanggilan Gemini API di Express dengan fallback deterministik local-physics-engine.",
+      ],
+      en: [
+        "Implemented a fixed-substep 240 Hz RK4 integrator verified by Vitest unit tests against analytical formulas and exact AGM elliptic integrals.",
+        "Created a compact binary .glb generator paired with a Blender 4.x Python script, and isolated Gemini API calls on Express with an automatic local-physics-engine fallback.",
+      ],
+    },
+    accent: "from-sky-500 via-cyan-500 to-blue-600",
+    githubUrl: "https://github.com/nabilrobbani84-debug/physica",
+    documentationUrl: "https://github.com/nabilrobbani84-debug/physica#readme",
+    featured: true,
+  },
+  {
     id: "nur-islamic-digital-experience",
-    number: "14",
+    number: "03",
     title: "NUR — Islamic Digital Experience",
     category: "Web Apps",
     status: {
@@ -300,7 +432,7 @@ export const projectsList: Project[] = [
   },
   {
     id: "staffora-spatial",
-    number: "02",
+    number: "04",
     title: "Staffora Spatial — 3D Workforce Explorer",
     category: "Internal Systems",
     status: {
@@ -448,7 +580,7 @@ export const projectsList: Project[] = [
   },
   {
     id: "flowsphere-management-dashboard",
-    number: "03",
+    number: "05",
     title: "FlowSphere Management Dashboard",
     category: "Internal Systems",
     status: {
@@ -540,7 +672,7 @@ export const projectsList: Project[] = [
   },
   {
     id: "dukun-duplikat-kunci",
-    number: "04",
+    number: "06",
     title: "Dukun Duplikat Kunci",
     category: "Web Apps",
     status: {
@@ -618,7 +750,7 @@ export const projectsList: Project[] = [
   },
   {
     id: "ruqyah-syariyyah",
-    number: "05",
+    number: "07",
     title: "Ruqyah Syar'iyyah",
     category: "Web Apps",
     status: {
@@ -686,7 +818,7 @@ export const projectsList: Project[] = [
   },
   {
     id: "warkop-qr-payment",
-    number: "06",
+    number: "08",
     title: "Warkop QR Payment System",
     category: "Internal Systems",
     status: {
@@ -778,7 +910,7 @@ export const projectsList: Project[] = [
   },
   {
     id: "fintech-core-api",
-    number: "07",
+    number: "09",
     title: "FinTech Core API",
     category: "APIs",
     status: {
@@ -881,7 +1013,7 @@ export const projectsList: Project[] = [
   },
   {
     id: "bookwise-library",
-    number: "08",
+    number: "10",
     title: "BookWise Library",
     category: "Web Apps",
     status: {
@@ -949,7 +1081,7 @@ export const projectsList: Project[] = [
   },
   {
     id: "recruitment-platform",
-    number: "09",
+    number: "11",
     title: "Recruitment Platform",
     category: "Web Apps",
     status: {
@@ -1011,7 +1143,7 @@ export const projectsList: Project[] = [
   },
   {
     id: "modiva-app",
-    number: "10",
+    number: "12",
     title: "Modiva App",
     category: "Mobile Apps",
     status: {
@@ -1079,7 +1211,7 @@ export const projectsList: Project[] = [
   },
   {
     id: "helpdesk-hub",
-    number: "11",
+    number: "13",
     title: "Helpdesk Hub",
     category: "Internal Systems",
     status: {
@@ -1146,7 +1278,7 @@ export const projectsList: Project[] = [
   },
   {
     id: "web-movieapp",
-    number: "12",
+    number: "14",
     title: "Web MovieApp",
     category: "Web Apps",
     status: {
@@ -1204,7 +1336,7 @@ export const projectsList: Project[] = [
   },
   {
     id: "kidstation",
-    number: "13",
+    number: "15",
     title: "Kidstation",
     category: "Internal Systems",
     status: {
