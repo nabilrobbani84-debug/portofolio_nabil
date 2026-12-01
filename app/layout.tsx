@@ -1,17 +1,81 @@
-import type { Metadata } from "next";
-import { Outfit } from "next/font/google"; // Using Outfit for futuristic look
+import type { Metadata, Viewport } from "next";
+import { Instrument_Serif, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import StarCursor from "@/components/StarCursor";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import Preloader from "@/components/Preloader";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { LanguageProvider } from "@/components/LanguageProvider";
+import { IntroProvider } from "@/components/IntroProvider";
 
-const outfit = Outfit({ subsets: ["latin"] });
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
+
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://portofolio-nabil-six.vercel.app";
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#09090B" },
+    { media: "(prefers-color-scheme: light)", color: "#F8F7F4" },
+  ],
+};
 
 export const metadata: Metadata = {
-  title: "Nabil Robbani | Future-Ready Software Engineer",
-  description: "Portfolio of Nabil Robbani, a dedicated Software Engineer specialized in Frontend & Fullstack Development.",
+  metadataBase: new URL(siteUrl),
+  title: "Nabil Robbani — Software Engineer & Creative Developer",
+  description:
+    "Personal portfolio of Nabil Robbani, Informatics Engineering graduate from STT Terpadu Nurul Fikri. Full-stack web applications, backend systems, and interactive 3D interfaces built with Next.js, React, Three.js, Laravel, and Go.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    title: "Nabil Robbani — Software Engineer & Creative Developer",
+    description:
+      "Selected full-stack engineering case studies, interactive 3D web laboratories, and backend architectures by Nabil Robbani.",
+    images: [{ url: "/hero-nabil-reveal.jpg", width: 1376, height: 768, alt: "Nabil Robbani portrait" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Nabil Robbani — Software Engineer & Creative Developer",
+    description:
+      "Full-stack software engineering, 3D web architecture, and selected projects by Nabil Robbani.",
+    images: ["/hero-nabil-reveal.jpg"],
+  },
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Nabil Robbani",
+  jobTitle: "Software Engineer",
+  email: "mailto:nabilrobbani6@gmail.com",
+  url: siteUrl,
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "Sekolah Tinggi Teknologi Terpadu Nurul Fikri",
+  },
+  sameAs: [
+    "https://github.com/nabilrobbani84-debug",
+    "https://linkedin.com/in/nabilrobbani",
+    "https://www.instagram.com/bilrbn/",
+  ],
 };
 
 export default function RootLayout({
@@ -20,7 +84,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className="scroll-smooth" suppressHydrationWarning>
+    <html
+      lang="id"
+      className={`${jakarta.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} scroll-smooth`}
+      suppressHydrationWarning
+    >
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -28,14 +96,11 @@ export default function RootLayout({
               (function() {
                 try {
                   var storedTheme = localStorage.getItem('portfolio_theme');
-                  if (storedTheme === 'dark') {
-                    document.documentElement.classList.add('dark');
-                  } else if (storedTheme === 'light') {
+                  if (storedTheme === 'light') {
                     document.documentElement.classList.remove('dark');
                   } else {
                     document.documentElement.classList.add('dark');
                   }
-
                   var storedLang = localStorage.getItem('portfolio_lang');
                   if (storedLang === 'en' || storedLang === 'id') {
                     document.documentElement.lang = storedLang;
@@ -47,21 +112,26 @@ export default function RootLayout({
             `,
           }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
       </head>
-      <body
-        className={`${outfit.className} bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-white antialiased transition-colors duration-300`}
-        suppressHydrationWarning
-      >
+      <body className="font-sans antialiased" suppressHydrationWarning>
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
         <ThemeProvider>
           <LanguageProvider>
-            <Preloader />
-            <StarCursor />
-            {children}
-            <WhatsAppFloat />
+            <IntroProvider>
+              <Preloader />
+              <StarCursor />
+              {children}
+              <WhatsAppFloat />
+            </IntroProvider>
           </LanguageProvider>
         </ThemeProvider>
       </body>
     </html>
   );
 }
-

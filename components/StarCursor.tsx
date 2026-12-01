@@ -1,180 +1,77 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import { useTheme } from "./ThemeProvider";
+import { useSafeReducedMotion } from "./ScrollAnimation";
 
-interface Particle {
-  x: number;
-  y: number;
-  size: number;
-  speedX: number;
-  speedY: number;
-  life: number;
-  maxLife: number;
-  color: string;
-  rotation: number;
-  rotationSpeed: number;
-}
-
-const StarCursor = () => {
-  const { theme, mounted } = useTheme();
-  const isDark = mounted ? theme === "dark" : true;
-
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const particles = useRef<Particle[]>([]);
-  const cursor = useRef({ x: 0, y: 0 });
-  const lastCursor = useRef({ x: 0, y: 0 });
-  const isDarkRef = useRef(isDark);
+/**
+ * Restrained precision pointer ring active only on fine-pointer desktop devices.
+ * Never overrides or hides the native system cursor.
+ */
+export default function StarCursor() {
+  const reduced = useSafeReducedMotion();
+  const ringRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    isDarkRef.current = isDark;
-  }, [isDark]);
+    if (reduced || typeof window === "undefined") return;
+    if (!window.matchMedia("(pointer: fine)").matches) return;
 
-  useEffect(() => {
-    // Only run cursor effect on fine pointer (mouse/trackpad) devices
-    if (typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches) {
-      return;
-    }
+    const ring = ringRef.current;
+    if (!ring) return;
 
-    const canvas = canvasRef.current;
-    if (!canvas) return;
+    let rafId = 0;
+    let targetX = -80;
+    let targetY = -80;
+    let currentX = -80;
+    let currentY = -80;
+    let interactive = false;
+    let visible = false;
 
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    const resizeCanvas = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    };
-
-    window.addEventListener("resize", resizeCanvas);
-    resizeCanvas();
-
-    const onMouseMove = (e: MouseEvent) => {
-      cursor.current = { x: e.clientX, y: e.clientY };
-    };
-
-    window.addEventListener("mousemove", onMouseMove);
-
-    const darkColors = ["#00f3ff", "#bc13fe", "#ffffff", "#ffd700"]; // Cyan, Purple, White, Gold
-    const lightColors = ["#0284c7", "#7c3aed", "#2563eb", "#d97706", "#059669"]; // Rich vibrant jewel tones
-
-    const createParticle = (x: number, y: number) => {
-      const size = Math.random() * 3 + 1.2; // 1.2-4.2px
-      const speedX = (Math.random() - 0.5) * 1.5;
-      const speedY = (Math.random() - 0.5) * 1.5;
-      const life = Math.random() * 20 + 30; // 30-50 frames
-      const palette = isDarkRef.current ? darkColors : lightColors;
-      const color = palette[Math.floor(Math.random() * palette.length)];
-
-      particles.current.push({
-        x,
-        y,
-        size,
-        speedX,
-        speedY,
-        life,
-        maxLife: life,
-        color,
-        rotation: Math.random() * Math.PI * 2,
-        rotationSpeed: (Math.random() - 0.5) * 0.2,
-      });
-    };
-
-    const drawStar = (
-      ctx: CanvasRenderingContext2D,
-      x: number,
-      y: number,
-      spikes: number,
-      outerRadius: number,
-      innerRadius: number,
-      rotation: number
-    ) => {
-      const cx = x;
-      const cy = y;
-      const step = Math.PI / spikes;
-
-      ctx.beginPath();
-      let rot = rotation;
-      for (let i = 0; i < spikes; i++) {
-        let sx = cx + Math.cos(rot) * outerRadius;
-        let sy = cy + Math.sin(rot) * outerRadius;
-        ctx.lineTo(sx, sy);
-        rot += step;
-
-        sx = cx + Math.cos(rot) * innerRadius;
-        sy = cy + Math.sin(rot) * innerRadius;
-        ctx.lineTo(sx, sy);
-        rot += step;
+    const onPointerMove = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      targetX = event.clientX;
+      targetY = event.clientY;
+      if (!visible) {
+        currentX = targetX;
+        currentY = targetY;
+        visible = true;
       }
-      ctx.lineTo(cx, cy - outerRadius);
-      ctx.closePath();
+      const el = event.target as HTMLElement | null;
+      interactive = Boolean(
+        el?.closest("a, button, input, textarea, select, [role='button'], [role='tab']")
+      );
     };
 
-    const animate = () => {
-      if (!ctx || !canvas) return;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      // Interpolate cursor position for smoother trails
-      const dx = cursor.current.x - lastCursor.current.x;
-      const dy = cursor.current.y - lastCursor.current.y;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-
-      // Spawn particles based on movement distance
-      if (dist > 2) {
-        const steps = Math.min(dist, 5);
-        for (let i = 0; i < steps; i++) {
-          const lerpX = lastCursor.current.x + dx * (i / steps);
-          const lerpY = lastCursor.current.y + dy * (i / steps);
-          if (Math.random() > 0.5) createParticle(lerpX, lerpY);
-        }
-      }
-
-      lastCursor.current = { ...cursor.current };
-
-      // Update and draw particles
-      particles.current.forEach((p, index) => {
-        p.life--;
-        p.x += p.speedX;
-        p.y += p.speedY;
-        p.rotation += p.rotationSpeed;
-
-        if (p.life <= 0) {
-          particles.current.splice(index, 1);
-        } else {
-          const opacity = p.life / p.maxLife;
-          ctx.globalAlpha = opacity;
-          ctx.fillStyle = p.color;
-
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          drawStar(ctx, 0, 0, 4, p.size, p.size / 3, p.rotation);
-          ctx.fill();
-          ctx.restore();
-        }
-      });
-      ctx.globalAlpha = 1;
-
-      requestAnimationFrame(animate);
+    const onLeave = () => {
+      visible = false;
     };
 
-    const animId = requestAnimationFrame(animate);
+    const tick = () => {
+      currentX += (targetX - currentX) * 0.2;
+      currentY += (targetY - currentY) * 0.2;
+      const scale = interactive ? 1.5 : 1;
+      ring.style.opacity = visible ? (interactive ? "0.65" : "0.28") : "0";
+      ring.style.transform = `translate3d(${(currentX - 12).toFixed(1)}px, ${(currentY - 12).toFixed(1)}px, 0) scale(${scale})`;
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    document.addEventListener("mouseleave", onLeave);
+    rafId = window.requestAnimationFrame(tick);
 
     return () => {
-      window.removeEventListener("resize", resizeCanvas);
-      window.removeEventListener("mousemove", onMouseMove);
-      cancelAnimationFrame(animId);
+      window.removeEventListener("pointermove", onPointerMove);
+      document.removeEventListener("mouseleave", onLeave);
+      window.cancelAnimationFrame(rafId);
     };
-  }, []);
+  }, [reduced]);
+
+  if (reduced) return null;
 
   return (
-    <canvas
-      ref={canvasRef}
-      className="fixed inset-0 pointer-events-none z-[9999]"
-      style={{ mixBlendMode: isDark ? "screen" : "normal" }}
+    <div
+      ref={ringRef}
+      aria-hidden="true"
+      className="pointer-events-none fixed left-0 top-0 z-[70] hidden h-6 w-6 rounded-full border border-[var(--fg)] opacity-0 transition-opacity duration-200 lg:block will-change-transform"
     />
   );
-};
-
-export default StarCursor;
-
+}

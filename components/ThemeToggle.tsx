@@ -12,7 +12,6 @@ interface ThemeToggleProps {
 
 export default function ThemeToggle({ className = "", size = "md" }: ThemeToggleProps) {
   const { theme, toggleTheme, mounted } = useTheme();
-
   const isDark = mounted ? theme === "dark" : true;
   const isSmall = size === "sm";
 
@@ -21,39 +20,35 @@ export default function ThemeToggle({ className = "", size = "md" }: ThemeToggle
       id="theme-toggle-btn"
       type="button"
       onClick={toggleTheme}
-      aria-label={isDark ? "Beralih ke mode terang" : "Beralih ke mode gelap"}
-      title={isDark ? "Mode Terang (Light Mode)" : "Mode Gelap (Dark Mode)"}
-      className={`relative inline-flex items-center justify-center rounded-full transition-all duration-300 cursor-pointer overflow-hidden ${
-        isSmall ? "w-9 h-9" : "w-10 h-10"
-      } ${
-        isDark
-          ? "bg-slate-900/80 hover:bg-slate-800 text-amber-300 border border-white/10 shadow-lg shadow-black/30 hover:border-amber-400/40"
-          : "bg-white/90 hover:bg-slate-100 text-sky-600 border border-slate-200/90 shadow-md shadow-sky-500/10 hover:border-sky-400/50"
+      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      title={isDark ? "Light mode" : "Dark mode"}
+      className={`relative inline-flex items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] transition-colors duration-200 hover:border-[var(--border-strong)] hover:text-[var(--fg)] ${
+        isSmall ? "h-9 w-9" : "h-10 w-10"
       } ${className}`}
     >
       <AnimatePresence mode="wait" initial={false}>
         {isDark ? (
-          <motion.div
+          <motion.span
             key="moon"
-            initial={{ rotate: -90, scale: 0, opacity: 0 }}
-            animate={{ rotate: 0, scale: 1, opacity: 1 }}
-            exit={{ rotate: 90, scale: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: "easeInOut" }}
+            initial={{ rotate: -40, opacity: 0 }}
+            animate={{ rotate: 0, opacity: 1 }}
+            exit={{ rotate: 40, opacity: 0 }}
+            transition={{ duration: 0.16 }}
             className="flex items-center justify-center"
           >
-            <Moon size={isSmall ? 16 : 18} className="text-amber-300 drop-shadow-[0_0_8px_rgba(252,211,77,0.4)]" />
-          </motion.div>
+            <Moon size={15} aria-hidden="true" />
+          </motion.span>
         ) : (
-          <motion.div
+          <motion.span
             key="sun"
-            initial={{ rotate: 90, scale: 0, opacity: 0 }}
-            animate={{ rotate: 0, scale: 1, opacity: 1 }}
-            exit={{ rotate: -90, scale: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: "easeInOut" }}
+            initial={{ rotate: 40, opacity: 0 }}
+            animate={{ rotate: 0, opacity: 1 }}
+            exit={{ rotate: -40, opacity: 0 }}
+            transition={{ duration: 0.16 }}
             className="flex items-center justify-center"
           >
-            <Sun size={isSmall ? 16 : 18} className="text-amber-500 drop-shadow-[0_0_8px_rgba(245,158,11,0.4)]" />
-          </motion.div>
+            <Sun size={15} aria-hidden="true" />
+          </motion.span>
         )}
       </AnimatePresence>
     </button>

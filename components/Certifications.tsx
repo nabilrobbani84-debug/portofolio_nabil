@@ -1,61 +1,88 @@
 "use client";
 
 import { Award, BadgeCheck } from "lucide-react";
-import { ScrollReveal, StaggeredList, StaggerItem, ParallaxBlob } from "./ScrollAnimation";
+import { SectionReveal } from "./motion/MotionPrimitives";
 import { useLanguage } from "./LanguageProvider";
 
-const certs = [
+const CERTS = [
   {
+    index: "01",
     name: "Junior Web Developer",
     issuer: "BNSP",
+    detail: {
+      id: "Badan Nasional Sertifikasi Profesi — Sertifikasi Kompetensi Pengembangan Web",
+      en: "Indonesian Professional Certification Authority — Web Development Competency",
+    },
     date: "2024",
   },
   {
+    index: "02",
     name: "Fullstack Web Development",
     issuer: "NF Academy",
+    detail: {
+      id: "Program Pelatihan Pengembangan Aplikasi Web Full-Stack End-to-End",
+      en: "End-to-End Full-Stack Web Engineering Training Program",
+    },
     date: "2024",
   },
 ];
 
 export default function Certifications() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
 
   return (
-    <section id="certifications" className="py-16 sm:py-20 lg:py-24 relative overflow-hidden">
-      <ParallaxBlob
-        offset={120}
-        x={40}
-        className="absolute -bottom-10 left-1/4 w-60 h-60 sm:w-80 sm:h-80 rounded-full bg-purple-500/10 blur-[100px] sm:blur-[120px] pointer-events-none"
-      />
-      <div className="container mx-auto px-4 sm:px-6 max-w-5xl relative z-10">
-        <ScrollReveal width="100%">
-          <div className="text-center mb-10 sm:mb-14">
-            <span className="eyebrow">{t.certifications.eyebrow}</span>
-            <h2 className="mt-3 sm:mt-4 text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-white">
-              {t.certifications.title}
-            </h2>
+    <section
+      id="certifications"
+      className="relative border-t border-[var(--border)] bg-[var(--bg)]/85 py-20 backdrop-blur-[2px] sm:py-24"
+    >
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+        <SectionReveal>
+          <div className="mb-10 flex flex-col gap-3 border-b border-[var(--border)] pb-6 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <span className="studio-index">06 / {t.certifications.eyebrow}</span>
+              <h2 className="mt-3 text-[clamp(1.75rem,3.2vw,2.75rem)] font-bold leading-tight text-[var(--fg)]">
+                {t.certifications.title}
+              </h2>
+            </div>
+            <span className="font-mono text-xs text-[var(--fg-muted)]">
+              {CERTS.length} {lang === "id" ? "kredensial terverifikasi" : "verified credentials"}
+            </span>
           </div>
-        </ScrollReveal>
+        </SectionReveal>
 
-        <StaggeredList className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 max-w-3xl mx-auto">
-          {certs.map((cert, index) => (
-            <StaggerItem
-              key={index}
-              className="glass-card p-4 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-white/8 flex items-center gap-3.5 sm:gap-4 hover:border-indigo-500/40 transition-all hover:-translate-y-1 duration-300"
-            >
-              <div className="p-2.5 sm:p-3 bg-indigo-500/10 dark:bg-indigo-500/15 rounded-xl text-indigo-600 dark:text-indigo-400 shrink-0">
-                <Award size={22} />
-              </div>
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  <h3 className="text-base sm:text-lg font-semibold text-slate-900 dark:text-white">{cert.name}</h3>
-                  <BadgeCheck size={16} className="text-sky-500 dark:text-sky-400 shrink-0" />
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          {CERTS.map((cert, idx) => (
+            <SectionReveal key={cert.name} delay={idx * 0.08}>
+              <article className="studio-surface flex h-full flex-col justify-between rounded-xl p-6 transition-colors hover:border-[var(--border-strong)]">
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--accent)]">
+                      <Award size={18} aria-hidden="true" />
+                    </span>
+                    <div>
+                      <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--accent)]">
+                        {cert.issuer}
+                      </span>
+                      <p className="font-mono text-[11px] text-[var(--fg-faint)]">
+                        {cert.index} / {cert.date}
+                      </p>
+                    </div>
+                  </div>
+                  <BadgeCheck size={18} aria-hidden="true" className="text-[var(--accent)]" />
                 </div>
-                <p className="text-xs sm:text-sm text-slate-600 dark:text-gray-400 mt-0.5">{cert.issuer} • {cert.date}</p>
-              </div>
-            </StaggerItem>
+
+                <div className="mt-5">
+                  <h3 className="text-lg font-bold text-[var(--fg)] sm:text-xl">
+                    {cert.name}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--fg-muted)]">
+                    {cert.detail[lang]}
+                  </p>
+                </div>
+              </article>
+            </SectionReveal>
           ))}
-        </StaggeredList>
+        </div>
       </div>
     </section>
   );

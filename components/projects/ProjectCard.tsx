@@ -2,16 +2,19 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowUpRight, ExternalLink, Github, Eye } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Github } from "lucide-react";
 import type { Project } from "@/lib/projects";
 import { useLanguage } from "../LanguageProvider";
 import { useSafeReducedMotion } from "../ScrollAnimation";
+import { EASE_STUDIO } from "../motion/MotionPrimitives";
 
 const MAX_VISIBLE_TECH = 3;
 
 interface ProjectCardProps {
   project: Project;
   index: number;
+  variant?: "featured" | "grid";
+  reversed?: boolean;
   onOpen: (project: Project, triggerEl: HTMLButtonElement | null) => void;
   registerTrigger?: (id: string, el: HTMLButtonElement | null) => void;
 }
@@ -19,168 +22,267 @@ interface ProjectCardProps {
 export default function ProjectCard({
   project,
   index,
+  variant = "grid",
+  reversed = false,
   onOpen,
   registerTrigger,
 }: ProjectCardProps) {
   const { lang, t } = useLanguage();
   const reduced = useSafeReducedMotion();
 
-  const visibleTech = project.technologies.slice(0, MAX_VISIBLE_TECH);
-  const remainingTechCount = Math.max(0, project.technologies.length - visibleTech.length);
+  const visibleTech = project.technologies.slice(
+    0,
+    variant === "featured" ? 5 : MAX_VISIBLE_TECH
+  );
+  const remainingTechCount = Math.max(
+    0,
+    project.technologies.length - visibleTech.length
+  );
   const shortDesc = project.description[lang] || project.description.id;
   const isContained = project.thumbnailFit === "contain";
 
-  return (
-    <motion.article
-      layout={!reduced}
-      initial={reduced ? { opacity: 1 } : { opacity: 0, y: 26 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 12 }}
-      viewport={{ once: true, margin: "-50px" }}
-      whileHover={reduced ? undefined : { y: -6, scale: 1.01 }}
-      transition={{
-        duration: 0.42,
-        delay: Math.min((index % 3) * 0.07, 0.21),
-        ease: [0.22, 1, 0.36, 1],
-      }}
-      className="group relative h-full"
-    >
-      {/* Subtle accent glow revealed on hover */}
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute -inset-[1.5px] rounded-[18px] bg-gradient-to-r ${project.accent} opacity-0 blur-[3px] transition-opacity duration-300 group-hover:opacity-75 group-focus-within:opacity-75`}
-      />
-
-      <div className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm transition-shadow duration-300 group-hover:shadow-xl group-hover:shadow-slate-900/10 dark:border-white/10 dark:bg-slate-900/95 dark:shadow-black/30 dark:group-hover:shadow-sky-500/10">
-        {/* Full-card accessible click button sits cleanly beneath interactive external links */}
+  if (variant === "featured") {
+    return (
+      <motion.article
+        layout={!reduced}
+        initial={reduced ? { opacity: 1 } : { opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        exit={reduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
+        viewport={{ once: true, margin: "-60px" }}
+        transition={{ duration: 0.52, ease: EASE_STUDIO }}
+        className="group relative overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] transition-colors duration-300 hover:border-[var(--border-strong)]"
+      >
         <button
           ref={(el) => registerTrigger?.(project.id, el)}
           type="button"
           onClick={(e) => onOpen(project, e.currentTarget)}
           aria-label={`${t.projects.viewDetails}: ${project.title}`}
-          className="absolute inset-0 z-10 cursor-pointer rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-500"
+          className="absolute inset-0 z-10 cursor-pointer rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent)]"
         />
 
-        {/* Preview Image Container (consistent 16:10 aspect ratio, zero milky white washout) */}
-        <div
-          className={`relative aspect-[16/10] w-full shrink-0 overflow-hidden border-b border-slate-200/80 dark:border-white/10 ${
-            isContained
-              ? "bg-gradient-to-br from-slate-100 via-slate-50 to-slate-200/70 dark:from-slate-800/90 dark:via-slate-900 dark:to-slate-950"
-              : "bg-slate-100 dark:bg-slate-950"
-          }`}
-        >
-          <Image
-            src={project.thumbnail}
-            alt={project.title}
-            fill
-            sizes="(max-width: 768px) 94vw, (max-width: 1280px) 47vw, 31vw"
-            className={`${
-              isContained
-                ? "object-contain p-3 transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                : "object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-            }`}
-          />
-
-          {/* Thin edge scrim only — keeps screenshot crisp while supporting badges & hover CTA */}
+        <div className="grid grid-cols-1 lg:grid-cols-12">
+          {/* Large Editorial Visual Stage */}
           <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/55 via-slate-950/10 to-slate-950/15 opacity-45 transition-opacity duration-300 group-hover:opacity-80"
-          />
+            className={`relative aspect-[16/10] w-full overflow-hidden bg-[var(--bg-subtle)] lg:col-span-7 lg:aspect-auto lg:min-h-[380px] ${
+              reversed
+                ? "border-b border-[var(--border)] lg:order-2 lg:border-b-0 lg:border-l"
+                : "border-b border-[var(--border)] lg:order-1 lg:border-b-0 lg:border-r"
+            }`}
+          >
+            <Image
+              src={project.thumbnail}
+              alt={project.title}
+              fill
+              sizes="(max-width: 1024px) 94vw, 56vw"
+              className={`${
+                isContained ? "object-contain p-5" : "object-cover object-top"
+              } transition-transform duration-700 ease-out group-hover:scale-[1.03]`}
+            />
 
-          {/* Top Bar: Number + Category */}
-          <div className="pointer-events-none absolute inset-x-3 top-3 flex items-center justify-between gap-2">
-            <span
-              className={`inline-flex h-8 min-w-8 items-center justify-center rounded-full bg-gradient-to-br ${project.accent} px-2 text-[11px] font-bold tracking-wider text-white shadow-md shadow-black/25`}
-            >
-              {project.number}
-            </span>
-
-            <span className="rounded-full border border-white/20 bg-slate-950/75 px-2.5 py-1 text-[11px] font-medium tracking-wide text-slate-100 backdrop-blur-md">
-              {project.category}
-            </span>
+            <div className="pointer-events-none absolute left-4 top-4 flex items-center gap-2">
+              <span className="rounded-md border border-white/15 bg-[#09090B]/85 px-2.5 py-1 font-mono text-[11px] font-medium text-zinc-100 backdrop-blur-sm">
+                {project.number}
+              </span>
+              <span className="rounded-md border border-white/15 bg-[#09090B]/80 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-zinc-200 backdrop-blur-sm">
+                {project.category}
+              </span>
+            </div>
           </div>
 
-          {/* Hover View Details Indicator */}
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-            <span className="inline-flex translate-y-2 items-center gap-1.5 rounded-full border border-white/25 bg-slate-950/85 px-3.5 py-1.5 text-xs font-semibold text-white opacity-0 shadow-lg backdrop-blur-md transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
-              <Eye size={13} className="text-sky-400" aria-hidden="true" />
-              <span>{t.projects.viewDetails}</span>
-            </span>
+          {/* Editorial Content Dossier */}
+          <div
+            className={`flex flex-col justify-between p-6 sm:p-8 lg:col-span-5 ${
+              reversed ? "lg:order-1" : "lg:order-2"
+            }`}
+          >
+            <div>
+              <div className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--fg-muted)]">
+                <span className="text-[var(--accent)]">
+                  {project.status ? project.status[lang] : project.category}
+                </span>
+                <span>{project.number}</span>
+              </div>
+
+              <h3 className="mt-3 text-2xl font-bold leading-snug text-[var(--fg)] transition-colors duration-200 group-hover:text-[var(--accent)] sm:text-[1.7rem]">
+                {project.title}
+              </h3>
+
+              <p className="mt-3 text-sm leading-7 text-[var(--fg-muted)]">
+                {shortDesc}
+              </p>
+
+              <div className="mt-6 flex flex-wrap gap-1.5">
+                {visibleTech.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-md border border-[var(--border)] bg-[var(--bg-subtle)] px-2.5 py-1 font-mono text-[11px] text-[var(--fg-muted)]"
+                  >
+                    {tech}
+                  </span>
+                ))}
+                {remainingTechCount > 0 && (
+                  <span className="rounded-md border border-[var(--border)] bg-[var(--bg-subtle)] px-2.5 py-1 font-mono text-[11px] text-[var(--fg)]">
+                    +{remainingTechCount}
+                  </span>
+                )}
+              </div>
+            </div>
+
+            <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-5">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-[var(--fg)] transition-colors group-hover:text-[var(--accent)]">
+                <span>{t.projects.viewDetails}</span>
+                <ArrowUpRight
+                  size={15}
+                  aria-hidden="true"
+                  className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
+              </span>
+
+              <div className="relative z-20 flex items-center gap-2">
+                {project.githubUrl && (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    aria-label={`GitHub: ${project.title}`}
+                    className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] px-3 text-xs font-medium text-[var(--fg-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--fg)]"
+                  >
+                    <Github size={14} aria-hidden="true" />
+                    <span>GitHub</span>
+                  </a>
+                )}
+
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    aria-label={`Live Demo: ${project.title}`}
+                    className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--fg)] px-3 text-xs font-semibold text-[var(--bg)] transition-opacity hover:opacity-90"
+                  >
+                    <ExternalLink size={13} aria-hidden="true" />
+                    <span>Demo</span>
+                  </a>
+                )}
+              </div>
+            </div>
           </div>
         </div>
+      </motion.article>
+    );
+  }
 
-        {/* Card Content */}
-        <div className="flex flex-1 flex-col p-5">
-          <div className="flex-1">
-            <h3 className="text-base font-bold leading-snug text-slate-900 transition-colors duration-200 group-hover:text-sky-600 dark:text-white dark:group-hover:text-sky-400 sm:text-lg">
-              {project.title}
-            </h3>
+  return (
+    <motion.article
+      layout={!reduced}
+      initial={reduced ? { opacity: 1 } : { opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{
+        duration: 0.44,
+        delay: Math.min((index % 3) * 0.06, 0.18),
+        ease: EASE_STUDIO,
+      }}
+      className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--border-strong)]"
+    >
+      <button
+        ref={(el) => registerTrigger?.(project.id, el)}
+        type="button"
+        onClick={(e) => onOpen(project, e.currentTarget)}
+        aria-label={`${t.projects.viewDetails}: ${project.title}`}
+        className="absolute inset-0 z-10 cursor-pointer rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent)]"
+      />
 
-            <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300/90">
-              {shortDesc}
-            </p>
-          </div>
+      {/* Preview Image */}
+      <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden border-b border-[var(--border)] bg-[var(--bg-subtle)]">
+        <Image
+          src={project.thumbnail}
+          alt={project.title}
+          fill
+          sizes="(max-width: 768px) 94vw, (max-width: 1280px) 47vw, 31vw"
+          className={`${
+            isContained ? "object-contain p-3" : "object-cover object-top"
+          } transition-transform duration-500 ease-out group-hover:scale-[1.04]`}
+        />
 
-          {/* Primary Technologies (Max 3 + overflow counter) */}
-          <div className="mt-4 flex flex-wrap items-center gap-1.5">
-            {visibleTech.map((tech) => (
-              <span
-                key={tech}
-                className="rounded-md border border-slate-200/90 bg-slate-100/90 px-2.5 py-1 text-[11px] font-medium text-slate-700 transition-transform duration-200 group-hover:-translate-y-0.5 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-200"
-              >
-                {tech}
-              </span>
-            ))}
+        <div className="pointer-events-none absolute inset-x-3 top-3 flex items-center justify-between gap-2">
+          <span className="rounded-md border border-white/15 bg-[#09090B]/85 px-2 py-0.5 font-mono text-[10px] font-medium text-zinc-100 backdrop-blur-sm">
+            {project.number}
+          </span>
+          <span className="rounded-md border border-white/15 bg-[#09090B]/80 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-zinc-200 backdrop-blur-sm">
+            {project.category}
+          </span>
+        </div>
+      </div>
 
-            {remainingTechCount > 0 && (
-              <span className="rounded-md border border-sky-500/25 bg-sky-500/10 px-2 py-1 text-[11px] font-semibold text-sky-700 dark:border-sky-400/25 dark:bg-sky-400/10 dark:text-sky-300">
-                +{remainingTechCount}
-              </span>
-            )}
-          </div>
+      {/* Card Body */}
+      <div className="flex flex-1 flex-col p-5">
+        <div className="flex-1">
+          <h3 className="text-base font-bold leading-snug text-[var(--fg)] transition-colors duration-200 group-hover:text-[var(--accent)] sm:text-lg">
+            {project.title}
+          </h3>
+          <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[var(--fg-muted)]">
+            {shortDesc}
+          </p>
+        </div>
 
-          {/* Bottom Action Row */}
-          <div className="mt-5 flex items-center justify-between gap-2 border-t border-slate-200/80 pt-3.5 dark:border-white/10">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-600 transition-colors group-hover:text-indigo-600 dark:text-sky-400 dark:group-hover:text-sky-300">
-              <span>{t.projects.viewDetails}</span>
-              <ArrowUpRight
-                size={14}
-                aria-hidden="true"
-                className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              />
+        <div className="mt-4 flex flex-wrap items-center gap-1.5">
+          {visibleTech.map((tech) => (
+            <span
+              key={tech}
+              className="rounded border border-[var(--border)] bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-[11px] text-[var(--fg-muted)]"
+            >
+              {tech}
             </span>
+          ))}
+          {remainingTechCount > 0 && (
+            <span className="rounded border border-[var(--border)] bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-[11px] text-[var(--fg)]">
+              +{remainingTechCount}
+            </span>
+          )}
+        </div>
 
-            {/* External quick indicators (sit above stretched card button via z-20) */}
-            <div className="relative z-20 flex items-center gap-1.5">
-              {project.githubUrl && (
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={(e) => e.stopPropagation()}
-                  aria-label={`GitHub: ${project.title}`}
-                  title="GitHub Repository"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-600 transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:border-white/25 dark:hover:bg-white/10 dark:hover:text-white"
-                >
-                  <Github size={14} aria-hidden="true" />
-                </a>
-              )}
+        <div className="mt-5 flex items-center justify-between gap-2 border-t border-[var(--border)] pt-3.5">
+          <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--fg)] transition-colors group-hover:text-[var(--accent)]">
+            <span>{t.projects.viewDetails}</span>
+            <ArrowUpRight
+              size={14}
+              aria-hidden="true"
+              className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            />
+          </span>
 
-              {project.liveUrl && (
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={(e) => e.stopPropagation()}
-                  aria-label={`Live Demo: ${project.title}`}
-                  title="Live Demo"
-                  className={`inline-flex h-8 items-center gap-1 rounded-lg bg-gradient-to-r ${project.accent} px-2.5 text-[11px] font-semibold text-white shadow-sm transition-transform duration-200 hover:-translate-y-0.5 hover:scale-[1.03]`}
-                >
-                  <ExternalLink size={12} aria-hidden="true" />
-                  <span>Demo</span>
-                </a>
-              )}
-            </div>
+          <div className="relative z-20 flex items-center gap-1.5">
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                aria-label={`GitHub: ${project.title}`}
+                title="GitHub"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--fg-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--fg)]"
+              >
+                <Github size={14} aria-hidden="true" />
+              </a>
+            )}
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                aria-label={`Live Demo: ${project.title}`}
+                title="Live Demo"
+                className="inline-flex h-8 items-center gap-1 rounded-md bg-[var(--fg)] px-2.5 text-[11px] font-semibold text-[var(--bg)] transition-opacity hover:opacity-90"
+              >
+                <ExternalLink size={12} aria-hidden="true" />
+                <span>Demo</span>
+              </a>
+            )}
           </div>
         </div>
       </div>

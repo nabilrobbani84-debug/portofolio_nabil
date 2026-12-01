@@ -1,142 +1,443 @@
 "use client";
 
-import { Github, Linkedin, Mail, Instagram, Phone } from "lucide-react";
-import { ScrollReveal } from "./ScrollAnimation";
+import React, { useState } from "react";
+import {
+  Github,
+  Linkedin,
+  Mail,
+  Instagram,
+  Phone,
+  Copy,
+  Check,
+  ArrowUp,
+  ArrowUpRight,
+  AlertCircle,
+} from "lucide-react";
+import { SectionReveal, Magnetic } from "./motion/MotionPrimitives";
 import { useLanguage } from "./LanguageProvider";
 
 const WA_NUMBER = "628577111166079";
+const EMAIL = "nabilrobbani6@gmail.com";
+
+interface FormValues {
+  name: string;
+  email: string;
+  message: string;
+  website: string; // honeypot
+}
+
+interface FormErrors {
+  name?: boolean;
+  email?: boolean;
+  message?: boolean;
+}
 
 export default function Footer() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+  const [copied, setCopied] = useState(false);
+  const [form, setForm] = useState<FormValues>({
+    name: "",
+    email: "",
+    message: "",
+    website: "",
+  });
+  const [errors, setErrors] = useState<FormErrors>({});
+  const [handoffReady, setHandoffReady] = useState<FormValues | null>(null);
+
+  const errorText = {
+    name:
+      lang === "id"
+        ? "Masukkan nama minimal 2 karakter."
+        : "Please enter at least 2 characters.",
+    email:
+      lang === "id"
+        ? "Masukkan alamat email yang valid."
+        : "Please enter a valid email address.",
+    message:
+      lang === "id"
+        ? "Tulis pesan minimal 10 karakter."
+        : "Please write at least 10 characters.",
+  };
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      // Clipboard API unavailable in restricted contexts.
+    }
+  };
+
+  const validate = (values: FormValues): FormErrors => {
+    const next: FormErrors = {};
+    if (values.name.trim().length < 2) next.name = true;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values.email.trim())) next.email = true;
+    if (values.message.trim().length < 10) next.message = true;
+    return next;
+  };
+
+  const handleCompose = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (form.website.trim().length > 0) return;
+
+    const validationErrors = validate(form);
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      setHandoffReady(null);
+      return;
+    }
+
+    setErrors({});
+    setHandoffReady({ ...form });
+  };
+
+  const mailtoHref = handoffReady
+    ? `mailto:${EMAIL}?subject=${encodeURIComponent(
+        `Portfolio Inquiry from ${handoffReady.name.trim()}`
+      )}&body=${encodeURIComponent(
+        `Name: ${handoffReady.name.trim()}\nEmail: ${handoffReady.email.trim()}\n\n${handoffReady.message.trim()}`
+      )}`
+    : `mailto:${EMAIL}`;
+
+  const whatsappHref = handoffReady
+    ? `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(
+        `Halo Nabil, saya ${handoffReady.name.trim()} (${handoffReady.email.trim()}).\n\n${handoffReady.message.trim()}`
+      )}`
+    : `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t.footer.waMessage)}`;
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   return (
-    <footer id="contact" className="pt-14 sm:pt-20 pb-28 md:pb-16 lg:pb-20 bg-slate-100/70 dark:bg-slate-950 border-t border-slate-200/80 dark:border-white/5 relative overflow-hidden transition-colors">
-      {/* Optional background glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full max-w-4xl bg-cyan-500/5 blur-[100px] pointer-events-none" />
-
-      <div className="container mx-auto px-4 sm:px-6 text-center relative z-10">
-        <ScrollReveal width="100%">
-            <span className="eyebrow">{t.footer.eyebrow}</span>
-            <h2 className="mt-3 sm:mt-4 text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-4 sm:mb-6 text-slate-900 dark:text-white">
-                {t.footer.titlePrefix} <span className="text-gradient">{t.footer.titleGradient}</span>
-            </h2>
-            <p className="text-slate-600 dark:text-gray-400 mb-8 sm:mb-12 max-w-lg mx-auto text-xs sm:text-sm md:text-base leading-relaxed">
+    <footer
+      id="contact"
+      className="relative border-t border-[var(--border)] bg-[var(--bg-subtle)]/92 pt-20 pb-28 backdrop-blur-[2px] sm:pt-28 md:pb-12"
+    >
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Left 5 Cols: Editorial Contact Channels */}
+          <div className="lg:col-span-5">
+            <SectionReveal>
+              <span className="studio-index">07 / {t.footer.eyebrow}</span>
+              <h2 className="mt-3 text-[clamp(1.9rem,3.6vw,3.1rem)] font-bold leading-[1.08] text-[var(--fg)]">
+                {t.footer.titlePrefix}{" "}
+                <span className="studio-serif font-normal text-[var(--accent)]">
+                  {t.footer.titleGradient}
+                </span>
+              </h2>
+              <p className="mt-4 text-sm leading-7 text-[var(--fg-muted)] sm:text-base">
                 {t.footer.subtitle}
-            </p>
+              </p>
 
-            {/* Contact Buttons */}
-            <div className="flex flex-col md:flex-row justify-center items-stretch md:items-center gap-3 sm:gap-4 mb-10 sm:mb-16 max-w-2xl mx-auto">
-                {/* Email */}
-                <a
-                  href="mailto:nabilrobbani6@gmail.com"
-                  id="contact-email"
-                  className="flex items-center gap-3 px-4 sm:px-6 py-3 sm:py-4 rounded-xl bg-white dark:bg-white/5 hover:bg-slate-50 dark:hover:bg-white/10 transition-all border border-slate-200/90 dark:border-white/5 hover:border-cyan-500/40 group justify-center shadow-sm dark:shadow-none min-w-0"
-                >
-                    <div className="p-2 rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 group-hover:bg-cyan-500/20 transition-colors shrink-0">
-                        <Mail size={18} />
-                    </div>
-                    <span className="text-slate-700 dark:text-gray-300 group-hover:text-cyan-600 dark:group-hover:text-white font-medium text-xs sm:text-sm md:text-base truncate">
-                      nabilrobbani6@gmail.com
-                    </span>
-                </a>
+              {/* Direct Channels */}
+              <div className="mt-8 space-y-2.5">
+                <div className="studio-surface flex items-center justify-between gap-2 rounded-lg px-4 py-3">
+                  <a
+                    id="contact-email"
+                    href={`mailto:${EMAIL}`}
+                    className="flex min-w-0 flex-1 items-center gap-3 text-sm font-medium text-[var(--fg)] hover:text-[var(--accent)]"
+                  >
+                    <Mail size={16} aria-hidden="true" className="shrink-0 text-[var(--accent)]" />
+                    <span className="truncate">{EMAIL}</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    aria-label={copied ? "Email copied" : "Copy email address"}
+                    className="inline-flex min-h-[34px] shrink-0 items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--bg-subtle)] px-2.5 py-1 font-mono text-[11px] text-[var(--fg-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--fg)]"
+                  >
+                    {copied ? (
+                      <>
+                        <Check size={12} aria-hidden="true" className="text-[var(--accent)]" />
+                        <span>{lang === "id" ? "Tersalin" : "Copied"}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy size={12} aria-hidden="true" />
+                        <span>{lang === "id" ? "Salin" : "Copy"}</span>
+                      </>
+                    )}
+                  </button>
+                </div>
 
-                {/* Phone */}
                 <a
-                  href="tel:+628577111166079"
                   id="contact-phone"
-                  className="flex items-center gap-3 px-4 sm:px-6 py-3 sm:py-4 rounded-xl bg-white dark:bg-white/5 hover:bg-slate-50 dark:hover:bg-white/10 transition-all border border-slate-200/90 dark:border-white/5 hover:border-emerald-500/40 group justify-center shadow-sm dark:shadow-none shrink-0"
+                  href="tel:+628577111166079"
+                  className="studio-surface flex min-h-[48px] items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-[var(--fg)] transition-colors hover:border-[var(--border-strong)]"
                 >
-                    <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 group-hover:bg-emerald-500/20 transition-colors shrink-0">
-                        <Phone size={18} />
-                    </div>
-                    <span className="text-slate-700 dark:text-gray-300 group-hover:text-emerald-600 dark:group-hover:text-white font-medium text-xs sm:text-sm md:text-base">
-                      0857-7111-66079
-                    </span>
+                  <Phone size={16} aria-hidden="true" className="shrink-0 text-[var(--accent)]" />
+                  <span>0857-7111-66079</span>
                 </a>
 
-                {/* WhatsApp */}
                 <a
-                  href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t.footer.waMessage)}`}
                   id="contact-whatsapp"
+                  href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(
+                    t.footer.waMessage
+                  )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 px-4 sm:px-6 py-3 sm:py-4 rounded-xl bg-[#25D366]/10 hover:bg-[#25D366]/20 transition-all border border-[#25D366]/25 hover:border-[#25D366]/50 group justify-center shadow-sm dark:shadow-none shrink-0"
+                  className="studio-surface flex min-h-[48px] items-center justify-between gap-3 rounded-lg px-4 py-3 text-sm font-medium text-[var(--fg)] transition-colors hover:border-[var(--border-strong)]"
                 >
-                    <div className="p-2 rounded-lg bg-[#25D366]/20 text-[#25D366] group-hover:bg-[#25D366]/30 transition-colors shrink-0">
-                        {/* WhatsApp SVG Icon */}
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="18"
-                          height="18"
-                          viewBox="0 0 24 24"
-                          fill="currentColor"
-                        >
-                          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-                        </svg>
-                    </div>
-                    <span className="text-[#128C7E] dark:text-[#25D366] group-hover:text-[#075E54] dark:group-hover:text-white font-medium text-xs sm:text-sm md:text-base transition-colors">
-                      {t.footer.chatWhatsapp}
-                    </span>
+                  <span>{t.footer.chatWhatsapp}</span>
+                  <ArrowUpRight size={15} aria-hidden="true" className="text-[var(--accent)]" />
                 </a>
-            </div>
+              </div>
 
-            {/* Social Links */}
-            <div className="flex justify-center space-x-4 sm:space-x-6 mb-8 sm:mb-12">
-            <a
-                href="https://github.com/nabilrobbani84-debug"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2.5 sm:p-3 rounded-full bg-white dark:bg-white/5 text-slate-600 dark:text-gray-400 hover:text-white hover:bg-slate-800 transition-all hover:-translate-y-1 border border-slate-200/80 dark:border-white/5 shadow-sm dark:shadow-none"
-                title="GitHub"
-            >
-                <Github size={18} />
+              {/* Social Links */}
+              <div className="mt-6 flex items-center gap-2">
+                {[
+                  { href: "https://github.com/nabilrobbani84-debug", label: "GitHub", Icon: Github },
+                  { href: "https://linkedin.com/in/nabilrobbani", label: "LinkedIn", Icon: Linkedin },
+                  { href: "https://www.instagram.com/bilrbn/", label: "Instagram", Icon: Instagram },
+                ].map(({ href, label, Icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--fg)]"
+                  >
+                    <Icon size={16} aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
+            </SectionReveal>
+          </div>
+
+          {/* Right 7 Cols: Honest Validated Message Composer */}
+          <div className="lg:col-span-7">
+            <SectionReveal delay={0.08}>
+              <div className="studio-surface rounded-xl p-6 sm:p-8">
+                <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border)] pb-4">
+                  <h3 className="text-base font-bold text-[var(--fg)] sm:text-lg">
+                    {lang === "id" ? "Siapkan Pesan Langsung" : "Draft a Direct Message"}
+                  </h3>
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--fg-faint)]">
+                    {lang === "id" ? "Via Email / WhatsApp" : "Email / WhatsApp handoff"}
+                  </span>
+                </div>
+
+                {handoffReady ? (
+                  <div
+                    role="status"
+                    aria-live="polite"
+                    className="mt-6 space-y-4 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] p-5"
+                  >
+                    <div className="flex items-center gap-2 text-sm font-semibold text-[var(--fg)]">
+                      <Check size={16} aria-hidden="true" className="text-[var(--accent)]" />
+                      <span>
+                        {lang === "id"
+                          ? "Pesan siap dikirim melalui aplikasi pilihan Anda."
+                          : "Your message is validated and ready to send."}
+                      </span>
+                    </div>
+                    <p className="text-xs leading-relaxed text-[var(--fg-muted)]">
+                      {lang === "id"
+                        ? "Portofolio ini tidak menyimpan data formulir di server pihak ketiga. Pilih kanal di bawah untuk membuka pesan yang sudah terisi otomatis:"
+                        : "This static portfolio does not proxy messages through a third-party tracker. Choose a channel below to open your pre-filled message directly:"}
+                    </p>
+                    <div className="flex flex-wrap gap-2.5 pt-1">
+                      <a
+                        href={mailtoHref}
+                        className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[var(--fg)] px-4 py-2 text-xs font-semibold text-[var(--bg)] transition-opacity hover:opacity-90"
+                      >
+                        <Mail size={14} aria-hidden="true" />
+                        <span>{lang === "id" ? "Kirim via Email" : "Open in Email Client"}</span>
+                      </a>
+                      <a
+                        href={whatsappHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2 text-xs font-semibold text-[var(--fg)] hover:border-[var(--fg)]"
+                      >
+                        <span>{lang === "id" ? "Lanjut di WhatsApp" : "Continue on WhatsApp"}</span>
+                        <ArrowUpRight size={14} aria-hidden="true" />
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => setHandoffReady(null)}
+                        className="inline-flex min-h-[42px] items-center px-3 text-xs font-medium text-[var(--fg-muted)] hover:text-[var(--fg)]"
+                      >
+                        {lang === "id" ? "Edit pesan" : "Edit message"}
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <form onSubmit={handleCompose} noValidate className="mt-6 space-y-4">
+                    {/* Honeypot */}
+                    <div className="sr-only" aria-hidden="true">
+                      <label htmlFor="contact-website">Website</label>
+                      <input
+                        id="contact-website"
+                        name="website"
+                        type="text"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={form.website}
+                        onChange={(e) => setForm({ ...form, website: e.target.value })}
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      <div>
+                        <label
+                          htmlFor="contact-name"
+                          className="mb-1.5 block text-xs font-medium text-[var(--fg)]"
+                        >
+                          {lang === "id" ? "Nama" : "Name"}
+                        </label>
+                        <input
+                          id="contact-name"
+                          name="name"
+                          type="text"
+                          required
+                          autoComplete="name"
+                          placeholder={lang === "id" ? "Nama Anda" : "Your Name"}
+                          value={form.name}
+                          onChange={(e) => {
+                            setForm({ ...form, name: e.target.value });
+                            if (errors.name) setErrors({ ...errors, name: undefined });
+                          }}
+                          aria-invalid={Boolean(errors.name)}
+                          aria-describedby={errors.name ? "contact-name-err" : undefined}
+                          className="w-full min-h-[44px] rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3.5 py-2 text-sm text-[var(--fg)] placeholder:text-[var(--fg-faint)] focus:border-[var(--accent)]"
+                        />
+                        {errors.name && (
+                          <p
+                            id="contact-name-err"
+                            className="mt-1.5 flex items-center gap-1.5 text-xs text-red-600 dark:text-red-400"
+                          >
+                            <AlertCircle size={12} aria-hidden="true" />
+                            <span>{errorText.name}</span>
+                          </p>
+                        )}
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="contact-email-field"
+                          className="mb-1.5 block text-xs font-medium text-[var(--fg)]"
+                        >
+                          Email
+                        </label>
+                        <input
+                          id="contact-email-field"
+                          name="email"
+                          type="email"
+                          required
+                          autoComplete="email"
+                          placeholder="email@example.com"
+                          value={form.email}
+                          onChange={(e) => {
+                            setForm({ ...form, email: e.target.value });
+                            if (errors.email) setErrors({ ...errors, email: undefined });
+                          }}
+                          aria-invalid={Boolean(errors.email)}
+                          aria-describedby={errors.email ? "contact-email-err" : undefined}
+                          className="w-full min-h-[44px] rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3.5 py-2 text-sm text-[var(--fg)] placeholder:text-[var(--fg-faint)] focus:border-[var(--accent)]"
+                        />
+                        {errors.email && (
+                          <p
+                            id="contact-email-err"
+                            className="mt-1.5 flex items-center gap-1.5 text-xs text-red-600 dark:text-red-400"
+                          >
+                            <AlertCircle size={12} aria-hidden="true" />
+                            <span>{errorText.email}</span>
+                          </p>
+                        )}
+                      </div>
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="contact-message"
+                        className="mb-1.5 block text-xs font-medium text-[var(--fg)]"
+                      >
+                        {lang === "id" ? "Pesan" : "Message"}
+                      </label>
+                      <textarea
+                        id="contact-message"
+                        name="message"
+                        rows={4}
+                        required
+                        placeholder={
+                          lang === "id"
+                            ? "Ceritakan proyek, peran, atau jadwal yang sedang direncanakan..."
+                            : "Share project scope, role details, or expected timeline..."
+                        }
+                        value={form.message}
+                        onChange={(e) => {
+                          setForm({ ...form, message: e.target.value });
+                          if (errors.message) setErrors({ ...errors, message: undefined });
+                        }}
+                        aria-invalid={Boolean(errors.message)}
+                        aria-describedby={errors.message ? "contact-msg-err" : undefined}
+                        className="w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-sm text-[var(--fg)] placeholder:text-[var(--fg-faint)] focus:border-[var(--accent)] resize-y"
+                      />
+                      {errors.message && (
+                        <p
+                          id="contact-msg-err"
+                          className="mt-1.5 flex items-center gap-1.5 text-xs text-red-600 dark:text-red-400"
+                        >
+                          <AlertCircle size={12} aria-hidden="true" />
+                          <span>{errorText.message}</span>
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
+                      <Magnetic>
+                        <button
+                          type="submit"
+                          className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[var(--fg)] px-5 py-2.5 text-xs font-semibold text-[var(--bg)] transition-opacity hover:opacity-90"
+                        >
+                          {lang === "id" ? "Siapkan Pengiriman" : "Prepare Message"}
+                        </button>
+                      </Magnetic>
+                      <span className="text-[11px] text-[var(--fg-faint)]">
+                        {lang === "id"
+                          ? "Terhubung langsung ke Email & WhatsApp tanpa server perantara."
+                          : "Connects directly via Email or WhatsApp with zero fake alerts."}
+                      </span>
+                    </div>
+                  </form>
+                )}
+              </div>
+            </SectionReveal>
+          </div>
+        </div>
+
+        {/* Minimal Refined Colophon */}
+        <div className="mt-16 flex flex-col gap-4 border-t border-[var(--border)] pt-7 text-xs text-[var(--fg-muted)] sm:flex-row sm:items-center sm:justify-between">
+          <p suppressHydrationWarning>
+            © {new Date().getFullYear()} Nabil Robbani. {t.footer.rights}
+          </p>
+
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <a href="#about" className="editorial-link hover:text-[var(--fg)]">
+              {t.nav.about}
             </a>
-            <a
-                href="https://linkedin.com/in/nabilrobbani"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2.5 sm:p-3 rounded-full bg-white dark:bg-white/5 text-slate-600 dark:text-gray-400 hover:text-white hover:bg-[#0077b5] transition-all hover:-translate-y-1 border border-slate-200/80 dark:border-white/5 shadow-sm dark:shadow-none"
-                title="LinkedIn"
-            >
-                <Linkedin size={18} />
+            <a href="#skills" className="editorial-link hover:text-[var(--fg)]">
+              {t.nav.skills}
             </a>
-            <a
-                href="https://www.instagram.com/bilrbn/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2.5 sm:p-3 rounded-full bg-white dark:bg-white/5 text-slate-600 dark:text-gray-400 hover:text-white hover:bg-[#E1306C] transition-all hover:-translate-y-1 border border-slate-200/80 dark:border-white/5 shadow-sm dark:shadow-none"
-                title="Instagram"
-            >
-                <Instagram size={18} />
+            <a href="#projects" className="editorial-link hover:text-[var(--fg)]">
+              {t.nav.projects}
             </a>
-            {/* WhatsApp Social Icon */}
-            <a
-              href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t.footer.waMessage)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2.5 sm:p-3 rounded-full bg-white dark:bg-white/5 text-slate-600 dark:text-gray-400 hover:text-[#25D366] hover:bg-[#25D366]/20 transition-all hover:-translate-y-1 border border-slate-200/80 dark:border-white/5 shadow-sm dark:shadow-none"
-              title="WhatsApp"
+            <button
+              type="button"
+              onClick={scrollToTop}
+              aria-label="Back to top"
+              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 font-mono text-[11px] text-[var(--fg)] transition-colors hover:border-[var(--border-strong)]"
             >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-              >
-                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-              </svg>
-            </a>
-            </div>
-            
-            <div className="border-t border-slate-200/80 dark:border-white/5 pt-6 sm:pt-8">
-                <p className="text-slate-500 dark:text-gray-500 text-xs sm:text-sm" suppressHydrationWarning>
-                © {new Date().getFullYear()} Nabil Robbani. {t.footer.rights}
-                </p>
-            </div>
-        </ScrollReveal>
+              <span>Top</span>
+              <ArrowUp size={12} aria-hidden="true" />
+            </button>
+          </div>
+        </div>
       </div>
     </footer>
   );
 }
-

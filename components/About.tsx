@@ -1,105 +1,139 @@
 "use client";
 
-import { GraduationCap, MapPin, Code2, Rocket, Users, Sparkles } from "lucide-react";
-import { ScrollReveal, Parallax, ParallaxBlob } from "./ScrollAnimation";
+import Image from "next/image";
+import { GraduationCap, MapPin } from "lucide-react";
+import { SectionReveal } from "./motion/MotionPrimitives";
 import { useLanguage } from "./LanguageProvider";
 
-const highlightIcons = [Code2, Rocket, Users, Sparkles];
-
 export default function About() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
 
   return (
-    <section id="about" className="py-16 sm:py-20 lg:py-24 relative overflow-hidden">
-      {/* Parallax background blobs */}
-      <ParallaxBlob
-        offset={140}
-        x={40}
-        className="absolute -top-20 -left-10 w-60 h-60 sm:w-80 sm:h-80 rounded-full bg-sky-500/10 blur-[100px] sm:blur-[120px] pointer-events-none"
-      />
-      <ParallaxBlob
-        offset={-100}
-        x={-30}
-        className="absolute bottom-0 right-0 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-purple-500/10 blur-[100px] sm:blur-[120px] pointer-events-none"
-      />
-
-      <div className="container mx-auto px-4 sm:px-6 max-w-5xl relative z-10">
-        <ScrollReveal width="100%">
-          <div className="text-center mb-10 sm:mb-14">
-            <span className="eyebrow">{t.about.eyebrow}</span>
-            <h2 className="mt-3 sm:mt-4 text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-white">
-              {t.about.titlePrefix} <span className="text-gradient">{t.about.titleGradient}</span>
-            </h2>
+    <section
+      id="about"
+      className="relative border-t border-[var(--border)] bg-[var(--bg)]/82 py-20 backdrop-blur-[2px] sm:py-28 lg:py-32"
+    >
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+        {/* Section Index Header */}
+        <SectionReveal>
+          <div className="mb-12 flex items-center justify-between border-b border-[var(--border)] pb-4">
+            <span className="studio-index">
+              02 / {t.about.eyebrow}
+            </span>
+            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--fg-faint)]">
+              {t.about.role}
+            </span>
           </div>
-        </ScrollReveal>
+        </SectionReveal>
 
-        <div className="grid lg:grid-cols-5 gap-6 sm:gap-8 items-start">
-          {/* Left: profile + education (gentle parallax lift) */}
-          <Parallax offset={40} className="lg:col-span-2">
-            <ScrollReveal width="100%">
-            <div className="glass-card p-5 sm:p-8 rounded-2xl flex flex-col items-center text-center">
-              <div className="w-32 h-32 sm:w-40 sm:h-40 relative mb-4 sm:mb-6">
-                <div className="absolute inset-0 bg-gradient-to-br from-sky-400 to-indigo-500 rounded-2xl blur-md opacity-40" />
-                <div className="relative w-full h-full bg-slate-100 dark:bg-slate-800 rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10 flex items-center justify-center">
-                  <span className="text-3xl sm:text-4xl font-bold text-gradient">NR</span>
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Left 5 Cols: Editorial Monochrome Portrait + Verified Academic Facts */}
+          <div className="lg:col-span-5">
+            <SectionReveal>
+              <figure className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]">
+                <div className="relative aspect-[4/4.6] w-full overflow-hidden bg-[var(--bg-subtle)]">
+                  <Image
+                    src="/profile.jpg"
+                    alt="Nabil Robbani monochrome studio portrait"
+                    fill
+                    sizes="(max-width: 768px) 92vw, (max-width: 1280px) 38vw, 440px"
+                    className="object-cover object-top"
+                  />
                 </div>
-              </div>
 
-              <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Nabil Robbani</h3>
-              <p className="text-xs sm:text-sm text-sky-500 dark:text-sky-400 font-medium mb-3 sm:mb-4">
-                {t.about.role}
-              </p>
+                <figcaption className="space-y-3 border-t border-[var(--border)] p-5">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="text-base font-semibold text-[var(--fg)]">
+                      Nabil Robbani
+                    </span>
+                    <span className="font-mono text-[11px] text-[var(--accent)]">
+                      GPA 3.63
+                    </span>
+                  </div>
 
-              <div className="w-full space-y-2.5 sm:space-y-3 text-left mt-2">
-                <div className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm text-slate-600 dark:text-gray-300">
-                  <GraduationCap size={16} className="text-sky-500 dark:text-sky-400 shrink-0" />
-                  <span>{t.about.education}</span>
-                </div>
-                <div className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm text-slate-600 dark:text-gray-300">
-                  <MapPin size={16} className="text-sky-500 dark:text-sky-400 shrink-0" />
-                  <span>{t.about.institution}</span>
-                </div>
-              </div>
-            </div>
-            </ScrollReveal>
-          </Parallax>
-
-          {/* Right: bio + highlights */}
-          <ScrollReveal width="100%" className="lg:col-span-3" delay={0.15}>
-            <div className="glass-card p-5 sm:p-8 rounded-2xl h-full">
-              <p className="text-sm sm:text-base text-slate-700 dark:text-gray-300 leading-relaxed mb-3 sm:mb-4">
-                {t.about.bio1}
-              </p>
-              <p className="text-sm sm:text-base text-slate-600 dark:text-gray-400 leading-relaxed mb-6 sm:mb-8">
-                {t.about.bio2}
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-                {t.about.highlights.map((h, idx) => {
-                  const Icon = highlightIcons[idx] || Sparkles;
-                  return (
-                    <div
-                      key={h.title}
-                      className="group flex items-start gap-3 p-3.5 sm:p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-sky-500/30 hover:bg-slate-100/80 dark:bg-white/[0.03] dark:border-white/5 dark:hover:border-sky-500/30 dark:hover:bg-white/[0.05] transition-all shadow-sm dark:shadow-none"
-                    >
-                      <div className="p-2 rounded-lg bg-sky-500/10 text-sky-500 dark:text-sky-400 group-hover:scale-110 transition-transform shrink-0">
-                        <Icon size={16} />
-                      </div>
-                      <div className="min-w-0">
-                        <h4 className="font-semibold text-slate-900 dark:text-white text-xs sm:text-sm mb-0.5">
-                          {h.title}
-                        </h4>
-                        <p className="text-xs text-slate-600 dark:text-gray-400 leading-relaxed">{h.desc}</p>
-                      </div>
+                  <div className="space-y-2 border-t border-[var(--border)] pt-3 text-xs text-[var(--fg-muted)]">
+                    <div className="flex items-start gap-2.5">
+                      <GraduationCap
+                        size={14}
+                        aria-hidden="true"
+                        className="mt-0.5 shrink-0 text-[var(--accent)]"
+                      />
+                      <span>{t.about.education}</span>
                     </div>
-                  );
-                })}
+                    <div className="flex items-start gap-2.5">
+                      <MapPin
+                        size={14}
+                        aria-hidden="true"
+                        className="mt-0.5 shrink-0 text-[var(--accent)]"
+                      />
+                      <span>{t.about.institution}</span>
+                    </div>
+                  </div>
+                </figcaption>
+              </figure>
+            </SectionReveal>
+          </div>
+
+          {/* Right 7 Cols: Editorial Narrative & Numbered Engineering Principles */}
+          <div className="lg:col-span-7 lg:pt-2">
+            <SectionReveal delay={0.08}>
+              <h2 className="text-[clamp(1.85rem,3.6vw,3.1rem)] font-bold leading-[1.1] tracking-[-0.03em] text-[var(--fg)]">
+                {lang === "id" ? (
+                  <>
+                    Merancang perangkat lunak yang{" "}
+                    <span className="studio-serif font-normal text-[var(--accent)]">
+                      rapi
+                    </span>{" "}
+                    secara arsitektur dan jelas saat digunakan.
+                  </>
+                ) : (
+                  <>
+                    Crafting software that stays{" "}
+                    <span className="studio-serif font-normal text-[var(--accent)]">
+                      disciplined
+                    </span>{" "}
+                    under the hood and clear on screen.
+                  </>
+                )}
+              </h2>
+
+              <div className="mt-7 space-y-4 text-sm leading-7 text-[var(--fg-muted)] sm:text-base sm:leading-8">
+                <p>{t.about.bio1}</p>
+                <p>{t.about.bio2}</p>
               </div>
-            </div>
-          </ScrollReveal>
+            </SectionReveal>
+
+            <SectionReveal delay={0.14}>
+              <div className="mt-12">
+                <p className="studio-index mb-4">
+                  {lang === "id" ? "Pendekatan Kerja" : "How I Work"}
+                </p>
+
+                <ol className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
+                  {t.about.highlights.map((item, idx) => (
+                    <li
+                      key={item.title}
+                      className="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:gap-6"
+                    >
+                      <div className="flex items-baseline gap-3 sm:col-span-4">
+                        <span className="font-mono text-xs text-[var(--accent)]">
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
+                        <h3 className="text-sm font-semibold text-[var(--fg)] sm:text-base">
+                          {item.title}
+                        </h3>
+                      </div>
+                      <p className="text-sm leading-relaxed text-[var(--fg-muted)] sm:col-span-8">
+                        {item.desc}
+                      </p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </SectionReveal>
+          </div>
         </div>
       </div>
     </section>
   );
 }
-

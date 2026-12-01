@@ -18,23 +18,23 @@ const BackgroundDigitalHuman = dynamic(
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white selection:bg-cyan-500/30 selection:text-cyan-800 dark:selection:text-cyan-200 transition-colors duration-300">
-      {/* ── Persistent Scroll-Driven Transparent Digital Human ── */}
+    <div className="relative min-h-screen bg-[var(--bg)] text-[var(--fg)] selection:bg-[var(--accent)]/25 selection:text-[var(--fg)]">
       <BackgroundDigitalHuman />
 
       <div className="relative z-10">
         <Navbar />
-        <Hero />
-        <About />
-        <Skills />
-        <Experience />
-        <Projects />
-        <Certifications />
+        <main id="main-content">
+          <Hero />
+          <About />
+          <Skills />
+          <Experience />
+          <Projects />
+          <Certifications />
+        </main>
         <Footer />
       </div>
 
-      {/* Floating pill navigation (scroll-spy + animated notch indicator) */}
       <FloatingNav />
-    </main>
+    </div>
   );
 }

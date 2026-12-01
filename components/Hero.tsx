@@ -1,199 +1,249 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Mail, Github, Linkedin, ArrowDown } from "lucide-react";
-import { Link } from "react-scroll";
-import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
+import { motion } from "framer-motion";
+import { ArrowDownRight, ArrowDown, Github, Linkedin, Mail } from "lucide-react";
+import { useLanguage } from "./LanguageProvider";
+import { useIntro } from "./IntroProvider";
+import { useSafeReducedMotion } from "./ScrollAnimation";
+import { EASE_STUDIO, Magnetic, RevealLine } from "./motion/MotionPrimitives";
+import { projectsList } from "@/lib/projects";
 
 const InteractiveProfile = dynamic(
   () => import("./digital-human/InteractiveProfile"),
   {
     ssr: false,
     loading: () => (
-      <div className="relative w-64 h-80 sm:w-72 sm:h-[24rem] lg:w-[21rem] lg:h-[28rem] flex items-center justify-center pointer-events-none" />
+      <div className="relative flex w-full max-w-[20rem] select-none flex-col items-center justify-center sm:max-w-[24rem] lg:max-w-[28rem]">
+        <div
+          id="hero-character-anchor"
+          className="relative flex h-[22rem] w-full items-center justify-center sm:h-[26rem] lg:h-[32rem]"
+        />
+        <div aria-hidden="true" className="mt-2 h-8 w-full" />
+      </div>
     ),
   }
 );
 
-import { useLanguage } from "./LanguageProvider";
-
-const Typewriter = ({ roles }: { roles: string[] }) => {
-  const [index, setIndex] = useState(0);
-  const [subIndex, setSubIndex] = useState(0);
-  const [deleting, setDeleting] = useState(false);
-
-  const safeIndex = roles.length > 0 ? index % roles.length : 0;
-
-  useEffect(() => {
-    const currentWord = roles[safeIndex] || "";
-    if (subIndex === currentWord.length + 1 && !deleting) {
-      const t = setTimeout(() => setDeleting(true), 1400);
-      return () => clearTimeout(t);
-    }
-    if (subIndex === 0 && deleting) {
-      const t = setTimeout(() => {
-        setDeleting(false);
-        setIndex((prev) => (prev + 1) % Math.max(roles.length, 1));
-      }, 200);
-      return () => clearTimeout(t);
-    }
-    const timeout = setTimeout(() => {
-      setSubIndex((prev) => prev + (deleting ? -1 : 1));
-    }, deleting ? 55 : 95);
-    return () => clearTimeout(timeout);
-  }, [subIndex, safeIndex, deleting, roles]);
-
-  const currentRole = roles[safeIndex] || "";
-
-  return (
-    <span className="text-gradient font-semibold">
-      {currentRole.substring(0, subIndex)}
-      <span className="inline-block w-[3px] h-[1.1em] bg-sky-400 ml-1 align-middle animate-pulse rounded-full" />
-    </span>
-  );
-};
-
-const socials = [
+const SOCIALS = [
   { href: "https://github.com/nabilrobbani84-debug", label: "GitHub", Icon: Github },
   { href: "https://linkedin.com/in/nabilrobbani", label: "LinkedIn", Icon: Linkedin },
   { href: "mailto:nabilrobbani6@gmail.com", label: "Email", Icon: Mail },
-];
+] as const;
 
 export default function Hero() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+  const { introDone } = useIntro();
+  const reduced = useSafeReducedMotion();
 
-  const stats = [
-    { value: "10+", label: t.hero.stats.projects },
-    { value: "3.63", label: t.hero.stats.gpa },
-    { value: "4+", label: t.hero.stats.experience },
+  const ready = introDone || reduced;
+
+  const headline =
+    lang === "id"
+      ? {
+          line1: "Membangun sistem web",
+          italic: "modern",
+          line2: "& pengalaman interaktif.",
+        }
+      : {
+          line1: "Engineering modern web",
+          italic: "systems",
+          line2: "& interactive craft.",
+        };
+
+  const disciplines =
+    lang === "id"
+      ? ["Full-Stack Engineering", "Frontend Architecture", "Interactive 3D Web"]
+      : ["Full-Stack Engineering", "Frontend Architecture", "Interactive 3D Web"];
+
+  const dossierStats = [
+    {
+      value: String(projectsList.length).padStart(2, "0"),
+      label: lang === "id" ? "Proyek Terdokumentasi" : "Shipped Projects",
+    },
+    {
+      value: "3.63",
+      label: lang === "id" ? "IPK Teknik Informatika" : "Informatics GPA",
+    },
+    {
+      value: "2026",
+      label: "STT Terpadu Nurul Fikri",
+    },
   ];
 
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center overflow-hidden bg-transparent pt-24 sm:pt-28 pb-14 sm:pb-16 lg:pt-32 lg:pb-20"
+      className="relative flex min-h-[min(100svh,900px)] items-center pt-20 pb-10 sm:pt-24 sm:pb-12 lg:pt-24 lg:pb-14"
     >
-      {/* Ambient gradient backdrops */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
-        <div className="absolute -top-24 -left-24 w-[36rem] h-[36rem] rounded-full bg-sky-500/10 blur-[130px]" />
-        <div className="absolute top-1/4 right-0 w-[34rem] h-[34rem] rounded-full bg-indigo-500/10 blur-[130px]" />
-        <div className="absolute bottom-0 left-1/3 w-[30rem] h-[30rem] rounded-full bg-purple-500/[0.07] blur-[130px]" />
-        {/* Subtle grid */}
-        <div
-          className="absolute inset-0 opacity-[0.06] dark:opacity-[0.14]"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, rgba(100,116,139,0.2) 1px, transparent 1px), linear-gradient(to bottom, rgba(100,116,139,0.2) 1px, transparent 1px)",
-            backgroundSize: "56px 56px",
-            maskImage:
-              "radial-gradient(ellipse 80% 60% at 50% 40%, black 40%, transparent 100%)",
-            WebkitMaskImage:
-              "radial-gradient(ellipse 80% 60% at 50% 40%, black 40%, transparent 100%)",
-          }}
-        />
-      </div>
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
+        {/* Top Editorial Metadata Strip */}
+        <motion.div
+          initial={reduced ? false : { opacity: 0, y: 10 }}
+          animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+          transition={{ duration: 0.5, ease: EASE_STUDIO }}
+          className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-3.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--fg-muted)] sm:mb-8"
+        >
+          <div className="flex items-center gap-2.5">
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 rounded-full bg-emerald-500"
+            />
+            <span>{t.hero.badge}</span>
+          </div>
+          <span className="hidden sm:inline">
+            {lang === "id" ? "Depok & Jakarta Selatan, Indonesia" : "Depok & South Jakarta, Indonesia"}
+          </span>
+        </motion.div>
 
-      {/* Content grid */}
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-8 lg:px-12 xl:px-20 relative z-10">
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          {/* ── Column 1: Intro & Bio (First on all devices) ── */}
-          <div className="lg:col-span-7 xl:col-span-7 order-1 lg:order-1">
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
-              className="max-w-2xl"
+        {/* Asymmetric Editorial Grid */}
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+          {/* Left 7 Cols: Editorial Typography & Actions */}
+          <div className="lg:col-span-7">
+            <motion.p
+              initial={reduced ? false : { opacity: 0, y: 10 }}
+              animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+              transition={{ duration: 0.5, delay: 0.05, ease: EASE_STUDIO }}
+              className="studio-index text-[var(--accent)]"
             >
-              {/* Availability badge */}
-              <div className="inline-flex items-center gap-2 mb-4 sm:mb-5 rounded-full border border-emerald-500/30 bg-emerald-500/10 dark:border-emerald-400/30 dark:bg-emerald-400/10 px-3 sm:px-3.5 py-1.5">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500 dark:bg-emerald-400" />
+              Nabil Robbani — Software Engineer
+            </motion.p>
+
+            <h1 className="mt-3.5 text-[clamp(2.15rem,4.7vw,4.15rem)] font-bold leading-[1.03] tracking-[-0.04em] text-[var(--fg)]">
+              <RevealLine active={ready} delay={0.08}>
+                {headline.line1}
+              </RevealLine>
+              <RevealLine active={ready} delay={0.16}>
+                <span className="studio-serif pr-2 font-normal text-[var(--accent)]">
+                  {headline.italic}
                 </span>
-                <span className="text-[11px] sm:text-xs font-medium text-emerald-700 dark:text-emerald-300">
-                  {t.hero.badge}
-                </span>
-              </div>
+                <span>{headline.line2}</span>
+              </RevealLine>
+            </h1>
 
-              <p className="text-sm sm:text-base md:text-lg text-slate-600 dark:text-gray-400 mb-1.5 sm:mb-2">
-                {t.hero.greeting}
-              </p>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.12] sm:leading-[1.08] text-slate-900 dark:text-white">
-                {t.hero.headingPrefix}
-                <br />
-                <span className="text-gradient">{t.hero.headingGradient}</span>
-              </h1>
+            {/* Disciplines rail */}
+            <motion.ul
+              initial={reduced ? false : { opacity: 0, y: 12 }}
+              animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+              transition={{ duration: 0.55, delay: 0.24, ease: EASE_STUDIO }}
+              className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[11px] uppercase tracking-[0.11em] text-[var(--fg-muted)] sm:text-xs"
+            >
+              {disciplines.map((item) => (
+                <li key={item} className="inline-flex items-center gap-2">
+                  <span
+                    aria-hidden="true"
+                    className="h-1 w-1 shrink-0 rounded-full bg-[var(--accent)]"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </motion.ul>
 
-              {/* Role line */}
-              <div className="mt-3 sm:mt-4 flex flex-wrap items-center gap-2 sm:gap-2.5 text-base sm:text-lg md:text-xl">
-                <span className="h-px w-6 sm:w-8 bg-gradient-to-r from-sky-400 to-transparent" />
-                <span className="text-slate-500 dark:text-gray-500">{t.hero.rolePrefix}</span>
-                <Typewriter roles={t.hero.roles} />
-              </div>
+            {/* Concise grounded introduction */}
+            <motion.p
+              initial={reduced ? false : { opacity: 0, y: 14 }}
+              animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+              transition={{ duration: 0.58, delay: 0.3, ease: EASE_STUDIO }}
+              className="mt-5 max-w-xl text-sm leading-7 text-[var(--fg-muted)] sm:text-base sm:leading-7"
+            >
+              {t.hero.bio}
+            </motion.p>
 
-              <p className="mt-4 sm:mt-5 text-sm sm:text-base md:text-lg text-slate-600 dark:text-gray-400 max-w-xl leading-relaxed">
-                {t.hero.bio}
-              </p>
-
-              {/* CTAs */}
-              <div className="mt-6 sm:mt-7 flex flex-col sm:flex-row items-stretch sm:items-start gap-3 sm:gap-4">
-                <Link
-                  to="projects"
-                  smooth={true}
-                  offset={-70}
-                  duration={500}
-                  className="group inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 bg-gradient-to-r from-sky-500 to-indigo-500 rounded-full font-semibold text-white shadow-lg shadow-sky-500/25 transition-all hover:shadow-sky-500/40 hover:scale-[1.03] cursor-pointer text-sm sm:text-base"
-                >
-                  {t.hero.viewWork}
-                  <ArrowDown size={18} className="transition-transform group-hover:translate-y-0.5" />
-                </Link>
+            {/* Primary & Secondary CTAs with subtle magnetic hover */}
+            <motion.div
+              initial={reduced ? false : { opacity: 0, y: 14 }}
+              animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+              transition={{ duration: 0.58, delay: 0.36, ease: EASE_STUDIO }}
+              className="mt-7 flex flex-wrap items-center gap-3.5"
+            >
+              <Magnetic>
                 <a
-                  href="mailto:nabilrobbani6@gmail.com"
-                  className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 bg-slate-900/5 hover:bg-slate-900/10 border border-slate-300/80 text-slate-800 dark:bg-white/5 dark:hover:bg-white/10 dark:border-white/10 dark:text-white backdrop-blur-md rounded-full font-semibold transition-all hover:scale-[1.03] cursor-pointer shadow-sm dark:shadow-none text-sm sm:text-base"
+                  href="#projects"
+                  className="group inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-lg bg-[var(--fg)] px-6 py-3 text-sm font-semibold text-[var(--bg)] transition-opacity hover:opacity-90 active:scale-[0.98]"
                 >
-                  <Mail size={18} /> {t.hero.contactMe}
+                  <span>{t.hero.viewWork}</span>
+                  <ArrowDownRight
+                    size={16}
+                    aria-hidden="true"
+                    className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                  />
                 </a>
-              </div>
+              </Magnetic>
 
-              {/* Social + stats */}
-              <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8">
-                <div className="flex items-center gap-3">
-                  {socials.map(({ href, label, Icon }) => (
+              <Magnetic>
+                <a
+                  href="#contact"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-6 py-3 text-sm font-semibold text-[var(--fg)] transition-colors hover:border-[var(--fg)] active:scale-[0.98]"
+                >
+                  <span>{t.hero.contactMe}</span>
+                </a>
+              </Magnetic>
+            </motion.div>
+
+            {/* Verifiable Dossier Ledger & Socials */}
+            <motion.div
+              initial={reduced ? false : { opacity: 0 }}
+              animate={ready ? { opacity: 1 } : { opacity: 0 }}
+              transition={{ duration: 0.65, delay: 0.44, ease: EASE_STUDIO }}
+              className="mt-8 border-t border-[var(--border)] pt-5"
+            >
+              <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+                <dl className="grid grid-cols-3 gap-4 sm:gap-8">
+                  {dossierStats.map((stat) => (
+                    <div key={stat.label}>
+                      <dd className="font-mono text-2xl font-semibold tracking-tight text-[var(--fg)] sm:text-3xl">
+                        {stat.value}
+                      </dd>
+                      <dt className="mt-1 text-[11px] leading-snug text-[var(--fg-muted)]">
+                        {stat.label}
+                      </dt>
+                    </div>
+                  ))}
+                </dl>
+
+                <div className="flex items-center gap-2">
+                  {SOCIALS.map(({ href, label, Icon }) => (
                     <a
                       key={label}
                       href={href}
                       target={href.startsWith("http") ? "_blank" : undefined}
                       rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
                       aria-label={label}
-                      className="p-2 sm:p-2.5 rounded-full bg-slate-900/5 hover:bg-slate-900/10 border border-slate-300/80 text-slate-600 hover:text-slate-900 dark:bg-white/5 dark:border-white/10 dark:text-gray-400 dark:hover:text-white dark:hover:border-sky-400/40 dark:hover:bg-white/10 transition-all hover:-translate-y-0.5"
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--fg)]"
                     >
-                      <Icon size={18} />
+                      <Icon size={16} aria-hidden="true" />
                     </a>
-                  ))}
-                </div>
-
-                <div className="h-px sm:h-10 w-full sm:w-px bg-slate-200 dark:bg-white/10" />
-
-                <div className="grid grid-cols-3 gap-2 sm:flex sm:items-center sm:gap-7">
-                  {stats.map((s) => (
-                    <div key={s.label} className="text-left">
-                      <div className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">{s.value}</div>
-                      <div className="text-[10px] sm:text-[11px] text-slate-500 dark:text-gray-500 uppercase tracking-wider leading-tight">
-                        {s.label}
-                      </div>
-                    </div>
                   ))}
                 </div>
               </div>
             </motion.div>
           </div>
 
-          {/* ── Column 2: Interactive Profile Video (Follows scroll smoothly) ── */}
-          <div className="lg:col-span-5 xl:col-span-5 order-2 lg:order-2 flex justify-center lg:justify-end mt-4 lg:mt-0">
+          {/* Right 5 Cols: Quiet Architectural Stage for Scroll-Driven Digital Human */}
+          <div className="flex justify-center lg:col-span-5 lg:justify-end">
             <InteractiveProfile />
           </div>
         </div>
+
+        {/* Minimal Editorial Scroll Cue */}
+        <motion.div
+          initial={reduced ? false : { opacity: 0 }}
+          animate={ready ? { opacity: 1 } : { opacity: 0 }}
+          transition={{ duration: 0.6, delay: 0.55 }}
+          className="mt-8 flex items-center justify-between pt-2 sm:mt-10"
+        >
+          <a
+            href="#about"
+            className="editorial-link inline-flex min-h-[40px] items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--fg-muted)] transition-colors hover:text-[var(--fg)]"
+          >
+            <ArrowDown size={13} aria-hidden="true" />
+            <span>{lang === "id" ? "Gulir ke Profil" : "Scroll to Explore"}</span>
+          </a>
+
+          <span className="hidden font-mono text-[11px] text-[var(--fg-faint)] sm:inline">
+            01 / 07
+          </span>
+        </motion.div>
       </div>
     </section>
   );

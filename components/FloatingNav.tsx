@@ -28,9 +28,6 @@ import {
 } from "react";
 import { useLanguage } from "./LanguageProvider";
 
-/* ────────────────────────────────────────────────────────────────
-   Types
-   ──────────────────────────────────────────────────────────────── */
 type SectionId =
   | "home"
   | "about"
@@ -45,9 +42,6 @@ interface NavItem {
   readonly icon: LucideIcon;
 }
 
-/* ────────────────────────────────────────────────────────────────
-   Menu configuration
-   ──────────────────────────────────────────────────────────────── */
 const MENU: readonly NavItem[] = [
   { id: "home", icon: Home },
   { id: "about", icon: User },
@@ -70,47 +64,17 @@ const EMPTY_POSITIONS: Record<SectionId, number> = {
   contact: 0,
 };
 
-/* ────────────────────────────────────────────────────────────────
-   Geometry / motion constants
-   ──────────────────────────────────────────────────────────────── */
-const ORB_SIZE = 48; // 3D floating orb diameter (px)
-const ORB_RADIUS = ORB_SIZE / 2;
-const SOCKET_SIZE = 44; // Recessed socket bed diameter (px)
-const SOCKET_RADIUS = SOCKET_SIZE / 2;
-const SCROLL_OFFSET = 70; // Header offset compensation
+const INDICATOR_SIZE = 42;
+const INDICATOR_RADIUS = INDICATOR_SIZE / 2;
+const SCROLL_OFFSET = 76;
 
-/* Snappy 3D spring dynamics */
-const SPRING_ORB: Transition = {
+const SPRING_SLIDE: Transition = {
   type: "spring",
   stiffness: 380,
-  damping: 26,
+  damping: 30,
   mass: 0.75,
 };
 
-const SPRING_SOCKET: Transition = {
-  type: "spring",
-  stiffness: 340,
-  damping: 28,
-  mass: 0.8,
-};
-
-const SPRING_ICON: Transition = {
-  type: "spring",
-  stiffness: 420,
-  damping: 22,
-};
-
-/* Dropping / pop landing when the orb jumps to a new section */
-const SPRING_LAND: Transition = {
-  type: "spring",
-  stiffness: 320,
-  damping: 17,
-  mass: 0.9,
-};
-
-/* ────────────────────────────────────────────────────────────────
-   3D Mobile Floating Action Navigation
-   ──────────────────────────────────────────────────────────────── */
 export default function FloatingNav() {
   const { t, lang } = useLanguage();
   const reduced = useReducedMotion();
@@ -124,11 +88,9 @@ export default function FloatingNav() {
     useState<Record<SectionId, number>>(EMPTY_POSITIONS);
   const [measured, setMeasured] = useState(false);
 
-  const orbX = useMotionValue(0);
-  const socketX = useMotionValue(0);
+  const indicatorX = useMotionValue(0);
   const initializedRef = useRef(false);
 
-  /* Stable per-item ref callbacks */
   const itemRefCallbacks = useMemo(() => {
     const callbacks = {} as Record<
       SectionId,
@@ -143,7 +105,6 @@ export default function FloatingNav() {
     return callbacks;
   }, []);
 
-  /* Measure horizontal centers of all items */
   const measure = useCallback(() => {
     const container = containerRef.current;
     if (!container) return;
@@ -178,39 +139,25 @@ export default function FloatingNav() {
     };
   }, [measure]);
 
-  /* Animate 3D Orb and Recessed Socket */
   useEffect(() => {
     if (!measured) return;
-
     const centerX = positions[activeRef.current] ?? 0;
-    const targetOrb = centerX - ORB_RADIUS;
-    const targetSocket = centerX - SOCKET_RADIUS;
+    const targetX = centerX - INDICATOR_RADIUS;
 
     if (!initializedRef.current) {
       initializedRef.current = true;
-      orbX.jump(targetOrb);
-      socketX.jump(targetSocket);
+      indicatorX.jump(targetX);
       return;
     }
 
-    const orbAnim = animate(
-      orbX,
-      targetOrb,
-      reduced ? { type: "tween", duration: 0.15 } : SPRING_ORB,
+    const anim = animate(
+      indicatorX,
+      targetX,
+      reduced ? { type: "tween", duration: 0.14 } : SPRING_SLIDE
     );
-    const socketAnim = animate(
-      socketX,
-      targetSocket,
-      reduced ? { type: "tween", duration: 0.15 } : SPRING_SOCKET,
-    );
+    return () => anim.stop();
+  }, [active, measured, positions, indicatorX, reduced]);
 
-    return () => {
-      orbAnim.stop();
-      socketAnim.stop();
-    };
-  }, [active, measured, positions, orbX, socketX, reduced]);
-
-  /* ── Scroll-spy ── */
   const setActiveSafe = useCallback((id: SectionId) => {
     activeRef.current = id;
     setActive(id);
@@ -221,18 +168,18 @@ export default function FloatingNav() {
       if (push) window.history.pushState(null, "", `#${id}`);
       else window.history.replaceState(null, "", `#${id}`);
     } catch {
-      /* no-op */
+      // Ignore history API restrictions.
     }
   }, []);
 
   useEffect(() => {
     const sections = SECTION_IDS.map((id) =>
-      document.getElementById(id),
+      document.getElementById(id)
     ).filter((el): el is HTMLElement => el !== null);
     if (sections.length === 0) return;
 
     const ratios = new Map<SectionId, number>(
-      SECTION_IDS.map((id) => [id, 0]),
+      SECTION_IDS.map((id) => [id, 0])
     );
 
     const observer = new IntersectionObserver(
@@ -257,14 +204,13 @@ export default function FloatingNav() {
           syncHash(best, false);
         }
       },
-      { threshold: 0.4 },
+      { rootMargin: "-15% 0px -35% 0px", threshold: [0.15, 0.4] }
     );
 
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
   }, [setActiveSafe, syncHash]);
 
-  /* ── Smooth scrolling ── */
   const scrollToSection = useCallback(
     (id: SectionId) => {
       const el = document.getElementById(id);
@@ -284,7 +230,7 @@ export default function FloatingNav() {
         el.getBoundingClientRect().top + window.scrollY - SCROLL_OFFSET;
       window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
     },
-    [reduced],
+    [reduced]
   );
 
   const handleSelect = useCallback(
@@ -293,10 +239,9 @@ export default function FloatingNav() {
       syncHash(id, true);
       scrollToSection(id);
     },
-    [setActiveSafe, syncHash, scrollToSection],
+    [setActiveSafe, syncHash, scrollToSection]
   );
 
-  /* ── Hash change listener ── */
   useEffect(() => {
     const readHash = (): SectionId | null => {
       const raw = window.location.hash.replace("#", "");
@@ -325,165 +270,76 @@ export default function FloatingNav() {
     };
   }, [setActiveSafe, scrollToSection]);
 
-  /* ── Keyboard navigation ── */
   const handleKeyDown = useCallback(
     (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
       let nextIndex: number | null = null;
-
-      switch (event.key) {
-        case "ArrowRight":
-          nextIndex = (index + 1) % MENU.length;
-          break;
-        case "ArrowLeft":
-          nextIndex = (index - 1 + MENU.length) % MENU.length;
-          break;
-        case "Home":
-          nextIndex = 0;
-          break;
-        case "End":
-          nextIndex = MENU.length - 1;
-          break;
-        default:
-          return;
-      }
+      if (event.key === "ArrowRight") nextIndex = (index + 1) % MENU.length;
+      else if (event.key === "ArrowLeft")
+        nextIndex = (index - 1 + MENU.length) % MENU.length;
+      else if (event.key === "Home") nextIndex = 0;
+      else if (event.key === "End") nextIndex = MENU.length - 1;
+      else return;
 
       event.preventDefault();
       const next = MENU[nextIndex];
       itemRefs.current.get(next.id)?.focus();
       handleSelect(next.id);
     },
-    [handleSelect],
+    [handleSelect]
   );
 
   const ActiveIcon = MENU.find((item) => item.id === active)?.icon ?? Home;
 
   return (
-    /* md:hidden ensures this component is ONLY rendered on mobile devices (<768px) */
     <motion.nav
       aria-label={lang === "id" ? "Navigasi mobile" : "Mobile navigation"}
-      className="pointer-events-none fixed inset-x-0 bottom-4 z-40 flex justify-center px-3 pb-[env(safe-area-inset-bottom)] md:hidden"
-      initial={reduced ? false : { y: 100, opacity: 0 }}
+      className="pointer-events-none fixed inset-x-0 bottom-3 z-40 flex justify-center px-3 pb-[env(safe-area-inset-bottom)] md:hidden"
+      initial={reduced ? false : { y: 40, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={
-        reduced
-          ? { duration: 0.15 }
-          : { type: "spring", stiffness: 280, damping: 26, mass: 0.85 }
-      }
+      transition={{ duration: 0.35, ease: "easeOut" }}
     >
-      {/* 3D Perspective Wrapper */}
-      <div
-        className="pointer-events-auto relative w-full max-w-[380px]"
-        style={{ perspective: 1000 }}
-      >
-        {/* ── 3D Pill Dock Chassis ── */}
+      <div className="pointer-events-auto relative w-full max-w-[368px]">
         <div
           ref={containerRef}
-          className="relative flex h-[58px] w-full items-center justify-between rounded-full px-2"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(34, 34, 38, 0.94) 0%, rgba(18, 18, 22, 0.98) 100%)",
-            backdropFilter: "blur(24px) saturate(160%)",
-            WebkitBackdropFilter: "blur(24px) saturate(160%)",
-            border: "1px solid rgba(255, 255, 255, 0.14)",
-            boxShadow:
-              "0 22px 48px -8px rgba(0, 0, 0, 0.78), 0 8px 18px -4px rgba(0, 0, 0, 0.5), inset 0 1px 1px 0 rgba(255, 255, 255, 0.3), inset 0 -2px 4px 0 rgba(0, 0, 0, 0.8), 0 0 20px rgba(91, 225, 43, 0.12)",
-            transformStyle: "preserve-3d",
-          }}
+          className="relative flex h-[54px] w-full items-center justify-between rounded-xl border border-[var(--floating-nav-border)] bg-[var(--floating-nav-bg)] px-1.5 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.6)] backdrop-blur-xl"
         >
-          {/* Top 3D Specular Light Rim (Curved Glass Highlight) */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-x-4 top-0 h-[1.5px] rounded-full opacity-70"
-            style={{
-              background:
-                "linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.7) 50%, transparent 100%)",
-            }}
-          />
-
-          {/* ── 3D Sunken Socket (Notch Bed under active orb) ── */}
           {measured && (
             <motion.div
-              aria-hidden
-              className="pointer-events-none absolute top-[7px] rounded-full"
+              aria-hidden="true"
+              className="pointer-events-none absolute top-[6px] left-0 z-10 flex items-center justify-center rounded-lg bg-[var(--floating-nav-accent)] text-[var(--floating-nav-accent-ink)]"
               style={{
-                width: SOCKET_SIZE,
-                height: SOCKET_SIZE,
-                x: socketX,
-                background:
-                  "linear-gradient(180deg, rgba(10, 10, 13, 0.95) 0%, rgba(22, 22, 28, 0.9) 100%)",
-                boxShadow:
-                  "inset 0 3px 6px rgba(0, 0, 0, 0.95), inset 0 1px 2px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.08)",
-                border: "1px solid rgba(255, 255, 255, 0.04)",
+                width: INDICATOR_SIZE,
+                height: INDICATOR_SIZE,
+                x: indicatorX,
               }}
             >
-              {/* Subtle green ambient light pool inside the socket */}
-              <div
-                className="absolute inset-0 rounded-full"
-                style={{
-                  background:
-                    "radial-gradient(circle at 50% 60%, rgba(91, 225, 43, 0.28) 0%, transparent 70%)",
-                }}
-              />
+              <ActiveIcon size={18} strokeWidth={2.2} />
+
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={active}
+                  initial={reduced ? { opacity: 0 } : { opacity: 0, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reduced ? { opacity: 0 } : { opacity: 0, y: -4 }}
+                  transition={{ duration: 0.14 }}
+                  className={`pointer-events-none absolute -top-8 whitespace-nowrap rounded-md border border-white/15 bg-[#121318] px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-zinc-100 shadow-lg ${
+                    active === "home"
+                      ? "left-0"
+                      : active === "certifications" || active === "contact"
+                      ? "right-0"
+                      : "left-1/2 -translate-x-1/2"
+                  }`}
+                >
+                  {t.nav[active]}
+                </motion.span>
+              </AnimatePresence>
             </motion.div>
           )}
 
-          {/* ── Landing Shockwave Ring (plays on each section change) ── */}
-          {measured && (
-            <motion.div
-              key={`shockwave-${active}`}
-              aria-hidden
-              className="pointer-events-none absolute top-[7px] rounded-full"
-              style={{
-                width: SOCKET_SIZE,
-                height: SOCKET_SIZE,
-                x: socketX,
-              }}
-              initial={
-                reduced ? { opacity: 0 } : { opacity: 0.65, scale: 0.55 }
-              }
-              animate={{ opacity: 0, scale: 1.85 }}
-              transition={{ duration: 0.55, ease: "easeOut" }}
-            >
-              <div
-                className="absolute inset-0 rounded-full border-2 border-[#5be12b]"
-                style={{
-                  boxShadow:
-                    "0 0 18px rgba(91, 225, 43, 0.7), inset 0 0 12px rgba(91, 225, 43, 0.55)",
-                }}
-              />
-            </motion.div>
-          )}
-
-          {/* ── 3D Floating Orb Contact Shadow ── */}
-          {measured && (
-            <motion.div
-              aria-hidden
-              className="pointer-events-none absolute top-[44px] h-[5px] w-[26px] rounded-full bg-black/75 blur-[2px]"
-              style={{
-                x: orbX,
-                marginLeft: 11,
-              }}
-              animate={
-                reduced
-                  ? undefined
-                  : {
-                      scale: [1, 0.85, 1],
-                      opacity: [0.75, 0.55, 0.75],
-                    }
-              }
-              transition={{
-                repeat: Infinity,
-                duration: 2.8,
-                ease: "easeInOut",
-              }}
-            />
-          )}
-
-          {/* ── Inactive & Interactive Nav Buttons ── */}
           {MENU.map((item, index) => {
             const isActive = item.id === active;
             return (
-              <motion.button
+              <button
                 key={item.id}
                 ref={itemRefCallbacks[item.id]}
                 type="button"
@@ -492,140 +348,21 @@ export default function FloatingNav() {
                 tabIndex={isActive ? 0 : -1}
                 aria-label={t.nav[item.id]}
                 aria-current={isActive ? "page" : undefined}
-                className="group relative z-10 flex h-full flex-1 items-center justify-center rounded-full outline-none transition-transform active:scale-90"
-                whileTap={reduced || isActive ? undefined : { scale: 0.85 }}
-                transition={SPRING_ICON}
+                className="relative z-20 flex h-12 min-w-[44px] flex-1 items-center justify-center rounded-lg transition-transform active:scale-95"
               >
                 <item.icon
-                  size={20}
-                  strokeWidth={isActive ? 2.4 : 1.8}
-                  className={`transition-all duration-200 ${
+                  size={18}
+                  strokeWidth={1.8}
+                  aria-hidden="true"
+                  className={`transition-opacity duration-150 ${
                     isActive
-                      ? "opacity-0 scale-75"
-                      : "text-slate-400 group-hover:text-white group-active:text-[#5be12b] opacity-80"
+                      ? "opacity-0"
+                      : "text-zinc-400 hover:text-zinc-100"
                   }`}
                 />
-              </motion.button>
+              </button>
             );
           })}
-
-          {/* ── 3D Floating Orb (Hero Active Element) ── */}
-          {measured && (
-            <motion.div
-              aria-hidden
-              className="pointer-events-none absolute left-0 z-20"
-              style={{
-                top: -20,
-                width: ORB_SIZE,
-                height: ORB_SIZE,
-                x: orbX,
-              }}
-            >
-              {/* Landing pop + slight roll on every section change */}
-              <motion.div
-                key={active}
-                initial={
-                  reduced
-                    ? false
-                    : { y: -26, scale: 0.55, rotate: -12 }
-                }
-                animate={{ y: 0, scale: 1, rotate: 0 }}
-                transition={SPRING_LAND}
-                className="absolute inset-0 rounded-full"
-                style={{
-                  background:
-                    "radial-gradient(circle at 34% 28%, #afff75 0%, #5be12b 40%, #1e8e0a 78%, #0d4603 100%)",
-                  boxShadow:
-                    "0 0 26px rgba(91, 225, 43, 0.8), 0 10px 22px -2px rgba(0, 0, 0, 0.65), inset 0 2px 4px rgba(255, 255, 255, 0.8), inset 0 -3px 4px rgba(0, 0, 0, 0.5), 0 0 0 3px rgba(18, 18, 22, 0.95)",
-                  transformStyle: "preserve-3d",
-                }}
-              >
-                {/* Idle levitation layer (keeps floating while settled) */}
-                <motion.div
-                  className="absolute inset-0 flex items-center justify-center rounded-full"
-                  animate={reduced ? undefined : { y: [0, -3.5, 0] }}
-                  transition={{
-                    repeat: Infinity,
-                    duration: 2.8,
-                    ease: "easeInOut",
-                  }}
-                >
-                  {/* Top-left Specular Glass Glint */}
-                  <div
-                    className="pointer-events-none absolute left-[7px] top-[5px] h-[10px] w-[16px] rounded-full"
-                    style={{
-                      background:
-                        "radial-gradient(ellipse at 40% 30%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.3) 50%, transparent 80%)",
-                      transform: "rotate(-25deg)",
-                    }}
-                  />
-
-                  {/* 3D Floating HUD Label Pill (Active Section Name) */}
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={active}
-                      initial={
-                        reduced
-                          ? { opacity: 0 }
-                          : { opacity: 0, y: 4, scale: 0.85 }
-                      }
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={
-                        reduced
-                          ? { opacity: 0 }
-                          : { opacity: 0, y: -4, scale: 0.85 }
-                      }
-                      transition={{ duration: 0.18, ease: "easeOut" }}
-                      className="pointer-events-none absolute -top-8 left-1/2 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/20 px-2.5 py-0.5 shadow-2xl backdrop-blur-md"
-                      style={{
-                        background:
-                          "linear-gradient(180deg, rgba(28, 28, 34, 0.95) 0%, rgba(12, 12, 16, 0.98) 100%)",
-                        boxShadow:
-                          "0 8px 20px -3px rgba(0, 0, 0, 0.7), 0 0 12px rgba(91, 225, 43, 0.35)",
-                      }}
-                    >
-                      {/* Glowing 3D Micro-LED */}
-                      <span
-                        className="h-1.5 w-1.5 rounded-full bg-[#5be12b]"
-                        style={{
-                          boxShadow: "0 0 6px #5be12b, 0 0 10px #5be12b",
-                        }}
-                      />
-                      <span className="text-[10px] font-bold tracking-wider text-white">
-                        {t.nav[active]}
-                      </span>
-                    </motion.div>
-                  </AnimatePresence>
-
-                  {/* 3D Active Icon with Flip / Pop Effect */}
-                  <AnimatePresence mode="wait" initial={false}>
-                    <motion.span
-                      key={active}
-                      initial={
-                        reduced
-                          ? false
-                          : { scale: 0.3, rotateY: 90, opacity: 0 }
-                      }
-                      animate={{ scale: 1, rotateY: 0, opacity: 1 }}
-                      exit={
-                        reduced
-                          ? undefined
-                          : { scale: 0.3, rotateY: -90, opacity: 0 }
-                      }
-                      transition={SPRING_ICON}
-                      className="absolute inset-0 flex items-center justify-center text-[#082a05]"
-                      style={{
-                        filter:
-                          "drop-shadow(0 1px 1px rgba(255, 255, 255, 0.35))",
-                      }}
-                    >
-                      <ActiveIcon size={22} strokeWidth={2.5} />
-                    </motion.span>
-                  </AnimatePresence>
-                </motion.div>
-              </motion.div>
-            </motion.div>
-          )}
         </div>
       </div>
     </motion.nav>

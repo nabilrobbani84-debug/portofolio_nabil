@@ -2,14 +2,15 @@
 
 import { useCallback, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, ChevronDown, Sparkles } from "lucide-react";
-import { ParallaxBlob, useSafeReducedMotion } from "./ScrollAnimation";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { SectionReveal } from "./motion/MotionPrimitives";
+import { useSafeReducedMotion } from "./ScrollAnimation";
 import { useLanguage } from "./LanguageProvider";
 import { projectsList, type Project, type ProjectCategory } from "@/lib/projects";
 import ProjectCard from "./projects/ProjectCard";
 import ProjectDetailModal from "./projects/ProjectDetailModal";
 
-const INITIAL_VISIBLE = 6;
+const INITIAL_GRID_VISIBLE = 6;
 
 const FILTER_CONFIG = [
   { key: "All", labelKey: "all" },
@@ -21,15 +22,8 @@ const FILTER_CONFIG = [
 
 type FilterKey = "All" | ProjectCategory;
 
-const HEADER_PARTICLES = [
-  { left: "12%", top: "24%", size: 5, delay: 0 },
-  { left: "44%", top: "14%", size: 4, delay: 0.9 },
-  { left: "78%", top: "28%", size: 6, delay: 0.4 },
-  { left: "91%", top: "64%", size: 4, delay: 1.3 },
-];
-
 export function FeaturedProjects() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const reduced = useSafeReducedMotion();
 
   const [filter, setFilter] = useState<FilterKey>("All");
@@ -53,9 +47,20 @@ export function FeaturedProjects() {
     [filter]
   );
 
-  const visibleProjects = useMemo(
-    () => (showAll ? filteredProjects : filteredProjects.slice(0, INITIAL_VISIBLE)),
-    [filteredProjects, showAll]
+  // Split flagship editorial spreads (top 3 when All, top 1 when filtered) from curated archive grid
+  const featuredCount = filter === "All" ? 3 : 1;
+  const flagshipProjects = useMemo(
+    () => filteredProjects.slice(0, featuredCount),
+    [filteredProjects, featuredCount]
+  );
+  const archiveProjects = useMemo(
+    () => filteredProjects.slice(featuredCount),
+    [filteredProjects, featuredCount]
+  );
+  const visibleArchive = useMemo(
+    () =>
+      showAll ? archiveProjects : archiveProjects.slice(0, INITIAL_GRID_VISIBLE),
+    [archiveProjects, showAll]
   );
 
   const activeProject: Project | null =
@@ -96,111 +101,43 @@ export function FeaturedProjects() {
   return (
     <section
       id="projects"
-      className="relative overflow-hidden py-16 text-slate-900 dark:text-white sm:py-22 lg:py-28"
+      className="relative border-t border-[var(--border)] bg-[var(--bg-subtle)]/88 py-20 backdrop-blur-[2px] sm:py-28 lg:py-32"
     >
-      {/* Subtle readability scrim keeps content sharp over BackgroundDigitalHuman */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-slate-50/70 via-slate-50/82 to-slate-50/75 dark:from-slate-950/65 dark:via-slate-950/78 dark:to-slate-950/70"
-      />
-
-      {/* Ambient parallax lighting accents */}
-      <ParallaxBlob
-        offset={150}
-        x={40}
-        className="pointer-events-none absolute left-0 top-1/4 h-[300px] w-[300px] rounded-full bg-sky-500/[0.08] blur-[110px] sm:h-[520px] sm:w-[520px]"
-      />
-      <ParallaxBlob
-        offset={-140}
-        x={-35}
-        className="pointer-events-none absolute bottom-1/4 right-0 h-[260px] w-[260px] rounded-full bg-purple-500/[0.08] blur-[110px] sm:h-[420px] sm:w-[420px]"
-      />
-
-      <div className="container relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         {/* Section Header */}
-        <motion.div
-          initial={reduced ? { opacity: 1 } : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mb-8 sm:mb-10"
-        >
-          {/* Decorative animated header particles */}
-          {!reduced && (
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 hidden sm:block"
-            >
-              {HEADER_PARTICLES.map((p, idx) => (
-                <motion.span
-                  key={idx}
-                  className="absolute rounded-full bg-sky-400/50 dark:bg-sky-300/40"
-                  style={{ left: p.left, top: p.top, width: p.size, height: p.size }}
-                  animate={{ y: [0, -8, 0], opacity: [0.25, 0.8, 0.25] }}
-                  transition={{
-                    duration: 4.5 + idx * 0.6,
-                    delay: p.delay,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                />
-              ))}
-            </div>
-          )}
-
-          <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+        <SectionReveal>
+          <div className="flex flex-col gap-6 border-b border-[var(--border)] pb-8 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
-              <span className="eyebrow">{t.projects.eyebrow}</span>
-
-              <h2 className="mt-3 flex flex-wrap items-center gap-2.5 text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl lg:text-5xl">
-                <span>{t.projects.titlePrefix}</span>
-                <span className="text-gradient">{t.projects.titleGradient}</span>
-                <motion.span
-                  aria-hidden="true"
-                  animate={reduced ? undefined : { rotate: [0, 12, -8, 0], scale: [1, 1.1, 1] }}
-                  transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                  className="inline-flex text-amber-500 dark:text-amber-400"
-                >
-                  <Sparkles size={22} />
-                </motion.span>
+              <span className="studio-index">05 / {t.projects.eyebrow}</span>
+              <h2 className="mt-3 text-[clamp(1.9rem,3.8vw,3.25rem)] font-bold leading-tight text-[var(--fg)]">
+                {t.projects.titlePrefix}{" "}
+                <span className="studio-serif font-normal text-[var(--accent)]">
+                  {t.projects.titleGradient}
+                </span>
               </h2>
-
-              <motion.p
-                initial={reduced ? { opacity: 1 } : { opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-                className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300/90 sm:text-base"
-              >
+              <p className="mt-3 text-sm leading-relaxed text-[var(--fg-muted)] sm:text-base">
                 {t.projects.subtitle}
-              </motion.p>
+              </p>
             </div>
 
-            {/* Upgraded View All Projects Action */}
             <a
               href="https://github.com/nabilrobbani84-debug?tab=repositories"
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex min-h-[44px] shrink-0 items-center gap-2 self-start rounded-full border border-slate-200/90 bg-white/90 px-4 py-2 text-xs font-semibold text-slate-800 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-500/50 hover:text-sky-600 dark:border-white/12 dark:bg-white/[0.06] dark:text-slate-100 dark:hover:border-sky-400/50 dark:hover:bg-white/10 dark:hover:text-sky-300 sm:text-sm md:self-end"
+              className="group inline-flex min-h-[42px] shrink-0 items-center gap-2 self-start rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2 text-xs font-semibold text-[var(--fg)] transition-colors hover:border-[var(--fg)] md:self-end"
             >
               <span>{t.projects.viewAllGithub}</span>
               <ArrowUpRight
-                size={16}
+                size={15}
                 aria-hidden="true"
                 className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               />
             </a>
           </div>
-        </motion.div>
+        </SectionReveal>
 
-        {/* Pill Category Filter Navigation (horizontal scroll on narrow mobile screens) */}
-        <motion.div
-          initial={reduced ? { opacity: 1 } : { opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.45, delay: 0.14 }}
-          className="mb-8 -mx-4 px-4 sm:mx-0 sm:px-0"
-        >
+        {/* Category Filter Tabs */}
+        <div className="mt-7 -mx-5 px-5 sm:mx-0 sm:px-0">
           <div
             role="tablist"
             aria-label="Project categories"
@@ -229,25 +166,23 @@ export function FeaturedProjects() {
                     setShowAll(false);
                     setActiveModalIndex(null);
                   }}
-                  className={`relative inline-flex min-h-[40px] shrink-0 cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 sm:px-5 sm:text-sm ${
+                  className={`relative inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-lg border px-4 py-2 text-xs font-medium transition-colors sm:text-sm ${
                     isActive
-                      ? "border-transparent text-white"
-                      : "border-slate-200/90 bg-white/85 text-slate-700 hover:border-sky-400/60 hover:text-slate-950 dark:border-white/12 dark:bg-white/[0.05] dark:text-slate-300 dark:hover:border-sky-400/50 dark:hover:text-white"
+                      ? "border-[var(--fg)] text-[var(--bg)]"
+                      : "border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] hover:border-[var(--border-strong)] hover:text-[var(--fg)]"
                   }`}
                 >
                   {isActive && (
                     <motion.span
-                      layoutId="projects-active-filter-pill"
-                      className="absolute inset-0 rounded-full bg-gradient-to-r from-sky-500 via-blue-500 to-indigo-500 shadow-md shadow-sky-500/25"
+                      layoutId="projects-filter-indicator"
+                      className="absolute inset-0 rounded-[7px] bg-[var(--fg)]"
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
                     />
                   )}
                   <span className="relative z-10">{label}</span>
                   <span
-                    className={`relative z-10 rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
-                      isActive
-                        ? "bg-white/20 text-white"
-                        : "bg-slate-200/80 text-slate-600 dark:bg-white/10 dark:text-slate-300"
+                    className={`relative z-10 font-mono text-[11px] ${
+                      isActive ? "opacity-75" : "text-[var(--fg-faint)]"
                     }`}
                   >
                     {count}
@@ -256,70 +191,79 @@ export function FeaturedProjects() {
               );
             })}
           </div>
-        </motion.div>
+        </div>
 
-        {/* Responsive Project Grid (3 desktop >=1280px / 2 tablet 768-1279px / 1 mobile) */}
-        <motion.div
-          layout={!reduced}
-          className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3"
-        >
+        {/* Flagship Editorial Alternating Spreads */}
+        <div className="mt-8 space-y-6">
           <AnimatePresence mode="popLayout" initial={false}>
-            {visibleProjects.map((project, index) => (
+            {flagshipProjects.map((project, index) => (
               <ProjectCard
                 key={project.id}
                 project={project}
                 index={index}
+                variant="featured"
+                reversed={index % 2 === 1}
                 onOpen={handleOpenProject}
                 registerTrigger={registerTrigger}
               />
             ))}
           </AnimatePresence>
-        </motion.div>
+        </div>
 
-        {filteredProjects.length === 0 && (
-          <p className="py-12 text-center text-sm text-slate-500 dark:text-slate-400">
-            {t.projects.emptyCategory}
-          </p>
-        )}
-
-        {/* Expand / Collapse All Projects in Category */}
-        {filteredProjects.length > INITIAL_VISIBLE && (
-          <div className="mt-10 flex justify-center">
-            <motion.button
-              type="button"
-              whileHover={reduced ? undefined : { y: -2 }}
-              whileTap={reduced ? undefined : { scale: 0.98 }}
-              onClick={() => setShowAll((prev) => !prev)}
-              className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-slate-200/90 bg-white/95 px-6 py-2.5 text-sm font-semibold text-slate-800 shadow-sm transition-colors hover:border-sky-500/50 hover:text-sky-600 dark:border-white/12 dark:bg-white/[0.06] dark:text-slate-100 dark:hover:border-sky-400/50 dark:hover:bg-white/10 dark:hover:text-sky-300"
-            >
-              <span>
-                {showAll
-                  ? t.projects.showLess
-                  : `${t.projects.showAll} (${filteredProjects.length})`}
+        {/* Curated Multi-Column Project Archive */}
+        {archiveProjects.length > 0 && (
+          <div className="mt-14">
+            <div className="mb-6 flex items-center justify-between border-b border-[var(--border)] pb-3">
+              <span className="studio-index">
+                {lang === "id" ? "Arsip Proyek Lainnya" : "Selected Archive"}
               </span>
-              <ChevronDown
-                size={16}
-                aria-hidden="true"
-                className={`transition-transform duration-200 ${
-                  showAll ? "rotate-180" : ""
-                }`}
-              />
-            </motion.button>
+              <span className="font-mono text-xs text-[var(--fg-muted)]">
+                {visibleArchive.length} / {archiveProjects.length}
+              </span>
+            </div>
+
+            <motion.div
+              layout={!reduced}
+              className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3"
+            >
+              <AnimatePresence mode="popLayout" initial={false}>
+                {visibleArchive.map((project, index) => (
+                  <ProjectCard
+                    key={project.id}
+                    project={project}
+                    index={index}
+                    variant="grid"
+                    onOpen={handleOpenProject}
+                    registerTrigger={registerTrigger}
+                  />
+                ))}
+              </AnimatePresence>
+            </motion.div>
+
+            {archiveProjects.length > INITIAL_GRID_VISIBLE && (
+              <div className="mt-10 flex justify-center">
+                <button
+                  type="button"
+                  onClick={() => setShowAll((prev) => !prev)}
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-6 py-2.5 text-sm font-medium text-[var(--fg)] transition-colors hover:border-[var(--fg)]"
+                >
+                  <span>
+                    {showAll
+                      ? t.projects.showLess
+                      : `${t.projects.showAll} (${filteredProjects.length})`}
+                  </span>
+                  <ChevronDown
+                    size={15}
+                    aria-hidden="true"
+                    className={`transition-transform duration-200 ${
+                      showAll ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+              </div>
+            )}
           </div>
         )}
-
-        {/* Footer GitHub Note */}
-        <p className="mt-8 text-center text-sm text-slate-500 dark:text-slate-400">
-          {t.projects.footerNote}{" "}
-          <a
-            href="https://github.com/nabilrobbani84-debug?tab=repositories"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-medium text-sky-600 underline underline-offset-4 transition-colors hover:text-indigo-600 dark:text-sky-400 dark:hover:text-sky-300"
-          >
-            {t.projects.footerLink}
-          </a>
-        </p>
       </div>
 
       {/* Interactive Project Detail Modal */}

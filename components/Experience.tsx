@@ -1,121 +1,104 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Briefcase, Calendar, MapPin } from "lucide-react";
-import { ScrollReveal, ParallaxBlob } from "./ScrollAnimation";
+import { SectionReveal } from "./motion/MotionPrimitives";
 import { useLanguage } from "./LanguageProvider";
 
-const itemStyles = [
-  {
-    color: "text-sky-400",
-    bg: "bg-sky-500/10",
-    border: "border-sky-500/20",
-  },
-  {
-    color: "text-emerald-400",
-    bg: "bg-emerald-500/10",
-    border: "border-emerald-500/20",
-  },
-];
-
-interface ExperienceItemProps {
-  role: string;
-  company: string;
-  type: string;
-  period: string;
-  location: string;
-  description: string;
-  skills: string[];
-  color: string;
-  bg: string;
-  border: string;
-}
-
-const ExperienceCard = ({ item, index }: { item: ExperienceItemProps; index: number }) => {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.1 }}
-      className={`relative pl-6 sm:pl-8 pb-8 sm:pb-12 border-l border-slate-200 dark:border-white/10 last:border-0 last:pb-0`}
-    >
-      <div className={`absolute left-[-15px] sm:left-[-17px] top-0 p-1.5 sm:p-2 rounded-full border border-slate-200 dark:border-slate-900 bg-white dark:bg-slate-800 ${item.color} shadow-sm`}>
-        <Briefcase size={15} />
-      </div>
-
-      <div className={`p-4 sm:p-6 rounded-xl border bg-white/80 dark:bg-slate-900/50 hover:bg-white dark:hover:bg-slate-800/50 transition-colors shadow-sm dark:shadow-none ${item.border}`}>
-        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5 sm:gap-4 mb-3 sm:mb-4">
-          <div>
-            <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-1 group-hover:text-sky-500 dark:group-hover:text-sky-400 transition-colors">
-              {item.role}
-            </h3>
-            <p className="text-sm sm:text-base text-slate-700 dark:text-gray-300 font-medium">
-              {item.company} <span className="text-xs sm:text-sm font-normal text-slate-500 dark:text-gray-500">• {item.type}</span>
-            </p>
-          </div>
-
-          <div className="flex flex-row sm:flex-col flex-wrap gap-x-4 gap-y-1 text-xs sm:text-sm text-slate-500 dark:text-gray-400 shrink-0">
-            <div className="flex items-center gap-1.5 sm:gap-2">
-              <Calendar size={13} />
-              <span>{item.period}</span>
-            </div>
-            <div className="flex items-center gap-1.5 sm:gap-2">
-              <MapPin size={13} />
-              <span>{item.location}</span>
-            </div>
-          </div>
-        </div>
-
-        <p className="text-slate-600 dark:text-gray-400 text-xs sm:text-sm leading-relaxed mb-3 sm:mb-4">
-          {item.description}
-        </p>
-
-        <div className="flex flex-wrap gap-1.5 sm:gap-2">
-          {item.skills.map((skill: string) => (
-            <span key={skill} className={`px-2 py-0.5 sm:py-1 text-[11px] sm:text-xs rounded-md ${item.bg} ${item.color} font-medium`}>
-              {skill}
-            </span>
-          ))}
-        </div>
-      </div>
-    </motion.div>
-  );
-};
-
 export default function Experience() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
 
-  const experiences = t.experience.items.map((item, idx) => ({
-    ...item,
-    ...(itemStyles[idx] || itemStyles[0]),
-  }));
+  const educationItem = {
+    role:
+      lang === "id"
+        ? "S1 Teknik Informatika"
+        : "B.Sc. in Informatics Engineering",
+    company: "Sekolah Tinggi Teknologi Terpadu Nurul Fikri",
+    type: lang === "id" ? "IPK 3.63" : "GPA 3.63",
+    period: lang === "id" ? "Lulus 2026" : "Class of 2026",
+    location: "Depok, Indonesia",
+    description:
+      lang === "id"
+        ? "Menyelesaikan pendidikan sarjana Teknik Informatika dengan fokus pada rekayasa perangkat lunak, arsitektur web full-stack, perancangan basis data relasional, dan metodologi Scrum/SDLC."
+        : "Completed undergraduate studies in Informatics Engineering focusing on software engineering, full-stack web architecture, relational databases, and Scrum/SDLC workflows.",
+    skills: ["Software Engineering", "Fullstack Web", "Databases", "SDLC & Scrum"],
+  };
+
+  const timelineItems = [...t.experience.items, educationItem];
 
   return (
-    <section id="experience" className="py-16 sm:py-20 lg:py-24 relative overflow-hidden">
-      <ParallaxBlob
-        offset={130}
-        x={-40}
-        className="absolute top-10 right-0 w-60 h-60 sm:w-80 sm:h-80 rounded-full bg-indigo-500/10 blur-[100px] sm:blur-[120px] pointer-events-none"
-      />
-      <div className="container mx-auto px-4 sm:px-6 max-w-5xl relative z-10">
-        <ScrollReveal width="100%">
-          <div className="text-center mb-10 sm:mb-14">
-            <span className="eyebrow">{t.experience.eyebrow}</span>
-            <h2 className="mt-3 sm:mt-4 text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-white">
-              {t.experience.titlePrefix} <span className="text-gradient">{t.experience.titleGradient}</span>
-            </h2>
+    <section
+      id="experience"
+      className="relative border-t border-[var(--border)] bg-[var(--bg)]/84 py-20 backdrop-blur-[2px] sm:py-28 lg:py-32"
+    >
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Left Sticky Editorial Heading */}
+          <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
+            <SectionReveal>
+              <span className="studio-index">04 / {t.experience.eyebrow}</span>
+              <h2 className="mt-3 text-[clamp(1.85rem,3.4vw,2.9rem)] font-bold leading-tight text-[var(--fg)]">
+                {t.experience.titlePrefix}{" "}
+                <span className="studio-serif font-normal text-[var(--accent)]">
+                  {t.experience.titleGradient}
+                </span>
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-[var(--fg-muted)]">
+                {lang === "id"
+                  ? "Rekam jejak pengalaman magang full-stack, kepemimpinan tim media kampus, dan pendidikan formal Teknik Informatika."
+                  : "Verified record of full-stack internship work, campus media leadership, and formal Informatics Engineering education."}
+              </p>
+            </SectionReveal>
           </div>
-        </ScrollReveal>
 
-        <div className="max-w-3xl mx-auto">
-          <ScrollReveal width="100%">
-            {experiences.map((exp, index) => (
-              <ExperienceCard key={index} item={exp} index={index} />
+          {/* Right Hairline-Ruled Chronological Ledger */}
+          <ol className="divide-y divide-[var(--border)] border-y border-[var(--border)] lg:col-span-8">
+            {timelineItems.map((item, idx) => (
+              <li key={`${item.company}-${idx}`} className="py-8 first:pt-2 sm:py-10">
+                <SectionReveal delay={idx * 0.06}>
+                  <article className="grid grid-cols-1 gap-4 sm:grid-cols-12 sm:gap-6">
+                    {/* Period & Location Column */}
+                    <div className="sm:col-span-4">
+                      <p className="font-mono text-xs font-medium text-[var(--accent)]">
+                        {item.period}
+                      </p>
+                      <p className="mt-1 text-xs text-[var(--fg-muted)]">
+                        {item.location}
+                      </p>
+                      <span className="mt-2 inline-block rounded border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[var(--fg-muted)]">
+                        {item.type}
+                      </span>
+                    </div>
+
+                    {/* Role & Summary Column */}
+                    <div className="sm:col-span-8">
+                      <h3 className="text-xl font-bold text-[var(--fg)] sm:text-2xl">
+                        {item.role}
+                      </h3>
+                      <p className="mt-1 text-sm font-medium text-[var(--fg-muted)]">
+                        {item.company}
+                      </p>
+
+                      <p className="mt-4 text-sm leading-7 text-[var(--fg-muted)]">
+                        {item.description}
+                      </p>
+
+                      <div className="mt-5 flex flex-wrap gap-1.5">
+                        {item.skills.map((skill) => (
+                          <span
+                            key={skill}
+                            className="rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 font-mono text-[11px] text-[var(--fg-muted)]"
+                          >
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </article>
+                </SectionReveal>
+              </li>
             ))}
-          </ScrollReveal>
+          </ol>
         </div>
       </div>
     </section>
   );
 }
-

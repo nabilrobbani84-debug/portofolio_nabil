@@ -1,193 +1,239 @@
 "use client";
 
-import React, { useEffect, useState, useSyncExternalStore } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { useLanguage } from "./LanguageProvider";
+import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { useIntro } from "./IntroProvider";
+import { useSafeReducedMotion } from "./ScrollAnimation";
+import { EASE_CURTAIN, EASE_STUDIO } from "./motion/MotionPrimitives";
 
 const emptySubscribe = () => () => {};
 
-const DEFAULT_STAGES = [
-  { threshold: 0,  text: "INITIALIZING NEURAL INTERFACE..." },
-  { threshold: 25, text: "LOADING DIGITAL HUMAN ASSETS..." },
-  { threshold: 55, text: "CONFIGURING 3D ENVIRONMENT..." },
-  { threshold: 80, text: "SYNCHRONIZING INTERACTIVE MODULES..." },
-  { threshold: 96, text: "SYSTEM READY. ENTERING PORTFOLIO..." },
-];
-
+/**
+ * Editorial creative-studio opening sequence driven by real readiness signals:
+ * document fonts, hero portrait frame_00.webp, and document readyState.
+ * Transitions out via a smooth curtain clip-path wipe and signals Hero entrance.
+ */
 export default function Preloader() {
-  const { t } = useLanguage();
-  const [progress, setProgress] = useState(0);
-  const [isLoading, setIsLoading] = useState(true);
+  const { completeIntro } = useIntro();
+  const reduced = useSafeReducedMotion();
   const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
 
+  const [progress, setProgress] = useState(0);
+  const [visible, setVisible] = useState(true);
+  const finishedRef = useRef(false);
+
   useEffect(() => {
-    // Prevent body scroll during initial loading
+    if (reduced) {
+      finishedRef.current = true;
+      const id = window.requestAnimationFrame(() => {
+        setProgress(100);
+        setVisible(false);
+        completeIntro();
+      });
+      return () => window.cancelAnimationFrame(id);
+    }
+
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    // Preload frame_00.webp in background for immediate render
-    const img = new Image();
-    img.src = "/digitalhuman/frames/frame_00.webp";
+    const startedAt = performance.now();
+    const MIN_DISPLAY_MS = 560; // avoids abrupt flash on cached loads without forcing long waits
+    const MAX_SAFETY_MS = 2200; // hard guarantee loader never gets stuck on slow connections
 
-    let currentProgress = 0;
-    let animFrameId: number;
-    let lastTime = performance.now();
+    let targetProgress = 18;
+    let displayProgress = 0;
+    let fontsDone = false;
+    let heroAssetDone = false;
+    let docReady = document.readyState === "complete";
+    let rafId = 0;
+    let dismissTimer = 0;
 
-    const updateCounter = (time: number) => {
-      const delta = (time - lastTime) / 1000;
-      lastTime = time;
-
-      // Dynamic acceleration curve: fast start, smooth middle, decisive finish
-      let speed = 48; // base increment per second
-      if (currentProgress < 30) speed = 65;
-      else if (currentProgress < 75) speed = 52;
-      else if (currentProgress < 95) speed = 40;
-      else speed = 80;
-
-      currentProgress = Math.min(100, currentProgress + speed * delta);
-      setProgress(Math.floor(currentProgress));
-
-      if (currentProgress < 100) {
-        animFrameId = requestAnimationFrame(updateCounter);
-      } else {
-        // Complete hold for 220ms so user sees 100% confirmation
-        setTimeout(() => {
-          setIsLoading(false);
-          document.body.style.overflow = originalOverflow;
-        }, 220);
-      }
+    const recalcTarget = () => {
+      let score = 18;
+      if (docReady) score += 26;
+      if (fontsDone) score += 26;
+      if (heroAssetDone) score += 30;
+      targetProgress = Math.min(100, score);
     };
 
-    animFrameId = requestAnimationFrame(updateCounter);
-
-    // Safety fallback: Never leave user stuck on slow networks (max 3.5s)
-    const fallbackTimer = setTimeout(() => {
+    const finish = () => {
+      if (finishedRef.current) return;
+      finishedRef.current = true;
       setProgress(100);
-      setIsLoading(false);
-      document.body.style.overflow = originalOverflow;
-    }, 3500);
+      // Allow the 100% line & counter to settle briefly before lifting the curtain
+      dismissTimer = window.setTimeout(() => {
+        setVisible(false);
+        document.body.style.overflow = originalOverflow;
+        completeIntro();
+      }, 180);
+    };
+
+    // Signal 1: document load
+    const onLoad = () => {
+      docReady = true;
+      recalcTarget();
+    };
+    if (!docReady) {
+      window.addEventListener("load", onLoad, { once: true });
+    }
+
+    // Signal 2: web fonts ready
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready
+        .then(() => {
+          fontsDone = true;
+          recalcTarget();
+        })
+        .catch(() => {
+          fontsDone = true;
+          recalcTarget();
+        });
+    } else {
+      fontsDone = true;
+    }
+
+    // Signal 3: critical first-fold digital human frame ready (handles error gracefully)
+    const img = new Image();
+    img.decoding = "async";
+    const onAssetSettled = () => {
+      heroAssetDone = true;
+      recalcTarget();
+    };
+    img.onload = onAssetSettled;
+    img.onerror = onAssetSettled;
+    img.src = "/digitalhuman/frames/frame_00.webp";
+    if (img.complete) onAssetSettled();
+
+    recalcTarget();
+
+    // Smoothly interpolate displayed progress toward real readiness target
+    const tick = (now: number) => {
+      if (finishedRef.current) return;
+      const elapsed = now - startedAt;
+
+      // Smooth damped interpolation
+      displayProgress += (targetProgress - displayProgress) * 0.16;
+      if (targetProgress === 100 && displayProgress > 98.5) {
+        displayProgress = 100;
+      }
+
+      setProgress(Math.min(100, Math.round(displayProgress)));
+
+      if (displayProgress >= 100 && elapsed >= MIN_DISPLAY_MS) {
+        finish();
+        return;
+      }
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+
+    const safetyTimer = window.setTimeout(() => {
+      targetProgress = 100;
+      finish();
+    }, MAX_SAFETY_MS);
 
     return () => {
-      cancelAnimationFrame(animFrameId);
-      clearTimeout(fallbackTimer);
+      window.cancelAnimationFrame(rafId);
+      window.clearTimeout(dismissTimer);
+      window.clearTimeout(safetyTimer);
+      window.removeEventListener("load", onLoad);
+      img.onload = null;
+      img.onerror = null;
       document.body.style.overflow = originalOverflow;
     };
-  }, []);
+  }, [completeIntro, reduced]);
 
   if (!mounted) return null;
 
-  // Determine current active status message
-  const stages = t?.preloader?.stages || DEFAULT_STAGES;
-  const activeStatus =
-    stages.slice()
-      .reverse()
-      .find((s) => progress >= s.threshold)?.text || "LOADING...";
-
   return (
     <AnimatePresence>
-      {isLoading && (
+      {visible && (
         <motion.div
-          key="portfolio-preloader"
-          initial={{ opacity: 1 }}
+          key="editorial-studio-loader"
+          role="status"
+          aria-live="polite"
+          aria-label="Loading portfolio"
+          initial={{ clipPath: "inset(0% 0% 0% 0%)" }}
           exit={{
-            opacity: 0,
-            scale: 1.04,
-            filter: "blur(14px)",
-            transition: { duration: 0.8, ease: [0.76, 0, 0.24, 1] },
+            clipPath: "inset(0% 0% 100% 0%)",
+            transition: { duration: 0.68, ease: EASE_CURTAIN },
           }}
-          className="fixed inset-0 z-[99999] flex flex-col items-center justify-center bg-[#060a16] select-none overflow-hidden"
+          className="fixed inset-0 z-[100] flex flex-col justify-between overflow-hidden bg-[var(--bg)] px-6 py-8 text-[var(--fg)] select-none sm:px-10 sm:py-10 lg:px-14"
         >
-          {/* ── Ambient Radial Glows in Background ── */}
-          <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[34rem] h-[34rem] rounded-full bg-sky-500/15 blur-[130px] animate-pulse" />
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[26rem] h-[26rem] rounded-full bg-purple-500/15 blur-[110px]" />
-            {/* Cyber Grid Texture */}
-            <div
-              className="absolute inset-0 opacity-[0.16]"
-              style={{
-                backgroundImage:
-                  "linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px)",
-                backgroundSize: "48px 48px",
-                maskImage:
-                  "radial-gradient(circle at 50% 50%, black 40%, transparent 80%)",
-                WebkitMaskImage:
-                  "radial-gradient(circle at 50% 50%, black 40%, transparent 80%)",
-              }}
-            />
+          {/* Subtle architectural 3-column guide lines */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 mx-auto max-w-7xl px-6 sm:px-10">
+            <div className="grid h-full grid-cols-2 border-x border-[var(--border)] lg:grid-cols-3">
+              <div className="border-r border-[var(--border)]" />
+              <div className="hidden border-r border-[var(--border)] lg:block" />
+            </div>
           </div>
 
-          {/* ── Cyber HUD Corner Accents ── */}
-          <div className="absolute top-6 left-6 sm:top-8 sm:left-10 flex items-center gap-2 pointer-events-none text-[11px] font-mono tracking-widest text-slate-400">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-sky-400" />
-            </span>
-            <span>SYSTEM // BOOT</span>
-          </div>
+          {/* Stage 01: Quiet top metadata bar */}
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: EASE_STUDIO }}
+            className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--fg-muted)]"
+          >
+            <span>NR / Portfolio</span>
+            <span className="hidden sm:inline">Full-Stack &amp; Creative Engineering</span>
+            <span>2026</span>
+          </motion.div>
 
-          <div className="absolute top-6 right-6 sm:top-8 sm:right-10 pointer-events-none text-[11px] font-mono tracking-widest text-slate-500 hidden sm:block">
-            NABIL ROBBANI // PORTFOLIO
-          </div>
-
-          <div className="absolute bottom-6 left-6 sm:bottom-8 sm:left-10 pointer-events-none text-[10px] font-mono tracking-wider text-slate-600 hidden sm:block">
-            STT TERPADU NURUL FIKRI • INFORMATICS
-          </div>
-
-          <div className="absolute bottom-6 right-6 sm:bottom-8 sm:right-10 pointer-events-none text-[10px] font-mono tracking-wider text-slate-600">
-            LAT: -6.36 // LON: 106.83
-          </div>
-
-          {/* ── Center Content: Portal Rings, Monogram, Counter & Progress Bar ── */}
-          <div className="relative z-10 flex flex-col items-center justify-center px-6">
-            {/* Central Animated Hologram Portal */}
-            <div className="relative w-32 h-32 sm:w-36 sm:h-36 flex items-center justify-center mb-8">
-              {/* Outer Cyan Ring */}
-              <div
-                className="absolute inset-0 rounded-full border border-sky-400/30 border-dashed animate-spin"
-                style={{ animationDuration: "12s" }}
-              />
-              {/* Inner Purple Ring */}
-              <div
-                className="absolute inset-2.5 rounded-full border border-purple-500/30 animate-spin"
-                style={{ animationDuration: "8s", animationDirection: "reverse" }}
-              />
-              {/* Core Pulsing Halo */}
-              <div className="absolute inset-6 rounded-full bg-gradient-to-br from-sky-500/20 to-purple-500/20 blur-md animate-pulse" />
-
-              {/* NR Monogram */}
-              <div className="relative flex items-center justify-center w-16 h-16 rounded-2xl bg-slate-900/80 border border-white/15 backdrop-blur-md shadow-2xl shadow-sky-500/20">
-                <span className="text-xl sm:text-2xl font-extrabold tracking-wider bg-gradient-to-br from-sky-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent">
-                  NR
-                </span>
-              </div>
+          {/* Stage 02: Centerpiece editorial typographic reveal */}
+          <div className="relative z-10 mx-auto w-full max-w-7xl">
+            <div className="overflow-hidden">
+              <motion.p
+                initial={{ y: "100%", opacity: 0 }}
+                animate={{ y: "0%", opacity: 1 }}
+                transition={{ duration: 0.55, delay: 0.05, ease: EASE_STUDIO }}
+                className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--accent)] sm:text-xs"
+              >
+                Digital Studio &amp; Software Architecture
+              </motion.p>
             </div>
 
-            {/* Percentage Display */}
-            <div className="flex items-baseline gap-1 mb-4">
-              <span className="font-mono text-5xl sm:text-6xl font-bold tracking-tight text-white drop-shadow-[0_0_20px_rgba(56,189,248,0.35)]">
+            <div className="mt-3 overflow-hidden">
+              <motion.div
+                initial={{ y: "105%" }}
+                animate={{ y: "0%" }}
+                transition={{ duration: 0.68, delay: 0.12, ease: EASE_STUDIO }}
+                className="flex flex-wrap items-baseline gap-x-4 text-[clamp(2.4rem,8vw,6.2rem)] font-bold leading-[0.95] tracking-[-0.04em] text-[var(--fg)]"
+              >
+                <span>Nabil</span>
+                <span className="studio-serif font-normal text-[var(--fg-muted)]">Robbani</span>
+              </motion.div>
+            </div>
+
+            {/* Horizontal precision progress rule */}
+            <div className="mt-8 h-px w-full bg-[var(--border)]">
+              <motion.div
+                className="h-full bg-[var(--fg)] origin-left"
+                style={{ scaleX: progress / 100 }}
+                transition={{ duration: 0.12, ease: "linear" }}
+              />
+            </div>
+          </div>
+
+          {/* Stage 03: Bottom status & tabular progress counter */}
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.1, ease: EASE_STUDIO }}
+            className="relative z-10 mx-auto flex w-full max-w-7xl items-end justify-between"
+          >
+            <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--fg-muted)]">
+              <span>{progress < 100 ? "Preparing workspace" : "Ready"}</span>
+            </div>
+
+            <div className="flex items-baseline gap-1 font-mono tabular-nums">
+              <span className="text-3xl font-medium tracking-tight text-[var(--fg)] sm:text-5xl">
                 {String(progress).padStart(2, "0")}
               </span>
-              <span className="font-mono text-lg font-semibold text-sky-400">
-                %
-              </span>
+              <span className="text-xs text-[var(--fg-muted)] sm:text-sm">%</span>
             </div>
-
-            {/* Modern Glowing Progress Bar */}
-            <div className="relative w-64 sm:w-72 h-1.5 rounded-full bg-slate-800/80 border border-white/10 overflow-hidden mb-4 shadow-inner">
-              <motion.div
-                className="h-full rounded-full bg-gradient-to-r from-sky-400 via-indigo-500 to-purple-500 shadow-[0_0_12px_rgba(56,189,248,0.7)]"
-                style={{ width: `${progress}%` }}
-                transition={{ ease: "easeOut", duration: 0.1 }}
-              />
-            </div>
-
-            {/* Status Log Ticker */}
-            <div className="h-5 flex items-center justify-center">
-              <p className="font-mono text-[11px] sm:text-xs tracking-wider text-slate-400 text-center animate-pulse">
-                {activeStatus}
-              </p>
-            </div>
-          </div>
+          </motion.div>
         </motion.div>
       )}
     </AnimatePresence>

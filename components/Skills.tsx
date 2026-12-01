@@ -1,144 +1,305 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Layout, Server, Database, Wrench } from "lucide-react";
-import { ScrollReveal } from "./ScrollAnimation";
+import { useMemo, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { SectionReveal } from "./motion/MotionPrimitives";
 import { useLanguage } from "./LanguageProvider";
+import { projectsList } from "@/lib/projects";
 
-const categories = [
+type SkillDomainKey = "all" | "frontend" | "backend" | "database" | "tools";
+
+interface SkillGroup {
+  key: Exclude<SkillDomainKey, "all">;
+  index: string;
+  title: { id: string; en: string };
+  note: { id: string; en: string };
+  items: string[];
+}
+
+const SKILL_GROUPS: SkillGroup[] = [
   {
-    title: "Frontend",
-    icon: Layout,
-    color: "text-sky-400",
-    bg: "bg-sky-500/10",
-    border: "hover:border-sky-500/40",
-    skills: ["React", "Next.js", "Vue.js", "TypeScript", "Tailwind CSS", "JavaScript", "HTML", "CSS", "Sass", "Bootstrap", "Redux", "Framer Motion", "Responsive Design"],
+    key: "frontend",
+    index: "A1",
+    title: { id: "Frontend & Interactive UI", en: "Frontend & Interactive UI" },
+    note: {
+      id: "Antarmuka responsif, sistem desain, dan grafis 3D WebGL di browser.",
+      en: "Responsive interfaces, design systems, and interactive WebGL graphics.",
+    },
+    items: [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "JavaScript",
+      "Tailwind CSS",
+      "Three.js / R3F",
+      "Framer Motion",
+      "GSAP",
+      "Zustand",
+      "Vue.js",
+      "Angular",
+      "HTML & CSS",
+      "Sass",
+      "Bootstrap",
+    ],
   },
   {
-    title: "Backend",
-    icon: Server,
-    color: "text-indigo-400",
-    bg: "bg-indigo-500/10",
-    border: "hover:border-indigo-500/40",
-    skills: ["Laravel", "Node.js", "Django", "Go", "Python", "Express.js", "PHP", "REST API", "GraphQL", "JWT Auth", "WebSocket"],
+    key: "backend",
+    index: "B2",
+    title: { id: "Backend & APIs", en: "Backend & APIs" },
+    note: {
+      id: "REST API terstruktur, autentikasi RBAC, real-time sockets, dan microservices.",
+      en: "Structured REST APIs, RBAC authentication, real-time sockets, and microservices.",
+    },
+    items: [
+      "Laravel",
+      "Node.js",
+      "Express",
+      "Go",
+      "Django",
+      "Python",
+      "PHP",
+      "Java Spring Boot",
+      "REST API",
+      "gRPC",
+      "Socket.IO",
+      "JWT Auth",
+    ],
   },
   {
-    title: "Database",
-    icon: Database,
-    color: "text-emerald-400",
-    bg: "bg-emerald-500/10",
-    border: "hover:border-emerald-500/40",
-    skills: ["MySQL", "PostgreSQL", "Firebase", "Firestore", "MongoDB", "Redis", "SQLite", "Supabase", "Prisma"],
+    key: "database",
+    index: "C3",
+    title: { id: "Data & Persistence", en: "Data & Persistence" },
+    note: {
+      id: "Pemodelan relasional, transaksi row-locked, ORM, serta penyimpanan real-time.",
+      en: "Relational modeling, row-locked transactions, ORM schemas, and live document sync.",
+    },
+    items: [
+      "PostgreSQL",
+      "MySQL",
+      "Prisma ORM",
+      "Firebase",
+      "Firestore",
+      "MongoDB",
+      "Redis",
+      "Supabase",
+      "SQLite",
+    ],
   },
   {
-    title: "Tools & Design",
-    icon: Wrench,
-    color: "text-purple-400",
-    bg: "bg-purple-500/10",
-    border: "hover:border-purple-500/40",
-    skills: ["Git", "Docker", "Figma", "Vite", "Scrum", "SDLC", "Trello", "GitHub", "GitHub Actions", "CI/CD", "Vercel", "Postman", "Linux", "Nginx", "Jira"],
+    key: "tools",
+    index: "D4",
+    title: { id: "Infrastructure & Workflow", en: "Infrastructure & Workflow" },
+    note: {
+      id: "Kontainerisasi, pengujian otomatis, kolaborasi desain, dan alur SDLC.",
+      en: "Containerization, automated verification, design handoff, and SDLC delivery.",
+    },
+    items: [
+      "Git & GitHub",
+      "Docker",
+      "Nginx",
+      "Figma",
+      "Vite",
+      "Vitest",
+      "Postman",
+      "Zod",
+      "Vercel",
+      "Scrum",
+      "SDLC",
+      "Trello",
+      "Linux",
+    ],
   },
 ];
 
-// Marquee row of core skills for extra flair
-const marquee = ["React", "Next.js", "TypeScript", "Laravel", "Node.js", "Tailwind CSS", "PostgreSQL", "Docker", "Figma", "Vue.js", "Go", "MySQL"];
+function findProjectsForSkill(skill: string) {
+  const token = skill.toLowerCase().split(" ")[0].replace(".js", "");
+  return projectsList.filter((project) => {
+    const combined = [
+      ...project.technologies,
+      ...(project.techStack.frontend ?? []),
+      ...(project.techStack.backend ?? []),
+      ...(project.techStack.database ?? []),
+      ...(project.techStack.infrastructure ?? []),
+      ...(project.techStack.tools ?? []),
+    ]
+      .join(" ")
+      .toLowerCase();
+    return combined.includes(token);
+  });
+}
 
 export default function Skills() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+  const [domain, setDomain] = useState<SkillDomainKey>("all");
+  const [selectedSkill, setSelectedSkill] = useState<string>("React");
+
+  const visibleGroups = useMemo(
+    () =>
+      domain === "all"
+        ? SKILL_GROUPS
+        : SKILL_GROUPS.filter((g) => g.key === domain),
+    [domain]
+  );
+
+  const matchingProjects = useMemo(
+    () => findProjectsForSkill(selectedSkill),
+    [selectedSkill]
+  );
+
+  const tabs: Array<{ key: SkillDomainKey; label: string }> = [
+    { key: "all", label: lang === "id" ? "Semua" : "All" },
+    { key: "frontend", label: "Frontend" },
+    { key: "backend", label: "Backend" },
+    { key: "database", label: "Database" },
+    { key: "tools", label: lang === "id" ? "Tools & Workflow" : "Tools & Workflow" },
+  ];
 
   return (
-    <section id="skills" className="py-16 sm:py-20 lg:py-24 relative overflow-hidden">
-      {/* Floating background blobs */}
-      <motion.div
-        aria-hidden
-        className="absolute top-10 -left-24 w-60 h-60 sm:w-80 sm:h-80 rounded-full bg-sky-500/[0.07] blur-[90px] sm:blur-[100px] pointer-events-none"
-        animate={{ x: [0, 60, 0], y: [0, 40, 0] }}
-        transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <motion.div
-        aria-hidden
-        className="absolute bottom-20 -right-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-purple-500/[0.07] blur-[100px] sm:blur-[110px] pointer-events-none"
-        animate={{ x: [0, -60, 0], y: [0, -40, 0] }}
-        transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <div className="container mx-auto px-4 sm:px-6 max-w-5xl relative z-10">
-        <ScrollReveal width="100%">
-          <div className="text-center mb-10 sm:mb-14">
-            <span className="eyebrow">{t.skills.eyebrow}</span>
-            <h2 className="mt-3 sm:mt-4 text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-white">
-              {t.skills.titlePrefix} <span className="text-gradient">{t.skills.titleGradient}</span>
-            </h2>
-            <p className="mt-3 sm:mt-4 text-slate-600 dark:text-gray-400 max-w-xl mx-auto text-xs sm:text-sm md:text-base">
-              {t.skills.subtitle}
-            </p>
-          </div>
-        </ScrollReveal>
+    <section
+      id="skills"
+      className="relative border-t border-[var(--border)] bg-[var(--bg-subtle)]/85 py-20 backdrop-blur-[2px] sm:py-28 lg:py-32"
+    >
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+        <SectionReveal>
+          <div className="flex flex-col gap-6 border-b border-[var(--border)] pb-8 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-2xl">
+              <span className="studio-index">03 / {t.skills.eyebrow}</span>
+              <h2 className="mt-3 text-[clamp(1.85rem,3.6vw,3.1rem)] font-bold leading-tight text-[var(--fg)]">
+                {t.skills.titlePrefix}{" "}
+                <span className="studio-serif font-normal text-[var(--accent)]">
+                  {t.skills.titleGradient}
+                </span>
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--fg-muted)] sm:text-base">
+                {t.skills.subtitle}
+              </p>
+            </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-          {categories.map((cat, i) => (
-            <motion.div
-              key={cat.title}
-              initial={{ opacity: 0, y: 30, scale: 0.97 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              whileHover={{ y: -4 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.5, delay: i * 0.1, ease: "easeOut" }}
-              className={`glass-card p-4 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-white/8 ${cat.border} hover:shadow-xl hover:shadow-slate-900/5 dark:hover:shadow-2xl dark:hover:shadow-black/40 transition-colors`}
+            {/* Domain Filter Bar */}
+            <div
+              role="tablist"
+              aria-label="Skill categories"
+              className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-1"
             >
-              <div className="flex items-center gap-3 mb-4 sm:mb-5">
-                <motion.div
-                  className={`p-2 sm:p-2.5 rounded-xl ${cat.bg} ${cat.color}`}
-                  animate={{ y: [0, -4, 0] }}
-                  transition={{ duration: 3 + i * 0.4, repeat: Infinity, ease: "easeInOut" }}
-                  whileHover={{ rotate: [0, -12, 12, 0], scale: 1.15 }}
-                >
-                  <cat.icon size={20} />
-                </motion.div>
-                <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">{cat.title}</h3>
-              </div>
-              <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                {cat.skills.map((skill, j) => (
-                  <motion.span
-                    key={skill}
-                    initial={{ opacity: 0, scale: 0.7, y: 8 }}
-                    whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    whileHover={{ y: -2, scale: 1.05 }}
-                    transition={{
-                      type: "spring",
-                      stiffness: 260,
-                      damping: 18,
-                      delay: i * 0.08 + 0.15 + j * 0.03,
-                    }}
-                    className="px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg bg-slate-100/90 border border-slate-200/90 text-xs sm:text-sm text-slate-700 hover:text-slate-900 hover:bg-slate-200/80 hover:border-slate-300 dark:bg-white/[0.04] dark:border-white/8 dark:text-gray-300 dark:hover:text-white dark:hover:bg-white/[0.1] dark:hover:border-white/25 cursor-default transition-colors"
+              {tabs.map((tab) => {
+                const active = domain === tab.key;
+                return (
+                  <button
+                    key={tab.key}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setDomain(tab.key)}
+                    className={`min-h-[38px] shrink-0 rounded-lg border px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                      active
+                        ? "border-[var(--fg)] bg-[var(--fg)] text-[var(--bg)]"
+                        : "border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] hover:border-[var(--border-strong)] hover:text-[var(--fg)]"
+                    }`}
                   >
-                    {skill}
-                  </motion.span>
-                ))}
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </SectionReveal>
 
-      {/* Marquee strip */}
-      <div className="relative w-full flex overflow-x-hidden mt-12 sm:mt-16 group">
-        <div className="absolute top-0 bottom-0 left-0 w-12 sm:w-24 z-10 bg-gradient-to-r from-slate-50 dark:from-slate-950 to-transparent pointer-events-none" />
-        <div className="absolute top-0 bottom-0 right-0 w-12 sm:w-24 z-10 bg-gradient-to-l from-slate-50 dark:from-slate-950 to-transparent pointer-events-none" />
-        <motion.div
-          className="flex space-x-4 sm:space-x-6 whitespace-nowrap"
-          animate={{ x: ["0%", "-50%"] }}
-          transition={{ x: { repeat: Infinity, repeatType: "loop", duration: 25, ease: "linear" } }}
-        >
-          {[...marquee, ...marquee, ...marquee, ...marquee].map((skill, index) => (
-            <span
-              key={index}
-              className="text-base sm:text-xl md:text-2xl font-semibold text-slate-400 dark:text-gray-600 group-hover:text-slate-600 dark:group-hover:text-gray-400 transition-colors"
-            >
-              {skill} <span className="text-sky-500/40 mx-1.5 sm:mx-2">•</span>
-            </span>
-          ))}
-        </motion.div>
+        <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
+          {/* Left 8 Cols: Editorial Typographic Taxonomy Rows */}
+          <div className="divide-y divide-[var(--border)] border-b border-[var(--border)] lg:col-span-8">
+            {visibleGroups.map((group) => (
+              <div
+                key={group.key}
+                className="grid grid-cols-1 gap-5 py-7 first:pt-0 sm:grid-cols-12"
+              >
+                <div className="sm:col-span-4">
+                  <span className="font-mono text-[11px] text-[var(--accent)]">
+                    {group.index}
+                  </span>
+                  <h3 className="mt-1 text-base font-semibold text-[var(--fg)]">
+                    {group.title[lang]}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--fg-muted)]">
+                    {group.note[lang]}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap content-start gap-2 sm:col-span-8">
+                  {group.items.map((skill) => {
+                    const isSelected = selectedSkill === skill;
+                    return (
+                      <button
+                        key={skill}
+                        type="button"
+                        onClick={() => setSelectedSkill(skill)}
+                        aria-pressed={isSelected}
+                        className={`min-h-[36px] rounded-md border px-3 py-1.5 text-xs font-medium transition-colors sm:text-[13px] ${
+                          isSelected
+                            ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--fg)]"
+                            : "border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] hover:border-[var(--border-strong)] hover:text-[var(--fg)]"
+                        }`}
+                      >
+                        {skill}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Right 4 Cols: Live Verified Project Usage Inspector */}
+          <aside className="lg:col-span-4">
+            <div className="studio-surface sticky top-24 rounded-xl p-6">
+              <span className="studio-index">
+                {lang === "id" ? "Konteks Penggunaan Nyata" : "Applied in Portfolio"}
+              </span>
+
+              <div className="mt-3 flex items-baseline justify-between gap-2 border-b border-[var(--border)] pb-4">
+                <h3 className="text-xl font-bold text-[var(--fg)]">
+                  {selectedSkill}
+                </h3>
+                <span className="font-mono text-xs text-[var(--accent)]">
+                  {matchingProjects.length}{" "}
+                  {lang === "id" ? "proyek" : matchingProjects.length === 1 ? "project" : "projects"}
+                </span>
+              </div>
+
+              {matchingProjects.length > 0 ? (
+                <ul className="mt-4 divide-y divide-[var(--border)]">
+                  {matchingProjects.slice(0, 6).map((proj) => (
+                    <li key={proj.id} className="py-3 first:pt-0 last:pb-0">
+                      <a
+                        href="#projects"
+                        className="group flex items-start justify-between gap-2 text-xs sm:text-sm"
+                      >
+                        <div className="min-w-0">
+                          <span className="font-mono text-[10px] text-[var(--fg-faint)]">
+                            {proj.number} · {proj.category}
+                          </span>
+                          <p className="mt-0.5 font-medium text-[var(--fg)] transition-colors group-hover:text-[var(--accent)]">
+                            {proj.title}
+                          </p>
+                        </div>
+                        <ArrowUpRight
+                          size={14}
+                          aria-hidden="true"
+                          className="mt-1 shrink-0 text-[var(--fg-faint)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent)]"
+                        />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-4 text-xs leading-relaxed text-[var(--fg-muted)]">
+                  {lang === "id"
+                    ? "Digunakan dalam alur pengembangan harian, proyek internal, dan eksperimen rekayasa perangkat lunak."
+                    : "Applied across day-to-day software engineering workflows, internal tooling, and development environments."}
+                </p>
+              )}
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
   );
