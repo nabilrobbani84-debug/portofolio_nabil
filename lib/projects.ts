@@ -51,8 +51,156 @@ export interface Project {
 
 export const projectsList: Project[] = [
   {
-    id: "bioverse-ai",
+    id: "nexpos",
     number: "01",
+    title: "NexPOS — Offline-First Cloud POS & UMKM Retail Suite",
+    category: "Internal Systems",
+    status: {
+      id: "Offline-First Cloud POS (25 Modul)",
+      en: "Offline-First Cloud POS (25 Modules)",
+    },
+    description: {
+      id: "Aplikasi kasir (Point of Sale) cloud offline-first untuk UMKM, coffee shop, dan ritel multi-outlet dengan Laravel 13 API, React 19 Vite PWA (Dexie IndexedDB), kalkulator Rupiah integer server-authoritative, dan RBAC 6 peran.",
+      en: "Offline-first cloud Point of Sale (POS) suite for SMEs, coffee shops, and multi-outlet retail built with a Laravel 13 API, React 19 Vite PWA (Dexie IndexedDB), server-authoritative integer IDR accounting, and 6-role RBAC.",
+    },
+    fullDescription: {
+      id: "NexPOS adalah sistem Point of Sale (POS) dan operasional ritel berbasis cloud yang dirancang khusus untuk UMKM, coffee shop, kedai F&B counter-service, serta bisnis multi-outlet di Indonesia. Dibangun dengan arsitektur Modular Monolith — menggabungkan backend Laravel 13 REST API (/api/v1, PHP 8.3/8.4) dan frontend React 19 + TypeScript + Vite 8 PWA (Tailwind CSS v4, shadcn/ui, Zustand, TanStack Query, Dexie IndexedDB, Workbox) di atas basis data relasional MySQL 8 InnoDB. Mencakup 25 modul terstruktur dari MVP kasir cepat, buku besar stok append-only, manajemen shift & selisih kas, ringkasan omzet/estimasi laba & produk terlaris harian, sinkronisasi transaksi offline beridempotensi UUIDv7, hingga kontrol multi-outlet dengan sistem desain Warm Ledger & Precision Counter terverifikasi WCAG 2.2 AA.",
+      en: "NexPOS is a cloud-based Point of Sale (POS) and retail operations suite tailored for Indonesian SMEs, coffee shops, counter-service F&B outlets, and growing multi-branch businesses. Engineered as a pragmatic Modular Monolith combining a Laravel 13 REST API (/api/v1, PHP 8.3/8.4) and a mobile-first React 19 + TypeScript + Vite 8 PWA (Tailwind CSS v4, shadcn/ui, Zustand, TanStack Query, Dexie IndexedDB, Workbox) backed by MySQL 8 InnoDB. Encompasses 25 structured modules spanning rapid checkout, append-only inventory ledgers, shift cash-drawer reconciliation, live daily net sales/profit & top-product analytics, idempotent UUIDv7 offline synchronization, and multi-outlet governance using the WCAG 2.2 AA Warm Ledger & Precision Counter design system.",
+    },
+    backgroundAndProblem: {
+      id: "Operasional kasir UMKM dan kedai F&B di lapangan kerap terhambat oleh antrean panjang, koneksi internet gerai yang terputus di jam sibuk, selisih stok maupun laci kas yang sulit diaudit, galat pembulatan nominal Rupiah, serta risiko kecurangan internal (void, refund, atau diskon tidak sah) pada perangkat kasir bersama.",
+      en: "SME retail and coffee shop counters frequently face slow checkout flows, intermittent store connectivity during peak hours, unaudited stock and cash-drawer discrepancies, floating-point currency rounding drift, and internal fraud risks (unauthorized voids, refunds, or excessive discounts) on shared POS devices.",
+    },
+    objectives: {
+      id: [
+        "Menghadirkan alur kasir mobile-first yang cepat dan konsisten lintas smartphone, tablet kasir, dan desktop dengan visibilitas penjualan bersih, estimasi laba, tren 7 hari, serta produk terlaris secara real-time.",
+        "Menjamin integritas finansial dan inventori mutlak menggunakan nominal Rupiah bilangan bulat penuh (BIGINT), persentase basis points (INT UNSIGNED), kalkulasi server-authoritative, serta buku besar append-only dengan row locking InnoDB.",
+        "Memastikan ketahanan operasional saat offline melalui outbox Dexie IndexedDB, idempotensi UUIDv7, RBAC 6 peran dengan persetujuan PIN Supervisor 6 digit, dan isolasi multi-tenant 4 lapis.",
+      ],
+      en: [
+        "Deliver a fast mobile-first checkout and operational dashboard across smartphones, cashier tablets, and desktops surfacing live net sales, estimated profit, 7-day trends, and best-selling items.",
+        "Guarantee strict financial and inventory integrity using full-Rupiah BIGINT integers, basis-point percentages (INT UNSIGNED), server-authoritative totals, and append-only InnoDB row-locked ledgers.",
+        "Ensure offline continuity via a Dexie IndexedDB sync outbox, UUIDv7 idempotency, 6-role RBAC with 6-digit Supervisor PIN overrides, and 4-layer multi-tenant isolation.",
+      ],
+    },
+    thumbnail: "/nexpos.png",
+    thumbnailFit: "contain",
+    gallery: ["/nexpos.png"],
+    technologies: [
+      "React 19",
+      "TypeScript",
+      "Laravel 13",
+      "PHP 8.4",
+      "MySQL 8",
+      "Tailwind CSS v4",
+      "Vite 8",
+      "shadcn/ui",
+      "Zustand",
+      "TanStack Query",
+      "Dexie / IndexedDB",
+      "REST API",
+      "Docker",
+      "PHPUnit 12",
+      "Vitest",
+      "Playwright",
+    ],
+    techStack: {
+      frontend: [
+        "React 19",
+        "TypeScript (Strict)",
+        "Vite 8 PWA",
+        "Tailwind CSS v4",
+        "shadcn/ui (Radix UI)",
+        "Zustand (UI & Active Cart)",
+        "TanStack Query",
+        "Dexie / IndexedDB (Offline Outbox)",
+        "Workbox Service Worker",
+      ],
+      backend: [
+        "Laravel 13 (PHP 8.3/8.4)",
+        "Modular Monolith REST API (/api/v1)",
+        "Laravel Sanctum SPA Cookie Auth",
+        "Server-Authoritative TransactionCalculator",
+        "6-Role RBAC Policies + Argon2id PIN Override",
+      ],
+      database: [
+        "MySQL 8 (InnoDB ACID + Row Locking)",
+        "Full-Rupiah BIGINT & Basis Points Schema",
+        "Append-Only Financial, Stock & Audit Ledgers",
+        "UUIDv7 Sync Outbox & Idempotency Index",
+      ],
+      infrastructure: [
+        "Docker Compose (MySQL 8 Dev & Test DB)",
+        "4-Layer Multi-Tenant & Outlet Isolation",
+        "PWA App Shell Caching + Delta Sync",
+      ],
+      tools: [
+        "PHPUnit 12 (MySQL 8 Integration Suite)",
+        "Vitest + React Testing Library + fake-indexeddb",
+        "Playwright E2E (3 Breakpoints × Light/Dark)",
+        "Laravel Pint & Oxlint",
+      ],
+    },
+    features: {
+      id: [
+        "Dashboard ringkasan harian real-time: Penjualan Bersih, jumlah transaksi, rata-rata keranjang, estimasi laba, komposisi metode pembayaran, tren 7 hari terakhir, dan produk terlaris",
+        "PWA offline-first berbasis Dexie IndexedDB & Workbox dengan indikator antrean sinkronisasi ('1 transaksi menunggu sinkronisasi') dan tombol sinkronisasi instan serta deteksi konflik",
+        "Mesin kalkulasi finansial server-authoritative (TransactionCalculator) dalam integer Rupiah penuh (BIGINT) mendukung diskon item/order, service charge, PPN inklusif/eksklusif (basis points), pembulatan IDR, dan split payment",
+        "Manajemen shift & rekonsiliasi kas laci (buka/tutup shift, kas masuk/keluar, selisih kas aktual) serta kontrol akses RBAC 6 peran dengan persetujuan PIN Supervisor 6 digit (Argon2id + lockout 15 menit)",
+        "Buku besar stok append-only (stock_movements) berbasis InnoDB SELECT ... FOR UPDATE untuk penjualan, void/refund, penyesuaian, stock opname, purchase order supplier, dan transfer stok antar-outlet",
+        "Isolasi keamanan multi-tenant 4 lapis (TenantContext, Eloquent Global Scope, OutletGuard via X-Outlet-Id, dan tenant-scoped validation) plus Sanctum SPA HttpOnly cookie",
+        "Sistem desain Warm Ledger & Precision Counter terverifikasi WCAG 2.2 AA (Mode Terang #F7F6F2 untuk toko terang & Mode Gelap #121417 untuk shift malam) dengan navigasi mobile-first",
+      ],
+      en: [
+        "Live daily operations dashboard surfacing Net Sales, transaction count, average ticket, estimated profit, payment-method composition, 7-day sales trend, and top-selling items",
+        "Offline-first PWA powered by Dexie IndexedDB & Workbox with a persistent sync queue banner, one-tap synchronization, and server-side conflict quarantine",
+        "Server-authoritative TransactionCalculator using full-Rupiah BIGINT math for item/order discounts, service charges, inclusive/exclusive PPN (basis points), IDR rounding, and split payments",
+        "Shift & cash-drawer reconciliation (open/close shift, petty cash movements, variance tracking) backed by 6-role RBAC and 6-digit Supervisor PIN approval (Argon2id + 5-attempt lockout)",
+        "Append-only stock ledger (stock_movements) with InnoDB SELECT ... FOR UPDATE locking across sales, voids/refunds, adjustments, stock opname, supplier POs, and inter-outlet transfers",
+        "4-layer multi-tenant isolation (TenantContext, Eloquent Global Scope, X-Outlet-Id OutletGuard, tenant-scoped rules) paired with Sanctum SPA HttpOnly cookie auth",
+        "WCAG 2.2 AA Warm Ledger & Precision Counter design system (anti-glare #F7F6F2 Light Mode & #121417 night-shift Dark Mode) tailored for smartphone, tablet, and desktop counters",
+      ],
+    },
+    architecture: {
+      id: "Dibangun sebagai Modular Monolith pragmatis agar seluruh mutasi transaksi, pembayaran, pemotongan stok, dan kas shift dieksekusi secara atomik dalam satu DB::transaction() MySQL 8 InnoDB dengan row locking. Backend Laravel 13 memisahkan 8 domain inti (Auth, Catalog, Inventory, Sales, Shifts, Sync, Reports, Audit) di balik Thin REST Controllers (/api/v1) yang dilindungi Sanctum SPA Cookie, ResolveTenant, ResolveOutlet (X-Outlet-Id), dan Idempotency-Key. Di sisi klien, React 19 + Vite 8 PWA memadukan Zustand (keranjang aktif), TanStack Query (server state), Dexie IndexedDB (cache katalog & outbox transaksi offline ber-UUIDv7), serta Workbox Service Worker.",
+      en: "Architected as a pragmatic Modular Monolith so checkout creation, payment capture, inventory deduction, and shift cash updates execute atomically inside a single MySQL 8 InnoDB DB::transaction() with row locking. The Laravel 13 backend organizes 8 core domains (Auth, Catalog, Inventory, Sales, Shifts, Sync, Reports, Audit) behind thin /api/v1 controllers guarded by Sanctum SPA cookies, ResolveTenant, ResolveOutlet (X-Outlet-Id), and Idempotency-Key checks. On the client, the React 19 + Vite 8 PWA combines Zustand (active cart), TanStack Query (online state), Dexie IndexedDB (catalog cache & UUIDv7 offline outbox), and Workbox Service Worker caching.",
+    },
+    role: {
+      id: "Full-Stack Software Architect & Product Engineer — menyusun spesifikasi PRD v2.0 (25 modul P0–P2), sistem desain Warm Ledger WCAG 2.2 AA, arsitektur Modular Monolith Laravel 13 + React 19 PWA, skema database multi-tenant MySQL 8, kontrak API /api/v1, model ancaman keamanan 4 lapis, serta rencana pengujian PHPUnit, Vitest, dan Playwright E2E.",
+      en: "Full-Stack Software Architect & Product Engineer — authored the 25-module PRD v2.0 specification, WCAG 2.2 AA Warm Ledger design system, Laravel 13 + React 19 PWA Modular Monolith architecture, multi-tenant MySQL 8 schema, /api/v1 REST contract, 4-layer security model, and PHPUnit/Vitest/Playwright verification strategy.",
+    },
+    challenges: {
+      id: [
+        "Menjaga konsistensi stok dan presisi perhitungan Rupiah (diskon, PPN inklusif/eksklusif, pembulatan, split payment) pada transaksi bersamaan tanpa galat floating-point maupun race condition.",
+        "Mendukung transaksi kasir saat gerai kehilangan koneksi internet tanpa menyebabkan duplikasi omzet, pemotongan stok ganda, atau manipulasi harga dari sisi klien.",
+        "Mengamankan data lintas tenant sekaligus memudahkan pergantian kasir cepat di satu tablet kasir bersama tanpa kebocoran sesi.",
+      ],
+      en: [
+        "Maintaining stock consistency and exact IDR financial precision across discounts, inclusive/exclusive PPN, rounding, and split payments under concurrent checkouts without floating-point drift.",
+        "Supporting uninterrupted offline cashier sales without duplicate revenue, double stock deductions, or client-side price tampering during sync.",
+        "Enforcing strict multi-tenant data boundaries while allowing fast cashier handoffs on shared counter tablets without session hijacking.",
+      ],
+    },
+    solutions: {
+      id: [
+        "Mewajibkan seluruh kolom uang memakai BIGINT Rupiah penuh dan tarif persentase dalam basis points (INT UNSIGNED), memusatkan kalkulasi pada TransactionCalculator di server, serta mengunci baris stok via InnoDB SELECT ... FOR UPDATE.",
+        "Menyematkan UUIDv7 client_uuid dengan indeks UNIQUE(tenant_id, client_uuid), header Idempotency-Key pada tabel sync_batches, validasi riwayat harga server (product_price_histories), dan mekanisme karantina konflik sinkronisasi.",
+        "Menerapkan isolasi tenant 4 lapis, autentikasi Laravel Sanctum SPA cookie (HttpOnly/SameSite=Lax) tanpa token di localStorage, serta pergantian kasir via PIN 6 digit Argon2id lengkap dengan pembatasan percobaan dan auto-lock.",
+      ],
+      en: [
+        "Standardized all monetary fields on full-Rupiah BIGINT integers and rates on basis points (INT UNSIGNED), centralized pricing in a server-authoritative TransactionCalculator, and enforced InnoDB SELECT ... FOR UPDATE stock locks.",
+        "Paired client-generated UUIDv7 keys with UNIQUE(tenant_id, client_uuid), Idempotency-Key tracking in sync_batches, server-side product_price_histories validation, and quarantined conflict review.",
+        "Implemented 4-layer tenant isolation, Sanctum SPA HttpOnly cookie auth (zero localStorage bearer tokens), and Argon2id 6-digit PIN cashier switching with brute-force lockouts and auto-lock.",
+      ],
+    },
+    accent: "from-emerald-500 via-teal-500 to-green-600",
+    githubUrl: "https://github.com/nabilrobbani84-debug/nexpos",
+    documentationUrl: "https://github.com/nabilrobbani84-debug/nexpos/blob/main/PRD.md",
+    featured: true,
+  },
+  {
+    id: "bioverse-ai",
+    number: "02",
     title: "BIOVERSE AI — 3D Human Anatomy & Ergonomics Lab",
     category: "Web Apps",
     status: {
@@ -192,7 +340,7 @@ export const projectsList: Project[] = [
   },
   {
     id: "physica-ai",
-    number: "02",
+    number: "03",
     title: "PHYSICA AI — Virtual 3D Science Laboratory",
     category: "Web Apps",
     status: {
@@ -324,7 +472,7 @@ export const projectsList: Project[] = [
   },
   {
     id: "nur-islamic-digital-experience",
-    number: "03",
+    number: "04",
     title: "NUR — Islamic Digital Experience",
     category: "Web Apps",
     status: {
@@ -432,7 +580,7 @@ export const projectsList: Project[] = [
   },
   {
     id: "staffora-spatial",
-    number: "04",
+    number: "05",
     title: "Staffora Spatial — 3D Workforce Explorer",
     category: "Internal Systems",
     status: {
@@ -580,7 +728,7 @@ export const projectsList: Project[] = [
   },
   {
     id: "flowsphere-management-dashboard",
-    number: "05",
+    number: "06",
     title: "FlowSphere Management Dashboard",
     category: "Internal Systems",
     status: {
@@ -672,7 +820,7 @@ export const projectsList: Project[] = [
   },
   {
     id: "dukun-duplikat-kunci",
-    number: "06",
+    number: "07",
     title: "Dukun Duplikat Kunci",
     category: "Web Apps",
     status: {
@@ -750,7 +898,7 @@ export const projectsList: Project[] = [
   },
   {
     id: "ruqyah-syariyyah",
-    number: "07",
+    number: "08",
     title: "Ruqyah Syar'iyyah",
     category: "Web Apps",
     status: {
@@ -818,7 +966,7 @@ export const projectsList: Project[] = [
   },
   {
     id: "warkop-qr-payment",
-    number: "08",
+    number: "09",
     title: "Warkop QR Payment System",
     category: "Internal Systems",
     status: {
@@ -910,7 +1058,7 @@ export const projectsList: Project[] = [
   },
   {
     id: "fintech-core-api",
-    number: "09",
+    number: "10",
     title: "FinTech Core API",
     category: "APIs",
     status: {
@@ -1013,7 +1161,7 @@ export const projectsList: Project[] = [
   },
   {
     id: "bookwise-library",
-    number: "10",
+    number: "11",
     title: "BookWise Library",
     category: "Web Apps",
     status: {
@@ -1081,7 +1229,7 @@ export const projectsList: Project[] = [
   },
   {
     id: "recruitment-platform",
-    number: "11",
+    number: "12",
     title: "Recruitment Platform",
     category: "Web Apps",
     status: {
@@ -1143,7 +1291,7 @@ export const projectsList: Project[] = [
   },
   {
     id: "modiva-app",
-    number: "12",
+    number: "13",
     title: "Modiva App",
     category: "Mobile Apps",
     status: {
@@ -1211,7 +1359,7 @@ export const projectsList: Project[] = [
   },
   {
     id: "helpdesk-hub",
-    number: "13",
+    number: "14",
     title: "Helpdesk Hub",
     category: "Internal Systems",
     status: {
@@ -1278,7 +1426,7 @@ export const projectsList: Project[] = [
   },
   {
     id: "web-movieapp",
-    number: "14",
+    number: "15",
     title: "Web MovieApp",
     category: "Web Apps",
     status: {
@@ -1336,7 +1484,7 @@ export const projectsList: Project[] = [
   },
   {
     id: "kidstation",
-    number: "15",
+    number: "16",
     title: "Kidstation",
     category: "Internal Systems",
     status: {
