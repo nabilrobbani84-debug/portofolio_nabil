@@ -40,7 +40,7 @@ export const translations = {
       headingGradient: "pengalaman web modern",
       rolePrefix: "Saya seorang",
       roles: ["Frontend Developer", "Fullstack Developer", "Software Engineer"],
-      bio: "Software Engineer yang berfokus membangun aplikasi web modern, performa tinggi, dan pengalaman digital intuitif menggunakan React, Next.js, dan Laravel.",
+      bio: "Full-Stack Software Engineer yang merancang aplikasi web siap produksi dengan React, Next.js, TypeScript, Laravel, dan Node.js—berfokus pada arsitektur skalabel, performa cepat, dan keandalan sistem.",
       viewWork: "Lihat Karya Saya",
       contactMe: "Hubungi Saya",
       stats: {
@@ -57,10 +57,10 @@ export const translations = {
       titlePrefix: "Mengenal saya",
       titleGradient: "lebih dekat",
       role: "Software Engineer",
-      education: "Lulusan Teknik Informatika (2026) — IPK 3.63",
+      education: "Lulusan Teknik Informatika (2026) — Beasiswa 100% · IPK 3.63",
       institution: "STT Terpadu Nurul Fikri, Indonesia",
-      bio1: "Saya lulusan Teknik Informatika dari Sekolah Tinggi Teknologi Terpadu Nurul Fikri tahun 2026 dengan IPK 3.63 yang memiliki passion mendalam dalam pengembangan aplikasi web modern dan user-friendly.",
-      bio2: "Berpengalaman membangun aplikasi frontend maupun fullstack menggunakan React, Next.js, dan Laravel. Saya senang mengubah ide menjadi produk nyata yang berdampak, sambil terus belajar teknologi terbaru untuk menghasilkan solusi software berkualitas tinggi.",
+      bio1: "Saya lulusan Teknik Informatika dari Sekolah Tinggi Teknologi Terpadu Nurul Fikri tahun 2026 melalui jalur beasiswa penuh (100%) dengan IPK 3.63, berfokus pada pengembangan aplikasi web modern yang andal dan ramah pengguna.",
+      bio2: "Berpengalaman membangun sistem full-stack—dari antarmuka React, Next.js, dan TypeScript hingga REST API, autentikasi RBAC, serta basis data PostgreSQL/MySQL menggunakan Laravel dan Node.js. Terbiasa berkolaborasi lintas tim untuk mengubah kebutuhan bisnis menjadi aplikasi POS, manajemen operasional, dan dashboard interaktif yang aman serta mudah dipelihara.",
       highlights: [
         {
           title: "Clean Code",
@@ -204,7 +204,7 @@ export const translations = {
       headingGradient: "web experiences",
       rolePrefix: "I'm a",
       roles: ["Frontend Developer", "Fullstack Developer", "Software Engineer"],
-      bio: "Software Engineer specializing in building modern, high-performance web applications and seamless digital experiences using React, Next.js, and Laravel.",
+      bio: "Full-Stack Software Engineer building production-ready web applications with React, Next.js, TypeScript, Laravel, and Node.js—focused on scalable architecture, fast performance, and system reliability.",
       viewWork: "View My Work",
       contactMe: "Contact Me",
       stats: {
@@ -221,10 +221,10 @@ export const translations = {
       titlePrefix: "Get to know",
       titleGradient: "me better",
       role: "Software Engineer",
-      education: "Informatics Engineering Graduate (2026) — GPA 3.63",
+      education: "Informatics Engineering Graduate (2026) — 100% Scholarship · GPA 3.63",
       institution: "STT Terpadu Nurul Fikri, Indonesia",
-      bio1: "I am an Informatics Engineering graduate from Sekolah Tinggi Teknologi Terpadu Nurul Fikri in 2026 with a GPA of 3.63, with a deep passion for modern, high-performance, and user-centric web applications.",
-      bio2: "Experienced in building frontend and fullstack web applications using React, Next.js, and Laravel. I enjoy turning complex ideas into impactful real-world software while continuously mastering cutting-edge technologies to craft top-tier software solutions.",
+      bio1: "I am an Informatics Engineering graduate from Sekolah Tinggi Teknologi Terpadu Nurul Fikri in 2026, graduating on a 100% full scholarship with a GPA of 3.63, focused on building reliable, high-performance, and user-centric web applications.",
+      bio2: "Experienced in end-to-end full-stack delivery—from React, Next.js, and TypeScript interfaces to REST APIs, RBAC authentication, and PostgreSQL/MySQL databases with Laravel and Node.js. Accustomed to collaborating across teams to turn business requirements into secure, maintainable products including POS systems, operational platforms, and interactive dashboards.",
       highlights: [
         {
           title: "Clean Code",
