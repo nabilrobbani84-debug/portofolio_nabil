@@ -1356,6 +1356,7 @@ export const projectsList: Project[] = [
     },
     accent: "from-rose-500 via-pink-500 to-red-500",
     githubUrl: "https://github.com/nabilrobbani84-debug/mobile_app_Tester",
+    liveUrl: "https://modiva.nurulfikri.ac.id/landingpage/mobile-app/",
   },
   {
     id: "helpdesk-hub",

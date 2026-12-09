@@ -582,6 +582,7 @@ export const projectsData: ProjectData[] = [
     ],
     accent: "from-rose-500 via-pink-500 to-red-500",
     github: "https://github.com/nabilrobbani84-debug/mobile_app_Tester",
+    demo: "https://modiva.nurulfikri.ac.id/landingpage/mobile-app/",
     image: "/modiva_v2.png",
   },
   {
