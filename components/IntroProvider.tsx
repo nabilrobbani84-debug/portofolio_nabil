@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useCallback, useContext, useState } from "react";
+import { MotionConfig } from "framer-motion";
 
 interface IntroContextType {
   introDone: boolean;
@@ -20,9 +21,11 @@ export function IntroProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <IntroContext.Provider value={{ introDone, completeIntro }}>
-      {children}
-    </IntroContext.Provider>
+    <MotionConfig reducedMotion="user">
+      <IntroContext.Provider value={{ introDone, completeIntro }}>
+        {children}
+      </IntroContext.Provider>
+    </MotionConfig>
   );
 }
 

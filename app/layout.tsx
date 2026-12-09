@@ -32,9 +32,12 @@ const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "https://portofolio-nabil-six.vercel.app";
 
 export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#09090B" },
-    { media: "(prefers-color-scheme: light)", color: "#F8F7F4" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+    { media: "(prefers-color-scheme: light)", color: "#F5F5F7" },
   ],
 };
 
@@ -116,6 +119,9 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
+        <noscript>
+          <style>{`[data-scroll-reveal]{opacity:1 !important;transform:none !important;clip-path:none !important;}`}</style>
+        </noscript>
       </head>
       <body className="font-sans antialiased" suppressHydrationWarning>
         <a href="#main-content" className="skip-link">

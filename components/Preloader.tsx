@@ -9,9 +9,9 @@ import { EASE_CURTAIN, EASE_STUDIO } from "./motion/MotionPrimitives";
 const emptySubscribe = () => () => {};
 
 /**
- * Editorial creative-studio opening sequence driven by real readiness signals:
+ * Serene Apple-inspired opening sequence driven by real readiness signals:
  * document fonts, hero portrait frame_00.webp, and document readyState.
- * Transitions out via a smooth curtain clip-path wipe and signals Hero entrance.
+ * Transitions out smoothly and signals Hero entrance without delaying cached loads.
  */
 export default function Preloader() {
   const { completeIntro } = useIntro();
@@ -37,8 +37,8 @@ export default function Preloader() {
     document.body.style.overflow = "hidden";
 
     const startedAt = performance.now();
-    const MIN_DISPLAY_MS = 560; // avoids abrupt flash on cached loads without forcing long waits
-    const MAX_SAFETY_MS = 2200; // hard guarantee loader never gets stuck on slow connections
+    const MIN_DISPLAY_MS = 420;
+    const MAX_SAFETY_MS = 2000;
 
     let targetProgress = 18;
     let displayProgress = 0;
@@ -60,15 +60,13 @@ export default function Preloader() {
       if (finishedRef.current) return;
       finishedRef.current = true;
       setProgress(100);
-      // Allow the 100% line & counter to settle briefly before lifting the curtain
       dismissTimer = window.setTimeout(() => {
         setVisible(false);
         document.body.style.overflow = originalOverflow;
         completeIntro();
-      }, 180);
+      }, 150);
     };
 
-    // Signal 1: document load
     const onLoad = () => {
       docReady = true;
       recalcTarget();
@@ -77,7 +75,6 @@ export default function Preloader() {
       window.addEventListener("load", onLoad, { once: true });
     }
 
-    // Signal 2: web fonts ready
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready
         .then(() => {
@@ -92,7 +89,6 @@ export default function Preloader() {
       fontsDone = true;
     }
 
-    // Signal 3: critical first-fold digital human frame ready (handles error gracefully)
     const img = new Image();
     img.decoding = "async";
     const onAssetSettled = () => {
@@ -106,13 +102,11 @@ export default function Preloader() {
 
     recalcTarget();
 
-    // Smoothly interpolate displayed progress toward real readiness target
     const tick = (now: number) => {
       if (finishedRef.current) return;
       const elapsed = now - startedAt;
 
-      // Smooth damped interpolation
-      displayProgress += (targetProgress - displayProgress) * 0.16;
+      displayProgress += (targetProgress - displayProgress) * 0.18;
       if (targetProgress === 100 && displayProgress > 98.5) {
         displayProgress = 100;
       }
@@ -154,85 +148,76 @@ export default function Preloader() {
           role="status"
           aria-live="polite"
           aria-label="Loading portfolio"
-          initial={{ clipPath: "inset(0% 0% 0% 0%)" }}
+          initial={{ opacity: 1, clipPath: "inset(0% 0% 0% 0%)" }}
           exit={{
+            opacity: 0,
             clipPath: "inset(0% 0% 100% 0%)",
-            transition: { duration: 0.68, ease: EASE_CURTAIN },
+            transition: { duration: 0.58, ease: EASE_CURTAIN },
           }}
-          className="fixed inset-0 z-[100] flex flex-col justify-between overflow-hidden bg-[var(--bg)] px-6 py-8 text-[var(--fg)] select-none sm:px-10 sm:py-10 lg:px-14"
+          className="fixed inset-0 z-[100] flex flex-col justify-between overflow-hidden bg-[var(--bg)] px-6 py-8 text-[var(--fg)] select-none sm:px-10 sm:py-10"
         >
-          {/* Subtle architectural 3-column guide lines */}
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 mx-auto max-w-7xl px-6 sm:px-10">
-            <div className="grid h-full grid-cols-2 border-x border-[var(--border)] lg:grid-cols-3">
-              <div className="border-r border-[var(--border)]" />
-              <div className="hidden border-r border-[var(--border)] lg:block" />
-            </div>
-          </div>
-
-          {/* Stage 01: Quiet top metadata bar */}
+          {/* Quiet Top Bar */}
           <motion.div
-            initial={{ opacity: 0, y: -8 }}
+            initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: EASE_STUDIO }}
-            className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--fg-muted)]"
+            transition={{ duration: 0.4, ease: EASE_STUDIO }}
+            className="mx-auto flex w-full max-w-6xl items-center justify-between text-xs font-medium text-[var(--fg-muted)] xl:max-w-7xl"
           >
-            <span>NR / Portfolio</span>
-            <span className="hidden sm:inline">Full-Stack &amp; Creative Engineering</span>
-            <span>2026</span>
+            <span className="inline-flex items-center gap-2">
+              <span className="flex h-6 w-6 items-center justify-center rounded-[7px] bg-[var(--fg)] text-[10px] font-bold text-[var(--bg)]">
+                NR
+              </span>
+              <span>Portfolio</span>
+            </span>
+            <span className="tabular-nums">2026</span>
           </motion.div>
 
-          {/* Stage 02: Centerpiece editorial typographic reveal */}
-          <div className="relative z-10 mx-auto w-full max-w-7xl">
-            <div className="overflow-hidden">
-              <motion.p
-                initial={{ y: "100%", opacity: 0 }}
-                animate={{ y: "0%", opacity: 1 }}
-                transition={{ duration: 0.55, delay: 0.05, ease: EASE_STUDIO }}
-                className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--accent)] sm:text-xs"
-              >
-                Digital Studio &amp; Software Architecture
-              </motion.p>
-            </div>
+          {/* Centerpiece Clean Typographic Reveal */}
+          <div className="mx-auto flex w-full max-w-md flex-col items-center text-center sm:max-w-xl">
+            <motion.p
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.04, ease: EASE_STUDIO }}
+              className="apple-eyebrow"
+            >
+              Software Engineer
+            </motion.p>
 
-            <div className="mt-3 overflow-hidden">
+            <div className="mt-2.5 overflow-hidden">
               <motion.div
-                initial={{ y: "105%" }}
+                initial={{ y: "100%" }}
                 animate={{ y: "0%" }}
-                transition={{ duration: 0.68, delay: 0.12, ease: EASE_STUDIO }}
-                className="flex flex-wrap items-baseline gap-x-4 text-[clamp(2.4rem,8vw,6.2rem)] font-bold leading-[0.95] tracking-[-0.04em] text-[var(--fg)]"
+                transition={{ duration: 0.6, delay: 0.08, ease: EASE_STUDIO }}
+                className="flex flex-wrap items-baseline justify-center gap-x-3 text-[clamp(2.2rem,7vw,4.5rem)] font-bold leading-[1.02] tracking-[-0.04em] text-[var(--fg)]"
               >
                 <span>Nabil</span>
-                <span className="studio-serif font-normal text-[var(--fg-muted)]">Robbani</span>
+                <span className="studio-serif font-normal text-[var(--accent)]">
+                  Robbani
+                </span>
               </motion.div>
             </div>
 
-            {/* Horizontal precision progress rule */}
-            <div className="mt-8 h-px w-full bg-[var(--border)]">
+            {/* Sleek Rounded Apple Progress Pill */}
+            <div className="mt-7 h-[3px] w-48 overflow-hidden rounded-full bg-[var(--border)] sm:w-56">
               <motion.div
-                className="h-full bg-[var(--fg)] origin-left"
+                className="h-full origin-left rounded-full bg-[var(--accent)]"
                 style={{ scaleX: progress / 100 }}
                 transition={{ duration: 0.12, ease: "linear" }}
               />
             </div>
           </div>
 
-          {/* Stage 03: Bottom status & tabular progress counter */}
+          {/* Quiet Bottom Status */}
           <motion.div
-            initial={{ opacity: 0, y: 8 }}
+            initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.1, ease: EASE_STUDIO }}
-            className="relative z-10 mx-auto flex w-full max-w-7xl items-end justify-between"
+            transition={{ duration: 0.4, delay: 0.08, ease: EASE_STUDIO }}
+            className="mx-auto flex w-full max-w-6xl items-center justify-between text-xs font-medium text-[var(--fg-muted)] xl:max-w-7xl"
           >
-            <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--fg-muted)]">
-              <span>{progress < 100 ? "Preparing workspace" : "Ready"}</span>
-            </div>
-
-            <div className="flex items-baseline gap-1 font-mono tabular-nums">
-              <span className="text-3xl font-medium tracking-tight text-[var(--fg)] sm:text-5xl">
-                {String(progress).padStart(2, "0")}
-              </span>
-              <span className="text-xs text-[var(--fg-muted)] sm:text-sm">%</span>
-            </div>
+            <span>{progress < 100 ? "Preparing experience" : "Ready"}</span>
+            <span className="font-mono text-sm font-semibold text-[var(--fg)] tabular-nums">
+              {String(progress).padStart(2, "0")}%
+            </span>
           </motion.div>
         </motion.div>
       )}

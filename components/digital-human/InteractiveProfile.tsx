@@ -3,20 +3,23 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { useLanguage } from "../LanguageProvider";
+import { useSafeReducedMotion } from "../motion/MotionPrimitives";
 
 interface InteractiveProfileProps {
   className?: string;
 }
 
 /**
- * Quiet editorial stage anchoring the scroll-driven BackgroundDigitalHuman.
+ * Quiet gallery stage anchoring the scroll-driven BackgroundDigitalHuman.
  * Keeps visual chrome minimal so the transparent digital human figure remains
- * the focal sculpture without decorative rings, sparkles, or orbiting pills.
+ * the focal sculpture with refined Apple glass framing.
  */
 export function InteractiveProfile({ className = "" }: InteractiveProfileProps) {
   const { lang, t } = useLanguage();
+  const reduced = useSafeReducedMotion();
   const [hasScrolled, setHasScrolled] = useState(false);
   const anchorRef = useRef<HTMLDivElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
   const captionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -25,12 +28,21 @@ export function InteractiveProfile({ className = "" }: InteractiveProfileProps) 
 
     const paint = () => {
       paintId = 0;
-      const fade = Math.max(0, Math.min(1, 1 - latestScroll / 180));
+      const progress = Math.max(0, Math.min(1, latestScroll / 200));
+      const fade = 1 - progress;
       if (anchorRef.current) {
         anchorRef.current.style.setProperty("--hero-chrome-opacity", fade.toFixed(3));
       }
+      if (frameRef.current) {
+        frameRef.current.style.transform = reduced
+          ? "none"
+          : `scale(${(1 - progress * 0.03).toFixed(4)})`;
+      }
       if (captionRef.current) {
         captionRef.current.style.opacity = fade.toFixed(3);
+        captionRef.current.style.transform = reduced
+          ? "none"
+          : `translate3d(0, ${(progress * 8).toFixed(1)}px, 0)`;
       }
       const nextScrolled = latestScroll > 24;
       setHasScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
@@ -47,7 +59,7 @@ export function InteractiveProfile({ className = "" }: InteractiveProfileProps) 
       window.removeEventListener("scroll", handleScroll);
       cancelAnimationFrame(paintId);
     };
-  }, []);
+  }, [reduced]);
 
   const handleReset = useCallback(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -55,53 +67,45 @@ export function InteractiveProfile({ className = "" }: InteractiveProfileProps) 
 
   return (
     <div
-      className={`relative flex w-full max-w-[20rem] select-none flex-col items-center justify-center sm:max-w-[24rem] lg:max-w-[28rem] ${className}`}
+      className={`relative flex w-full max-w-[19rem] select-none flex-col items-center justify-center sm:max-w-[23rem] lg:max-w-[27rem] ${className}`}
     >
       {/* Anchor box sampled by BackgroundDigitalHuman at scroll=0 */}
       <div
         ref={anchorRef}
         id="hero-character-anchor"
-        className="relative flex h-[22rem] w-full items-center justify-center sm:h-[26rem] lg:h-[32rem]"
+        className="relative flex h-[19.5rem] w-full items-center justify-center sm:h-[24rem] lg:h-[31rem]"
       >
-        {/* Restrained architectural framing marks (fade out cleanly on scroll) */}
+        {/* Whisper-quiet Apple gallery backdrop halo */}
         <div
+          ref={frameRef}
           aria-hidden="true"
-          className="hero-chrome pointer-events-none absolute inset-4"
-        >
-          <span className="absolute left-0 top-0 h-3 w-3 border-l border-t border-[var(--border-strong)]" />
-          <span className="absolute right-0 top-0 h-3 w-3 border-r border-t border-[var(--border-strong)]" />
-          <span className="absolute bottom-0 left-0 h-3 w-3 border-b border-l border-[var(--border-strong)]" />
-          <span className="absolute bottom-0 right-0 h-3 w-3 border-b border-r border-[var(--border-strong)]" />
-        </div>
+          className="hero-chrome pointer-events-none absolute inset-3 rounded-[32px] border border-[var(--border)] bg-gradient-to-b from-[var(--surface)]/35 via-transparent to-transparent"
+        />
 
-        {/* Minimal corner index & reset trigger */}
-        <div className="hero-chrome pointer-events-none absolute inset-x-4 top-4 flex items-center justify-between">
-          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--fg-muted)]">
-            {lang === "id" ? "FIG. 01 — SEQUENCE" : "FIG. 01 — SEQUENCE"}
-          </span>
-
-          {hasScrolled && (
+        {/* Reset trigger when user has scrubbed */}
+        {hasScrolled && (
+          <div className="hero-chrome pointer-events-none absolute right-5 top-5 flex items-center">
             <button
               type="button"
               onClick={handleReset}
-              className="pointer-events-auto inline-flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--fg)]"
+              className="apple-glass pointer-events-auto inline-flex h-9 w-9 items-center justify-center rounded-full text-[var(--fg-muted)] transition-all hover:text-[var(--fg)] active:scale-92"
               title={t.hero.resetTitle}
               aria-label={t.hero.resetTitle}
             >
-              <RotateCcw size={12} aria-hidden="true" />
+              <RotateCcw size={14} strokeWidth={1.85} aria-hidden="true" />
             </button>
-          )}
-        </div>
+          </div>
+        )}
       </div>
 
-      {/* Quiet caption anchored beneath the portrait figure */}
+      {/* Frosted glass caption pill anchored beneath the figure */}
       <div
         ref={captionRef}
-        className="mt-2 flex w-full items-center justify-between rounded-md border border-[var(--border)] bg-[var(--bg)]/90 px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--fg)] backdrop-blur-sm transition-opacity duration-300"
+        className="apple-glass mt-2.5 flex w-full items-center justify-between rounded-full px-4 py-2 text-[12px] font-medium text-[var(--fg)] transition-opacity duration-300"
       >
-        <span>Nabil Robbani</span>
+        <span className="font-semibold tracking-[-0.01em]">Nabil Robbani</span>
         <span className="text-[var(--fg-muted)]">
-          {lang === "id" ? "Gulir untuk animasi" : "Scroll to scrub"}
+          {lang === "id" ? "Gulir untuk animasi" : "Scroll to animate"}
         </span>
       </div>
     </div>

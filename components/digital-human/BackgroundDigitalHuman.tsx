@@ -207,7 +207,7 @@ export function BackgroundDigitalHuman() {
         baseScale = 0.74;
         expandedScale = 1.15;
       }
-      const bgOpacity = isMobile ? 0.16 : isTablet ? 0.24 : 0.30;
+      const bgOpacity = isMobile ? 0.14 : isTablet ? 0.22 : 0.28;
       const maxLag = isMobile ? 6 : 14;
 
       /* The anchor is sampled in document space, then retained as the viewport
@@ -530,10 +530,10 @@ export function BackgroundDigitalHuman() {
         style={{ willChange: "transform, opacity" }}
       >
         <div
-          className="dh-glow-breathe absolute inset-0 rounded-full blur-[120px]"
+          className="dh-glow-breathe absolute inset-0 rounded-full blur-[64px] md:blur-[120px]"
           style={{
             background:
-              "radial-gradient(circle, rgba(56,189,248,0.16) 0%, rgba(148,163,184,0.08) 48%, transparent 76%)",
+              "radial-gradient(circle, rgba(41,151,255,0.16) 0%, rgba(142,142,147,0.07) 48%, transparent 76%)",
           }}
         />
       </div>
