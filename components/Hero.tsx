@@ -134,6 +134,15 @@ export default function Hero() {
               </span>
               <span>{t.hero.badge}</span>
             </div>
+
+            <span className="hidden items-center gap-1.5 text-[13px] font-medium text-[var(--fg-muted)] sm:inline-flex">
+              <MapPin size={14} strokeWidth={1.75} aria-hidden="true" className="text-[var(--accent)]" />
+              <span>
+                {lang === "id"
+                  ? "Jatiasih, Bekasi Selatan"
+                  : "Jatiasih, South Bekasi, Indonesia"}
+              </span>
+            </span>
           </motion.div>
         </motion.div>
 

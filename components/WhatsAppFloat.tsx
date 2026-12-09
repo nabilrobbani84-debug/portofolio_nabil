@@ -4,22 +4,22 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLanguage } from "./LanguageProvider";
 
-const WA_NUMBER = "628577111166079";
+const WA_NUMBER = "6285777659082";
 
 export default function WhatsAppFloat() {
   const { t } = useLanguage();
   const [hovered, setHovered] = useState(false);
 
   return (
-    <div className="fixed bottom-24 right-4 z-40 flex flex-col items-end gap-2 md:bottom-6 md:right-6">
+    <div className="fixed bottom-[90px] right-4 z-30 flex flex-col items-end gap-2 pb-[env(safe-area-inset-bottom)] md:bottom-6 md:right-6 md:pb-0">
       <AnimatePresence>
         {hovered && (
           <motion.div
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 6 }}
-            transition={{ duration: 0.15 }}
-            className="hidden rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--fg)] shadow-lg whitespace-nowrap sm:block"
+            initial={{ opacity: 0, y: 6, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 6, scale: 0.96 }}
+            transition={{ duration: 0.16 }}
+            className="apple-glass hidden whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-medium text-[var(--fg)] sm:block"
           >
             {t.whatsappFloat.tooltip.replace(/^[^\p{L}\p{N}]+/u, "")}
           </motion.div>
@@ -38,12 +38,12 @@ export default function WhatsAppFloat() {
         onMouseLeave={() => setHovered(false)}
         onFocus={() => setHovered(true)}
         onBlur={() => setHovered(false)}
-        className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] text-emerald-600 shadow-md transition-transform duration-200 hover:-translate-y-0.5 hover:border-emerald-500 active:scale-95 dark:text-emerald-400 sm:h-12 sm:w-12"
+        className="apple-glass flex h-12 w-12 items-center justify-center rounded-full text-[var(--success)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--success)]/45 active:scale-95"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          width="20"
-          height="20"
+          width="21"
+          height="21"
           viewBox="0 0 24 24"
           fill="currentColor"
           aria-hidden="true"

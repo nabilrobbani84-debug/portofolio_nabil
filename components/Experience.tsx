@@ -131,7 +131,7 @@ export default function Experience() {
         : "B.Sc. in Informatics Engineering",
     company: "Sekolah Tinggi Teknologi Terpadu Nurul Fikri",
     type: lang === "id" ? "IPK 3.63" : "GPA 3.63",
-    period: lang === "id" ? "Lulus 2026" : "Class of 2026",
+    period: lang === "id" ? "2022 - 2026" : "2022 - 2026",
     location: "Depok, Indonesia",
     description:
       lang === "id"
