@@ -575,6 +575,7 @@ export const projectsList: Project[] = [
     },
     accent: "from-emerald-500 via-teal-400 to-amber-400",
     githubUrl: "https://github.com/nabilrobbani84-debug/Islamic-Digital-Experience",
+    liveUrl: "https://nur-islamic-experience.web.app/",
     documentationUrl: "https://github.com/nabilrobbani84-debug/Islamic-Digital-Experience#readme",
     featured: true,
   },
